@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bm28tpux1v4u4"]
+
+[ext_resource type="Script" uid="uid://cvurv5ypcp8kq" path="res://src/base/BWTK_GameBoot.gd" id="1_10bxu"]
+
+[node name="gameboot" type="Node"]
+script = ExtResource("1_10bxu")

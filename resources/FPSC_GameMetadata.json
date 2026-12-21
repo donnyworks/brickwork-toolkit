@@ -1,0 +1,31 @@
+
+{
+	"GameName":"Multiplayer Test 3",
+	"Version":"3.0 [Brickwork Toolkit]",
+	"GameInternalName":"mpt3",
+	"HasRichPresence":true,
+	"Chapters":{
+	},
+	"BonusChapters":{
+	},
+	"BackgroundMaps":[
+	],
+	"SupportsChapters":false,
+	"SupportsBonusChapters":false,
+	"use_logo":false,
+	"BuildFeatures":{
+		"FEATURE_SRCBOX":true,
+		"FEATURE_TESTWPN":false,
+		"FEATURE_DYNAMO":true,
+		"FEATURE_SCRIPTEDSEQUENCE":true,
+		"FEATURE_MAPSELECTOR":false,
+		"FORCE_MATERIALS":true,
+		"FEATURE_INTERLOPE":true
+	},
+	"DebugMapList":{
+		"hello":"MapThatUhh"
+	},
+	"CheckboxValues":{
+		"propvis":"Show Held Props"
+	}
+}

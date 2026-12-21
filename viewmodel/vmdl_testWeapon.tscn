@@ -1,0 +1,152 @@
+[gd_scene load_steps=9 format=3 uid="uid://cki32enfwhkc0"]
+
+[ext_resource type="Texture2D" uid="uid://de4g5kmt4ny16" path="res://textures/muzzleFlash.png" id="2_hmdoo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryy8h"]
+albedo_color = Color(0.39593557, 0.70054764, 0.42254227, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ryy8h"]
+material = SubResource("StandardMaterial3D_ryy8h")
+height = 32.567
+
+[sub_resource type="Animation" id="Animation_iy878"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.06981317, -2.7139869, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wfwfw"]
+resource_name = "fire"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.425934, -2.7139869, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.025, 0.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_ksnih"]
+resource_name = "reload"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.06981317, -2.7139869, 0), Vector3(2.9216812, -2.7139869, 0), Vector3(-1.425934, -2.7139869, 0), Vector3(-0.06981317, -2.7139869, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+
+[sub_resource type="Animation" id="Animation_hmdoo"]
+resource_name = "start_primary_fire"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.06981317, -2.7139869, 0), Vector3(1.425934, -2.7139869, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wfwfw"]
+_data = {
+&"RESET": SubResource("Animation_iy878"),
+&"fire": SubResource("Animation_wfwfw"),
+&"reload": SubResource("Animation_ksnih"),
+&"start_primary_fire": SubResource("Animation_hmdoo")
+}
+
+[node name="VmdlTestWeapon" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.011829496, 0.0003760581, -0.0053778817, 0, 0.012968334, 0.00090683415, 0.005391014, 0.00082518393, -0.01180068, 0.285, -0.22, -0.275)
+mesh = SubResource("CylinderMesh_ryy8h")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+visible = false
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.225, -0.57)
+visible = false
+pixel_size = 0.0005
+texture = ExtResource("2_hmdoo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Sprite3D"]
+light_color = Color(0.99607843, 0.9490196, 0, 1)
+shadow_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wfwfw")
+}
