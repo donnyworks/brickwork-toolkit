@@ -49,24 +49,32 @@ func FPSC_CanSecondaryFire():
 
 var firing = false:
 	set(v):
-		if v and not firing:
-			print("start firing")
-			FPSC_StartPrimaryFire()
-		if firing and not v:
-			FPSC_EndPrimaryFire()
-		else:
-			FPSC_PrimaryFire()
+		if FPSC_CanPrimaryFire():
+			if v and not firing:
+				print("start firing")
+				FPSC_StartPrimaryFire()
+			if firing and not v:
+				FPSC_EndPrimaryFire()
+			else:
+				FPSC_PrimaryFire()
 		firing = v
 
 var alt_firing = false:
 	set(v):
-		if v and not alt_firing:
-			FPSC_StartSecondaryFire()
-		if alt_firing and not v:
-			FPSC_EndSecondaryFire()
-		else:
-			FPSC_SecondaryFire()
+		if FPSC_CanSecondaryFire():
+			if v and not alt_firing:
+				FPSC_StartSecondaryFire()
+			if alt_firing and not v:
+				FPSC_EndSecondaryFire()
+			else:
+				FPSC_SecondaryFire()
 		alt_firing = v
+
+var reloading = false:
+	set(v):
+		if v and not reloading:
+			FPSC_Reload()
+		reloading = v
 
 func FPSC_StartPrimaryFire():
 	pass
@@ -136,9 +144,10 @@ func FPSC_ApplyAuxilaryInputs(_inputs):
 	pass
 
 func FPSC_GetInputs():
-	return [Input.is_action_pressed("p_fire"),Input.is_action_pressed("p_alt"),FPSC_GetAuxilaryInputs()]
+	return [Input.is_action_pressed("p_fire"),Input.is_action_pressed("p_alt"),FPSC_GetAuxilaryInputs(),Input.is_action_pressed("p_reload")]
 
 func FPSC_ApplyInputs(_inputs):
 	firing = _inputs[0]
 	alt_firing = _inputs[1]
+	reloading = _inputs[3]
 	FPSC_ApplyAuxilaryInputs(_inputs[2])

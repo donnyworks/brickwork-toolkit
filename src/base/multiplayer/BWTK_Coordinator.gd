@@ -15,7 +15,7 @@ var SV_targetMap = "":
 			else:
 				SV_targetMap = v
 				get_node("SV_Level").free() # we cannot queue, we must FUCKING EXTERMINATE.
-				BroadcastMessageToClients(BMSG_SEND_LEVEL_UPD,v)
+				BroadcastMessageToClients(BMSG_SEND_LEVEL_UPD,[v])
 				var scn : Node = map.instantiate()
 				scn.name = "SV_Level" # this is important
 				if scn is Node3D: scn.visible = false # this is also important
@@ -263,7 +263,11 @@ func CL_MessageHandler(m_id, m_body):
 				get_node(str(m_body).replace("SV_Level","C_Level")).queue_free()
 		BMSG_SEND_PACKED_NODE:
 			var ps : PackedScene = bytes_to_var_with_objects(m_body)
-			get_node("C_Level").add_child(ps.instantiate())
+			var o : Node = ps.instantiate()
+			if o is CollisionObject3D:
+				o.collision_layer = 0
+				o.collision_mask = 0
+			get_node("C_Level").add_child(o)
 
 var CL_ChatMessageBuffer = "" # we do use a global, shared buffer for all chat messages ever sent
 

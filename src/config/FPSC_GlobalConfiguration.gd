@@ -249,6 +249,9 @@ func ChangeLevel(target_path: String):
 	BWTK_Coordinator.SV_targetMap = target_path
 	if not BWTK_Coordinator.is_running:
 		BWTK_Coordinator.start_server()
+		print("Server detected as: not started")
+	else:
+		print("Server detected as: started")
 	#push_error("Until we've sorted out all the issues, none of this is gonna work")
 
 var demo_timeline = []

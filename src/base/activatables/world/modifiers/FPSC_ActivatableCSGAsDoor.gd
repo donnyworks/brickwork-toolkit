@@ -16,7 +16,7 @@ class_name FPSC_DoorActivatable
 var current_position : Vector3:
 	set(v):
 		object_as_door.position = v
-		if is_instance_valid(current_tween):
+		if is_instance_valid(current_tween) and current_tween != null:
 			current_tween.from(v)
 		current_position = v
 	get():

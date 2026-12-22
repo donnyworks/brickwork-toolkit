@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://rak8vmaeqnag" path="res://src/base/skybox/FPSC_ViewTexture.gd" id="1_8et20"]
 [ext_resource type="Script" uid="uid://d2y3d3rralsll" path="res://src/portal/FPSC_Portal.gd" id="1_ovfy8"]
 [ext_resource type="Script" uid="uid://bnv2jm2c2bulh" path="res://src/portal/FPSC_FollowCamera.gd" id="2_ovfy8"]
-[ext_resource type="Texture2D" uid="uid://buvlgrtpvgckp" path="res://masonry-toolkit-icon.png" id="4_sc2nh"]
+[ext_resource type="Texture2D" uid="uid://bqwblabm5joiu" path="res://BWTK_ProtoLogo.png" id="4_sc2nh"]
 
 [sub_resource type="Shader" id="Shader_30d18"]
 code = "shader_type spatial;
