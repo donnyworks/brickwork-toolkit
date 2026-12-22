@@ -14,7 +14,7 @@ var l : OmniLight3D = null
 var cached_stateful = "RESET"
 
 func FPSC_Preload():
-	if OwnerPlayer == null and FPSC_Player.sessionPlayer == null:
+	if OwnerPlayer == null:
 		return # Yeah no.
 	OwnerPlayer.FPSC_SetupViewmodel(viewmodel)
 

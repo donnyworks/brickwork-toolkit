@@ -109,6 +109,36 @@ bbcode_enabled = true
 scroll_active = false
 horizontal_alignment = 2
 
+[node name="ChatBaseboard" parent="." instance=ExtResource("2_i3pqv")]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = -1
+anchor_left = 0.033
+anchor_top = 0.517
+anchor_right = 0.033
+anchor_bottom = 0.84300005
+offset_left = -0.01599884
+offset_top = -0.016021729
+offset_right = 392.984
+offset_bottom = -0.2640381
+baseboard_color = Color(0.41215247, 0.41215247, 0.41215247, 0.45882353)
+
+[node name="ChatHistory" type="RichTextLabel" parent="ChatBaseboard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_hqtel")
+theme_override_fonts/bold_font = SubResource("FontVariation_sweqy")
+theme_override_fonts/bold_italics_font = ExtResource("3_hqtel")
+theme_override_fonts/italics_font = ExtResource("3_hqtel")
+theme_override_fonts/mono_font = ExtResource("3_hqtel")
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 2
+
 [node name="MapSelectionLabel" type="Label" parent="."]
 anchors_preset = 7
 anchor_left = 0.5

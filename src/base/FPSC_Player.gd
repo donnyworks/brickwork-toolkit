@@ -39,7 +39,7 @@ static var base_speed_crouch = 4.0
 
 var isListenServer = false
 
-static var sessionPlayer : FPSC_Player = null
+static var sessionPlayers : Array[FPSC_Player] = []
 
 var currentViewmodel = Node3D.new()
 
@@ -56,6 +56,7 @@ var currentWeapon : FPSC_Weapon = null:
 
 func FPSC_SetupViewmodel(actual_viewmodel:Node):
 	if isSimulated: return
+	print("CLIENT ",BWTK_Coordinator.SH_GetClientID())
 	if currentViewmodel.is_inside_tree():
 		$ViewmodelRenderer.remove_child(currentViewmodel)
 	$ViewmodelRenderer.add_child(actual_viewmodel)
@@ -152,8 +153,13 @@ var srot = Vector3.ZERO
 func _togglefps():
 	fps = not fps
 
+static var cl_localPlayer : FPSC_Player = null ## CLIENT SIDE OWNER EXCLUSIVE!
+
 func _ready():
 	if entrance_number != FPSC_LevelManager.entrance_number:
+		queue_free()
+		return
+	if get_parent().name != "C_Level" and get_parent().name != "SV_Level":
 		queue_free()
 		return
 	$velocity.stream = velocity_music
@@ -166,24 +172,25 @@ func _ready():
 	FPSC_ConsoleInstance.stale_mode = Input.MOUSE_MODE_CAPTURED
 	$MapSelectionLabel.visible = FPSC_BuildFeatures.BuildFeatures.FEATURE_MAPSELECTOR
 	isSimulated = true if (get_parent().name != "C_Level") else name != str(BWTK_Coordinator.GetFunnyID())
+	$CollisionShape3D.shape = $CollisionShape3D.shape.duplicate()
+	var wpn = FPSC_TestWeapon.new()
+	wpn.OwnerPlayer = self
+	currentWeapon = wpn
+	get_parent().add_child.call_deferred(wpn)
 	if isSimulated:
 		@warning_ignore("confusable_local_declaration")
-		var wpn = FPSC_TestWeapon.new()
-		currentWeapon = wpn
-		get_parent().add_child.call_deferred(wpn)
 		return
+	else:
+		cl_localPlayer = self
 	get_tree().paused = true
 	FPSC_ExecuteFade(fade_color,fade_type,fade_duration)
 	LegacyViewMode = not FPSC_BuildFeatures.BuildFeatures.FEATURE_DYNAMO
 	if not LegacyViewMode:
 		dynamo_setup_lightmodel()
 	$Camera3D.fov = fov_desired
-	$CollisionShape3D.shape = $CollisionShape3D.shape.duplicate()
-	var wpn = FPSC_TestWeapon.new()
-	currentWeapon = wpn
-	get_parent().add_child.call_deferred(wpn)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	sessionPlayer = self
+	sessionPlayers.append(self)
+	BWTK_Coordinator.ChatMessage.connect(OnChatMessageRecieved)
 	await get_tree().process_frame
 	mapNames = FPSC_GlobalState.maps_listed.keys()
 	mapPaths = FPSC_GlobalState.maps_listed.values()
@@ -322,8 +329,27 @@ func FPSC_DealDamageTurret():
 	if health < 1: return
 	health += 0.5
 
+func OnChatMessageRecieved(msg:String):
+	$ChatBaseboard/ChatHistory.text += msg + "\n"
+	if not $ChatBaseboard.visible:
+		var fade = create_tween()
+		fade.tween_property($ChatBaseboard,"self_modulate",Color(1,1,1,1),0.5)
+		$ChatBaseboard.visible = true
+	await get_tree().create_timer(5.0).timeout
+	if $ChatBaseboard.visible:
+		var fade = create_tween()
+		fade.tween_property($ChatBaseboard,"self_modulate",Color(1,1,1,0.0),2)
+		await get_tree().create_timer(2.0).timeout
+		$ChatBaseboard.visible = false
+
+func _exit_tree() -> void:
+	sessionPlayers.erase(self)
+
 func _process(delta):
 	if Engine.is_editor_hint(): return
+	for item in sessionPlayers:
+		if item == null: sessionPlayers.erase(item)
+		if not is_instance_valid(item): sessionPlayers.erase(item)
 	if stored_sprint:
 		sprinting = true
 		SPEED = SPEED_SPRINT if not stored_crouch else base_speed
@@ -331,7 +357,7 @@ func _process(delta):
 		sprinting = false
 		SPEED = base_speed if not stored_crouch else SPEED_CROUCH
 	$CollisionShape3D.shape.height = 2.0 if not stored_crouch else 0.7*2.0
-	print(("CLIENT" if get_parent().name == "C_Level" and name == str(BWTK_Coordinator.GetFunnyID()) else "SIMULATED")," ",$CollisionShape3D.shape.height)
+	#print(("CLIENT" if get_parent().name == "C_Level" and name == str(BWTK_Coordinator.GetFunnyID()) else "SIMULATED")," ",$CollisionShape3D.shape.height)
 	isSimulated = true if (get_parent().name != "C_Level") else name != str(BWTK_Coordinator.GetFunnyID())
 	if isSimulated:
 		#print("Simulating character " + name)
@@ -625,7 +651,10 @@ func FPSC_GetMPState():
 		$Camera3D.rotation,
 		currentWeapon.FPSC_GetMPState() if currentWeapon != null else [],
 		noclip,
-		health]
+		health,
+		str(currentWeapon.get_path()) if currentWeapon != null else null]
+
+var AS_SUPPRESS_ERR = false
 
 func FPSC_ApplyMPState(state):
 	velocity = state[0]
@@ -636,7 +665,15 @@ func FPSC_ApplyMPState(state):
 	if currentWeapon != null: currentWeapon.FPSC_ApplyMPState(state[4])
 	# todo: crouch (state[5])
 	noclip = state[5]
-	health = state[6]
+	health = state[6] # dear donny: please for the love of god stop being SUCH A FU(nction call)ING MORON
+	if state[7] != null and currentWeapon == null:
+		if get_node_or_null(str(state[7]).replace("SV_Level","C_Level")) != null:
+			currentWeapon = get_node_or_null(str(state[7]).replace("SV_Level","C_Level"))
+			currentWeapon.FPSC_GivePlayerMyself(self)
+		else:
+			if not AS_SUPPRESS_ERR:
+				push_error("Could not equip weapon: No such weapon (ref: $w)".replace("$w",str(state[7])))
+				AS_SUPPRESS_ERR = true
 
 var noclip = false
 
@@ -651,7 +688,8 @@ func FPSC_GetInputs():
 		rotation,
 		$Camera3D.rotation,
 		stored_crouch,
-		stored_sprint]
+		stored_sprint,
+		currentWeapon.FPSC_GetInputs() if currentWeapon != null else []]
 
 func FPSC_ApplyInputs(m_args):
 	stored_jump = m_args[0]
@@ -661,6 +699,7 @@ func FPSC_ApplyInputs(m_args):
 		$Camera3D.rotation = m_args[3]
 	stored_crouch = m_args[4]
 	stored_sprint = m_args[5]
+	if currentWeapon != null and m_args[6] != []: currentWeapon.FPSC_ApplyInputs(m_args[6]) # if m_args[6] is null, it means the local client hasn't wielded their weapon yet
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return

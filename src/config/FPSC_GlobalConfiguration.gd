@@ -182,6 +182,8 @@ func AddConCommand(cmd_name,cmd_function,cmd_helpmessage="TODO: Replace this hel
 
 var mixins = []
 
+var SpecialLaunchMap = ""
+
 func _ready():
 	if MULTIPLAYER_ALLOWED:
 		setters.append(BWTK_Coordinator)
@@ -227,10 +229,10 @@ func _ready():
 	AddConCommand("load",cmd_load,"Loads a pre-existing save game.","[Save name]")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if get_tree().current_scene.scene_file_path != "res://instances/core/gameboot.tscn":
-		for mixin in mixins:
-			mixin.OnLevelInit(get_tree().current_scene)
 	DisplayServer.window_set_title(metadata.GameName)
+	if get_tree().current_scene.scene_file_path != "res://instances/core/gameboot.tscn":
+		SpecialLaunchMap = get_tree().current_scene.scene_file_path
+		get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
 	#ChangeLevel("res://instances/mainmenu.tscn")
 	#await LevelChanged
 	print("CMDLine init!")

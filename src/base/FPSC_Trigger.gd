@@ -14,14 +14,18 @@ var canBeTriggered : bool = true
 @export var visibility_dependant : bool = false ## Makes the trigger require that it be visible to work.
 
 func recrursive(n:Node):
+	if n.get_parent() == null:
+		push_error("Cannot continue: Level not loaded properly!")
+		queue_free()
+		return
 	if n.get_parent().name == "C_Level":
 		queue_free()
+		return
 	if n.get_parent().name == "SV_Level":
 		return
-	recrursive(n)
+	recrursive(n.get_parent())
 
 func _ready():
-	recrursive(self)
 	connect("body_entered",_on_enter)
 	connect("body_exited",_on_exit)
 

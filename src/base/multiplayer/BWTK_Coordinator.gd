@@ -1,31 +1,10 @@
-extends Node
+extends BrickAPI
 class_name BWTK_CoordinatorCore
-
-var maxplayers = 32
 
 var sv_cheats = 1
 
-var sv_listen = 1
-
-var is_client = false
-var is_solo = false # this is important as hosting a game on your own self is its own thing and GlobalConfiguration needs to be prepared
-var is_running = false
-
-const B_PROTOCOL_VERSION = 1
-
-func start_client(ip):
-	var cl_net = ENetMultiplayerPeer.new()
-	if cl_net.create_client(ip.split(":")[0],int(ip.split(":")[1]) if ":" in ip else sv_port) == OK:
-		print("CONNECTION ESTABLISHED")
-		multiplayer.peer_connected.connect(cl_client_connected)
-		multiplayer.peer_disconnected.connect(cl_client_disconnected)
-		multiplayer.multiplayer_peer = cl_net
-		ActiveClient = str(getClientID())
-		is_running = true
-		is_client = true
-
 func GetFunnyID():
-	return 1 if maxplayers == 1 else multiplayer.get_unique_id()
+	return CL_GetClientID()
 
 var SV_targetMap = "":
 	set(v):
@@ -40,21 +19,21 @@ var SV_targetMap = "":
 				var scn : Node = map.instantiate()
 				scn.name = "SV_Level" # this is important
 				if scn is Node3D: scn.visible = false # this is also important
+				player_spawnpoints = []
+				for item in scn.get_children(): if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
 				add_child(scn)
 				# readd all players
 				for player in playerlist:
 					var pi : FPSC_Player = p.instantiate()
 					pi.name = str(player)
+					if len(player_spawnpoints) > 0:
+						pi.position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
+						pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
 					get_node("SV_Level").add_child(pi)
 		else:
 			SV_targetMap = v
 
-var sv_port = 22013
-
-func start_server():
-	if maxplayers == 1 or sv_listen == 1: is_solo = true
-	# current scene should always be gameboot. secretly we do all the work.
-	print(SV_targetMap)
+func SV_Init():
 	var map = load(SV_targetMap)
 	if map == null or not map is PackedScene:
 		FPSC_LevelManager.cmd_print("Failed to load level " + SV_targetMap + " - map does not exist or is not a valid scene")
@@ -62,24 +41,8 @@ func start_server():
 	var scn : Node = map.instantiate()
 	scn.name = "SV_Level" # this is important
 	if scn is Node3D: scn.visible = false # this is also important
+	for item in scn.get_children(): if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
 	add_child(scn)
-	if is_solo:
-		# we silently become the client
-		# anyways, all client world handling has been moved to the client message recieve thread
-		sv_client_connected(1)
-		ActiveClient = "1"
-		is_running = true
-		# fun fact: you cannot feasibly send BMSG_CONNECTION_META to the server. there's just no way to really do that like this.
-	if maxplayers > 1:
-		# godot multiplayer boilerplate and whatnot
-		var mp_api = ENetMultiplayerPeer.new()
-		if mp_api.create_server(sv_port,maxplayers) == OK:
-			multiplayer.peer_connected.connect(sv_client_connected)
-			multiplayer.peer_disconnected.connect(sv_client_disconnected)
-			multiplayer.multiplayer_peer = mp_api
-		else:
-			FPSC_LevelManager.cmd_print("Failed to start server: Uhh I forgor")
-			is_running = true
 
 var enumerated = [
 	"BMSG_CONNECTION_DROP",
@@ -99,16 +62,12 @@ func AttemptMessageIDEnum(m_id):
 	else:
 		return enumerated[m_id]
 
-const BMSG_CONNECTION_DROP = 0 # sent by: both   | args: reason
-const BMSG_CONNECTION_META = 1 # sent by: server | args: map, version, list of player IDs
-const BMSG_CONNECTION_CVER = 6 # sent by: client | args: version - yes, it's confusing that 6 is before 2, but this is because I only thought of this now
 const BMSG_SEND_SERVER_CMD = 2 # sent by: client | args: command
 const BMSG_SEND_CLIENT_CMD = 3 # sent by: server | args: command
 const BMSG_SEND_CONSOLE_MSG = 4 #sent by: server | args: message, devmode only
 const BMSG_SEND_NODE_STATE = 5 # sent by: both   | args: node path (string), node state
 # client will send BMSG_SEND_NODE_STATE with the node path being their own node path, and the state being the client's input state
 const BMSG_SEND_LEVEL_UPD = 7 #  sent by: server | args: map
-const BMSG_CONNECTION_SUCC = 8 # sent by: server | args: none
 # bro really said "succ" instead of success :crying:
 
 # this is part of the surface area of FPSC_InstanceActivatable (and by property of also being responsible for the destruction of objects, FPSC_ImpulseDamageActivatable)
@@ -120,19 +79,18 @@ const BMSG_TRIGGER_FIRED = 11 #  sent by: server | args: node path, entered/exit
 
 const BMSG_PLAYER_RESPAWN = 12 # sent by: client | args: none
 
+const BMSG_CHAT_MESSAGE = 13   # sent by: both   | args: chat message text
+
 var ActiveClient = ""
 
-var playerlist = []
+var WeaponClassRegistry = {}
 
-func sv_client_connected(id):
-	print("SV JOIN: ",id)
-	latest_departures[id] = 0
-	if is_solo: cl_client_connected(id)
-	SendMessageToClient(BMSG_CONNECTION_META,[SV_targetMap,B_PROTOCOL_VERSION,playerlist],id)
+func _ready() -> void:
+	for thing in ProjectSettings.get_global_class_list():
+		if thing.base == "FPSC_Weapon" or thing.class == "FPSC_Weapon" or thing.base in WeaponClassRegistry:
+			WeaponClassRegistry[thing.class] = load(thing.path)
 
 func sv_client_disconnected(id):
-	playerlist.erase(id)
-	if is_solo: cl_client_disconnected(id)
 	if get_node_or_null("SV_Level") != null:
 		if get_node("SV_Level").get_node_or_null(str(id)) != null:
 			get_node("SV_Level").get_node(str(id)).queue_free()
@@ -140,8 +98,6 @@ func sv_client_disconnected(id):
 var dummies = []
 
 func cl_client_connected(id):
-	print("CL (",GetFunnyID(),") JOIN: ",id)
-	latest_departures[id] = 0
 	if not id in dummyIDs:
 		print("CL (",GetFunnyID(),") E_CREATE: ",id)
 		var pi : FPSC_Player = p.instantiate()
@@ -161,37 +117,24 @@ func cl_client_disconnected(id):
 
 var p = preload("res://instances/player.tscn")
 
-func sv_get_msg(m_id,m_body,sender):
+var player_spawnpoints = []
+
+func SV_HandlePlayerJoin(player_id):
+	var pi : FPSC_Player = p.instantiate()
+	pi.name = str(player_id)
+	if len(player_spawnpoints) > 0:
+		pi.position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
+		pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
+	get_node("SV_Level").add_child(pi)
+
+func SOLO_OnKicked():
+	if get_node_or_null("C_Level") != null: get_node("C_Level").free() # destroy client level
+
+func SV_MessageHandler(m_id,m_body,sender):
 	if m_id != BMSG_SEND_NODE_STATE: print("Recieved message ",AttemptMessageIDEnum(m_id)," from client ", getClientID())
 	match m_id:
-		BMSG_CONNECTION_CVER:
-			if m_body > B_PROTOCOL_VERSION:
-				SendMessageToClient(BMSG_CONNECTION_DROP,"Server outdated!")
-			elif m_body < B_PROTOCOL_VERSION:
-				SendMessageToClient(BMSG_CONNECTION_DROP,"Client outdated!")
-			else:
-				if sender != 1:
-					playerlist.append(getClientID())
-					SendMessageToClient(BMSG_CONNECTION_SUCC,null)
-					var pi : FPSC_Player = p.instantiate()
-					pi.name = str(getClientID())
-					get_node("SV_Level").add_child(pi)
-				else:
-					playerlist.append(1)
-					SendMessageToClient(BMSG_CONNECTION_SUCC,null,1)
-					var pi : FPSC_Player = p.instantiate()
-					pi.name = "1"
-					get_node("SV_Level").add_child(pi)
 		BMSG_SEND_CONSOLE_MSG:
 			pass
-		BMSG_CONNECTION_DROP:
-			print("Client disconnect: " + m_body)
-			if sender != 1: multiplayer.multiplayer_peer.disconnect_peer(getClientID(), true)
-			else:
-				print("Notice for later: We should probably leave now, we're a listen server and we just got kicked from our own server.")
-				sv_client_disconnected(1)
-				suicide = true
-				if get_node_or_null("C_Level") != null: get_node("C_Level").free() # destroy client level
 		BMSG_SEND_NODE_STATE:
 			if get_node_or_null(str(m_body[0]).replace("C_Level","SV_Level")) == null:
 				SendMessageToClient(BMSG_SEND_CONSOLE_MSG,["Client sent local state update for object that does not exist. ($)".replace("$",str(m_body[0]).replace("C_Level","SV_Level")),true])
@@ -200,6 +143,8 @@ func sv_get_msg(m_id,m_body,sender):
 					SendMessageToClient(BMSG_SEND_CONSOLE_MSG,["Client sent local state update for object that they do not have ownership of. ($)".replace("$",str(m_body[0]).replace("C_Level","SV_Level")),true])
 				else:
 					get_node_or_null(str(m_body[0]).replace("C_Level","SV_Level")).FPSC_ApplyInputs(m_body[1])
+		BMSG_CHAT_MESSAGE:
+			BroadcastMessageToClients(BMSG_CHAT_MESSAGE,"[b]" + str(sender) + "[/b] " + m_body)
 
 func gmod_nocollide_ahh(node:Node):
 	for child in node.get_children():
@@ -214,53 +159,44 @@ func gmod_nocollide_ahh(node:Node):
 
 var cl_map_todo : PackedScene
 
-var suicide := false ## Most people would say not to name a variable this, but if you love safe wording so much, why don't you make yourself a new shooty shooty bang bang that unalives your sorry buttocks out the door because you're FIRED!
-
 var dummyIDs = []
 
-func cl_get_msg(m_id, m_body):
+func SV_GetAuxilaryGameinfo() -> Array:
+	return [SV_targetMap]
+
+func CL_Init():
+	print("we exist, todo: client ",CL_GetClientID())
+	var map = cl_map_todo.instantiate()
+	map.name = "C_Level"
+	gmod_nocollide_ahh(map)
+	add_child(map)
+	for dummy in dummies:
+		print("CL (",GetFunnyID(),") DUMMYLIST PROCESS: ",dummy.name)
+		if dummy.name != str(getClientID()) or is_solo: # overlapping physics will make godot run pissicks
+			dummy.collision_layer = 0
+			dummy.collision_mask = 0
+		if map.get_node_or_null(str(dummy.name)) == null:
+			map.add_child(dummy)
+		else:
+			push_warning("WARN: Client already has player that was in dummy list. Dummy? More like dumbass.")
+	dummies = []
+
+func CL_HandleAuxilaryGameinfo(gameinfo):
+	var cl_map = load(gameinfo[0])
+	if cl_map == null or not cl_map is PackedScene:
+		SendMessageToServer(BMSG_CONNECTION_DROP,"Client does not have scene " + gameinfo[0])
+		return
+	else:
+		cl_map_todo = cl_map
+	for player in playerlist:
+		if not player in dummyIDs:
+			var pi : FPSC_Player = p.instantiate()
+			pi.name = str(player)
+			dummies.append(pi)
+			dummyIDs.append(player)
+
+func CL_MessageHandler(m_id, m_body):
 	match m_id:
-		BMSG_CONNECTION_DROP:
-			if not is_solo:
-				multiplayer.multiplayer_peer = null # kill peer
-			OS.alert(m_body,"Kicked")
-		BMSG_CONNECTION_META: # map, version, playerlist - us since the server can't trust us
-			var cl_map = load(m_body[0])
-			if cl_map == null or not cl_map is PackedScene:
-				SendMessageToServer(BMSG_CONNECTION_DROP,"Client does not have scene " + m_body[0])
-				return
-			else:
-				cl_map_todo = cl_map
-			playerlist = m_body[2]
-			print("CL (",GetFunnyID(),") VERSION ",B_PROTOCOL_VERSION," SERVER VERSION ",m_body[1])
-			# this causes double doop on is_solo
-			#playerlist.append(getClientID() if not is_solo else 1)
-			#replacement:
-			if not is_solo: playerlist.append(getClientID())
-			for player in playerlist:
-				if not player in dummyIDs:
-					print("CL (",GetFunnyID(),") META PLAYERLIST PROCESS: ",player)
-					var pi : FPSC_Player = p.instantiate()
-					pi.name = str(player)
-					dummies.append(pi)
-					dummyIDs.append(player)
-			SendMessageToServer(BMSG_CONNECTION_CVER,B_PROTOCOL_VERSION)
-		BMSG_CONNECTION_SUCC:
-			print("we exist, todo: client")
-			var map = cl_map_todo.instantiate()
-			map.name = "C_Level"
-			gmod_nocollide_ahh(map)
-			add_child(map)
-			for dummy in dummies:
-				print("CL (",GetFunnyID(),") DUMMYLIST PROCESS: ",dummy.name)
-				if dummy.name != str(getClientID()) or is_solo: # overlapping physics will make godot run pissicks
-					dummy.collision_layer = 0
-					dummy.collision_mask = 0
-				if map.get_node_or_null(str(dummy.name)) == null:
-					map.add_child(dummy)
-				else:
-					push_warning("WARN: Client already has player that was in dummy list. Dummy? More like dumbass.")
-			dummies = []
 		BMSG_SEND_LEVEL_UPD:
 			var cl_map = load(m_body[0])
 			if cl_map == null or not cl_map is PackedScene:
@@ -312,54 +248,29 @@ func cl_get_msg(m_id, m_body):
 				FPSC_LevelManager.cmd_print("[SERVER] " + m_body[0])
 			else:
 				print("DEV: [SERVER] " + m_body[0])
+		BMSG_CHAT_MESSAGE:
+			ChatMessage.emit(m_body)
+			CL_ChatMessageBuffer += m_body + "\n"
+		BMSG_TRIGGER_FIRED: # trigger path, target path, on_enter
+			var trigger_path = get_node_or_null(str(m_body[0]).replace("SV_Level","C_Level"))
+			var target_path = get_node_or_null(str(m_body[1]).replace("SV_Level","C_Level")) if m_body[1] != null else Node3D.new()
+			if trigger_path == null or target_path == null:
+				push_warning("Cannot. Just can't.")
+				return
+			trigger_path.on_enter(target_path) if m_body[2] else trigger_path.on_exit(target_path)
+		BMSG_FREE_SCENE_NODE:
+			if get_node_or_null(str(m_body).replace("SV_Level","C_Level")) != null:
+				get_node(str(m_body).replace("SV_Level","C_Level")).queue_free()
+		BMSG_SEND_PACKED_NODE:
+			var ps : PackedScene = bytes_to_var_with_objects(m_body)
+			get_node("C_Level").add_child(ps.instantiate())
+
+var CL_ChatMessageBuffer = "" # we do use a global, shared buffer for all chat messages ever sent
+
+signal ChatMessage(msg:String)
 
 func getClientID():
-	return (multiplayer.get_remote_sender_id() if not is_client else multiplayer.get_unique_id())
-
-func SendMessageToServer(msg_id,msg_body):
-	if msg_id != BMSG_SEND_NODE_STATE: print("CL (",GetFunnyID(),") Sending message ",AttemptMessageIDEnum(msg_id)," to server")
-	if is_solo:
-		if suicide: return
-		RecieveMessageFromClient({"_sender":1,"_src":"server","id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
-		return
-	rpc_id(1,"RecieveMessageFromClient",{"_sender":GetFunnyID(),"id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
-
-func SendMessageToClient(msg_id,msg_body,client_id=getClientID()):
-	#print("Sending message ",AttemptMessageIDEnum(msg_id)," to client ",client_id)
-	if msg_id != BMSG_SEND_NODE_STATE: print("Sending message ",AttemptMessageIDEnum(msg_id)," to client ",client_id)
-	if is_solo and client_id == 1:
-		if suicide: return
-		RecieveMessageFromServer({"id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
-	else:
-		rpc_id(client_id,"RecieveMessageFromServer",{"id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
-
-func BroadcastMessageToClients(msg_id,msg_body):
-	if is_solo:
-		if not suicide:
-			RecieveMessageFromServer({"id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
-	if maxplayers == 1: return # We never started a server in this timeline so...
-	rpc("RecieveMessageFromServer",{"id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
-
-var latest_departures = {}
-var latest_departures_c = {1:0}
-
-@rpc("any_peer")
-func RecieveMessageFromClient(data_struct):
-	if data_struct.departure >= latest_departures[getClientID() if not "_src" in data_struct else 1]:
-		latest_departures[getClientID() if not "_src" in data_struct else 1] = data_struct.departure
-		sv_get_msg(data_struct.id,data_struct.body,data_struct._sender)
-	else:
-		FPSC_LevelManager.cmd_print("[From: $] Message out of date, not processing.".replace("$",str(getClientID())))
-		return
-
-@rpc("any_peer")
-func RecieveMessageFromServer(data_struct):
-	if data_struct.departure >= latest_departures_c[1]:
-		latest_departures_c[1] = data_struct.departure
-		cl_get_msg(data_struct.id,data_struct.body)
-	else:
-		FPSC_LevelManager.cmd_print("[From: SERVER] Message out of date, not processing.")
-		return
+	return SH_GetClientID()
 
 func mass(n:Node): # attend the network protocol en mass
 	for child in n.get_children():

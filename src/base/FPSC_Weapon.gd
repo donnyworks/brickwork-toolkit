@@ -11,7 +11,7 @@ var OwnerPlayer : FPSC_Player = null
 var CanBeEquipped = true
 
 func _ready():
-	if FPSC_Player.sessionPlayer != null: OwnerPlayer = FPSC_Player.sessionPlayer
+	#if FPSC_Player.sessionPlayer != null: OwnerPlayer = FPSC_Player.sessionPlayer
 	if CanBeEquipped:
 		viewmodel = FPSC_LoadViewmodel()
 		FPSC_Preload()
@@ -46,6 +46,27 @@ func FPSC_CanPrimaryFire():
 
 func FPSC_CanSecondaryFire():
 	return FPSC_GetSecondaryAmmoCount() > 0
+
+var firing = false:
+	set(v):
+		if v and not firing:
+			print("start firing")
+			FPSC_StartPrimaryFire()
+		if firing and not v:
+			FPSC_EndPrimaryFire()
+		else:
+			FPSC_PrimaryFire()
+		firing = v
+
+var alt_firing = false:
+	set(v):
+		if v and not alt_firing:
+			FPSC_StartSecondaryFire()
+		if alt_firing and not v:
+			FPSC_EndSecondaryFire()
+		else:
+			FPSC_SecondaryFire()
+		alt_firing = v
 
 func FPSC_StartPrimaryFire():
 	pass
@@ -107,3 +128,17 @@ func FPSC_ApplyMPState(state):
 	rotation = state.rotation
 	scale = state.scale
 	FPSC_RestoreFromSaveTable(state)
+
+func FPSC_GetAuxilaryInputs():
+	pass
+
+func FPSC_ApplyAuxilaryInputs(_inputs):
+	pass
+
+func FPSC_GetInputs():
+	return [Input.is_action_pressed("p_fire"),Input.is_action_pressed("p_alt"),FPSC_GetAuxilaryInputs()]
+
+func FPSC_ApplyInputs(_inputs):
+	firing = _inputs[0]
+	alt_firing = _inputs[1]
+	FPSC_ApplyAuxilaryInputs(_inputs[2])
