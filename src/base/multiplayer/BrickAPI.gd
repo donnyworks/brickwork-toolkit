@@ -2,7 +2,7 @@ extends Node
 class_name BrickAPI
 ## core API of the Coordinator, in its purest form
 
-const B_PROTOCOL_VERSION = 1 # increment this with every public protocol release
+const B_PROTOCOL_VERSION = 2 # increment this with every public protocol release
 const B_GAME_IDENT = "BWTK"
 
 const BMSG_CONNECTION_DROP = 0 # sent by: both   | args: reason

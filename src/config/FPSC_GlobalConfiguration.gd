@@ -227,6 +227,7 @@ func _ready():
 	AddConCommand("noclip",cmd_noclip,"Toggles noclip.")
 	AddConCommand("save",cmd_save,"Saves your game.","[Save name]")
 	AddConCommand("load",cmd_load,"Loads a pre-existing save game.","[Save name]")
+	AddConCommand("give",cmd_creatwep,"Gives a weapon","[weapon path] [OPTIONAL:target player]")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	DisplayServer.window_set_title(metadata.GameName)
@@ -253,6 +254,23 @@ func ChangeLevel(target_path: String):
 	else:
 		print("Server detected as: started")
 	#push_error("Until we've sorted out all the issues, none of this is gonna work")
+
+func cmd_creatwep(args):
+	if BWTK_Coordinator.is_client:
+		BWTK_Coordinator.SendMessageToServer(BWTK_Coordinator.BMSG_SEND_SERVER_CMD,args[0] + " " + args[1] + " " + str(BWTK_Coordinator.CL_GetClientID()))
+	else:
+		var target = 1
+		if len(args) < 3:
+			pass
+		else:
+			target = args[2]
+		if len(args) < 2:
+			pass
+		else:
+			var thing = load(args[1]).instantiate()
+			thing.position = BWTK_Coordinator.get_node("SV_Level").get_node(str(target)).position
+			BWTK_Coordinator.get_node("SV_Level").add_child(thing)
+			BWTK_Coordinator.BroadcastMessageToClients(BWTK_Coordinator.BMSG_SEND_NODE_REFERENCE,[args[1],thing.name,thing.position])
 
 var demo_timeline = []
 

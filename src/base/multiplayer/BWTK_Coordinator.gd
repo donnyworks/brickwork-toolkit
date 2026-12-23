@@ -8,7 +8,7 @@ func GetFunnyID():
 
 var SV_targetMap = "":
 	set(v):
-		if is_running and v != SV_targetMap:
+		if is_running:# and v != SV_targetMap:
 			var map = load(v)
 			if map == null or not map is PackedScene:
 				FPSC_LevelManager.cmd_print("Failed to load level " + v + " - map does not exist or is not a valid scene")
@@ -81,7 +81,10 @@ const BMSG_PLAYER_RESPAWN = 12 # sent by: client | args: none
 
 const BMSG_CHAT_MESSAGE = 13   # sent by: both   | args: chat message text
 
-const BMSG_SEND_NODE_REFERENCE = 14 #sent by: server | args: instance path in game folder, ideal name
+const BMSG_SEND_NODE_REFERENCE = 14 #sent by: server | args: instance path in game folder, ideal name [OARGS: position]
+
+const BMSG_SEND_COLLAPSED_UPDATE = 15#ent by: server | args: node path, node state, added in protocol version 2
+# server will send this in favor of BMSG_SEND_NODE_STATE because it saves bandwidth, and on playit, we NEED that bandwidth
 
 var ActiveClient = ""
 
@@ -147,6 +150,9 @@ func SV_MessageHandler(m_id,m_body,sender):
 					get_node_or_null(str(m_body[0]).replace("C_Level","SV_Level")).FPSC_ApplyInputs(m_body[1])
 		BMSG_CHAT_MESSAGE:
 			BroadcastMessageToClients(BMSG_CHAT_MESSAGE,"[b]" + str(sender) + "[/b] " + m_body)
+		BMSG_SEND_SERVER_CMD:
+			# we run command
+			FPSC_LevelManager.CMDLine(m_body)
 
 func gmod_nocollide_ahh(node:Node):
 	for child in node.get_children():
@@ -280,7 +286,31 @@ func CL_MessageHandler(m_id, m_body):
 		BMSG_SEND_NODE_REFERENCE:
 			var ni = load(m_body[0]).instantiate()
 			ni.name = m_body[1]
+			if len(m_body) > 2:
+				ni.position = m_body[2]
 			get_node("C_Level").add_child(ni)
+		BMSG_SEND_COLLAPSED_UPDATE: # Added in PV2, basically a more efficient version of BMSG_SEND_NODE_STATE
+			for f_body in m_body:
+				print("Applying collapsed update to ",f_body[0])
+				var nodepath = str(f_body[0]).replace("SV_Level","C_Level")
+				if get_node_or_null(nodepath) == null:
+					FPSC_LevelManager.cmd_print("WARN: Could not find node " + nodepath + " CID " + str(multiplayer.get_unique_id()))
+				else:
+					var node = get_node(nodepath)
+					if node is RigidBody3D: # Here's the relevant expected state for a RigidBody3D: [position, rotation, scale, sleeping, frozen, angular_velocity, linear_velocity, FPSC_GetMPState()]
+						# [position, rotation, scale, sleeping, frozen, angular_velocity, linear_velocity, FPSC_GetMPState()]
+						node.position = f_body[1]
+						node.rotation = f_body[2]
+						node.scale = f_body[3]
+						node.sleeping = f_body[4]
+						node.freeze = f_body[5]
+						node.angular_velocity = f_body[6]
+						node.linear_velocity = f_body[7]
+						if "FPSC_ApplyMPState" in node: node.FPSC_ApplyMPState(f_body[8])
+					else:
+						if "FPSC_ApplyMPState" in node: node.FPSC_ApplyMPState(f_body[1])
+						else: FPSC_LevelManager.cmd_print("WARN: Client replicated object " + nodepath + " has no application")
+			
 
 var CL_ChatMessageBuffer = "" # we do use a global, shared buffer for all chat messages ever sent
 
@@ -289,10 +319,18 @@ signal ChatMessage(msg:String)
 func getClientID():
 	return SH_GetClientID()
 
+var tickrate_props = 30
+var tickrate_players = 60
+var tickrate_extraneous = 15
+
+var state_rb = []
+var state_players = []
+var state_extraneous = []
+
 func mass(n:Node): # attend the network protocol en mass
 	for child in n.get_children():
 		if child is RigidBody3D:
-			BroadcastMessageToClients(BMSG_SEND_NODE_STATE,[
+			state_rb.append([
 				child.get_path(),
 				child.position,
 				child.rotation,
@@ -305,12 +343,37 @@ func mass(n:Node): # attend the network protocol en mass
 			])
 		else:
 			if "FPSC_GetMPState" in child:
-				BroadcastMessageToClients(BMSG_SEND_NODE_STATE,[
+				if child is FPSC_Player:
+					state_players.append([child.get_path(),child.FPSC_GetMPState()])
+				else:
+					state_extraneous.append([
 					child.get_path(),
 					child.FPSC_GetMPState()
 				])
 		mass(child)
 
+var elapsed_extr = 0.0
+var elapsed_rb = 0.0
+var elapsed_player = 0.0
+
 func _process(delta: float) -> void:
 	if SV_targetMap != "": # this is the best check for if we're a server or not
-		mass(get_node("SV_Level"))
+		elapsed_extr += delta
+		elapsed_rb += delta
+		elapsed_player += delta
+		if elapsed_extr >= 1.0/float(tickrate_extraneous) or elapsed_rb >= 1.0/float(tickrate_props) or elapsed_player >= 1.0/float(tickrate_players):
+			state_rb = []
+			state_players = []
+			state_extraneous = []
+			mass(get_node("SV_Level"))
+			if elapsed_extr >= 1.0/float(tickrate_extraneous):
+				print("extr. update, sv")
+				BroadcastMessageToClients(BMSG_SEND_COLLAPSED_UPDATE,state_extraneous)
+				elapsed_extr = 0.0
+			if elapsed_rb >= 1.0/float(tickrate_props):
+				print("prop update, sv")
+				BroadcastMessageToClients(BMSG_SEND_COLLAPSED_UPDATE,state_rb)
+				elapsed_rb = 0.0
+			if elapsed_player >= 1.0/float(tickrate_players):
+				BroadcastMessageToClients(BMSG_SEND_COLLAPSED_UPDATE,state_players)
+				elapsed_player = 0.0

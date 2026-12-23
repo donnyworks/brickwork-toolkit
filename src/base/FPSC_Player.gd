@@ -104,9 +104,9 @@ func FPSC_ExecuteFade(fade_color : Color,fade_type : FadeTypes,fade_duration : f
 		if fade_type == FadeTypes.FADE_OUT or fade_type == 2:
 			t.tween_property($TransFade,"self_modulate",Color(1,1,1,1),fade_duration)
 		await get_tree().create_timer(fade_duration).timeout
-		get_tree().paused = false
+		if BWTK_Coordinator.maxplayers < 2: get_tree().paused = false
 	else:
-		get_tree().paused = false
+		if BWTK_Coordinator.maxplayers < 2: get_tree().paused = false
 
 func FPSC_ShowChapterTitle(title:String,color:Color,duration:float,subtext=""):
 	title = FPSC_LocalizationSystem.FPSC_GetLocalString(title)
@@ -182,7 +182,7 @@ func _ready():
 		return
 	else:
 		cl_localPlayer = self
-	get_tree().paused = true
+	if BWTK_Coordinator.maxplayers < 2: get_tree().paused = true
 	FPSC_ExecuteFade(fade_color,fade_type,fade_duration)
 	LegacyViewMode = not FPSC_BuildFeatures.BuildFeatures.FEATURE_DYNAMO
 	if not LegacyViewMode:
@@ -224,7 +224,7 @@ func PlayerButtonHandler(btn_name:String):
 
 func MapButtonHandler(btn_name:String):
 	paused = false
-	get_tree().paused = false
+	if BWTK_Coordinator.maxplayers < 2: get_tree().paused = false
 	var mapName = btn_name.replace("Map: ","")
 	get_tree().change_scene_to_file(FPSC_GlobalState.maps_listed[mapName])
 	pass
@@ -499,7 +499,7 @@ func _process(delta):
 			mapSelectorMap = len(mapNames) - 1
 	if Input.is_action_just_pressed("pause"):
 		paused = not paused
-		get_tree().paused = paused
+		if BWTK_Coordinator.maxplayers < 2: get_tree().paused = paused
 		match Input.mouse_mode:
 			Input.MOUSE_MODE_CAPTURED:
 				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

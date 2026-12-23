@@ -5,13 +5,13 @@ var stale_mode = Input.MOUSE_MODE_VISIBLE
 func _process(delta):
 	if Input.is_action_just_pressed("showconsole"):
 		if not visible:
-			get_tree().paused = true
+			if BWTK_Coordinator.maxplayers < 2: get_tree().paused = true
 			if FPSC_Player.cl_localPlayer != null:
 				FPSC_Player.cl_localPlayer.paused = true
 			stale_mode = Input.mouse_mode
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		else:
-			get_tree().paused = false
+			if BWTK_Coordinator.maxplayers < 2: get_tree().paused = false
 			if FPSC_Player.cl_localPlayer != null:
 				FPSC_Player.cl_localPlayer.paused = false
 			Input.set_mouse_mode(stale_mode)
