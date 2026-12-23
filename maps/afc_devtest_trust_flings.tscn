@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b3beifojhapxm" path="res://instances/mainmenu.tscn" id="3_org82"]
 [ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="4_kapjk"]
 [ext_resource type="Script" uid="uid://cmfhvuspob06n" path="res://src/base/activatables/world/doers/FPSC_ActivatableCreateFromInstance.gd" id="5_fi4gm"]
-[ext_resource type="Script" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="6_k65pt"]
+[ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="6_k65pt"]
 [ext_resource type="Script" uid="uid://dcrkjguyx0gml" path="res://src/base/triggers/FPSC_TriggerCatapult.gd" id="7_j8d35"]
 [ext_resource type="Script" uid="uid://rak8vmaeqnag" path="res://src/base/skybox/FPSC_ViewTexture.gd" id="8_fc0qb"]
 [ext_resource type="Script" uid="uid://ckyi0gdrrolk1" path="res://src/base/skybox/FPSC_SkyboxCamera.gd" id="9_u3138"]
@@ -706,11 +706,11 @@ size = Vector3(0.5576782, 2, 0.34375)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
 
 [node name="ViewTexture" type="SubViewport" parent="Skybox"]
-size = Vector2i(1356, 566)
+size = Vector2i(1356, 632)
 script = ExtResource("8_fc0qb")
 
 [node name="Camera3D" type="Camera3D" parent="Skybox/ViewTexture" node_paths=PackedStringArray("CameraOrigin")]
-transform = Transform3D(-0.959549, -0.042332772, 0.27833903, 0, 0.98863035, 0.15036152, -0.28153983, 0.14427929, -0.94863987, -0.3988589, 38.3582, -0.4370269)
+transform = Transform3D(0.85128814, -0.21046385, 0.48063755, 0, 0.9160272, 0.40111446, -0.5246976, -0.3414641, 0.77980363, 0.5777035, 38.445053, 0.636083)
 fov = 70.01
 script = ExtResource("9_u3138")
 CameraOrigin = NodePath("../../SkyCameraPivot")

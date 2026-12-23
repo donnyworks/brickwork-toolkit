@@ -71,7 +71,7 @@ const BMSG_SEND_LEVEL_UPD = 7 #  sent by: server | args: map
 # bro really said "succ" instead of success :crying:
 
 # this is part of the surface area of FPSC_InstanceActivatable (and by property of also being responsible for the destruction of objects, FPSC_ImpulseDamageActivatable)
-const BMSG_SEND_PACKED_NODE = 9 #sent by: server | args: PackedScene
+const BMSG_SEND_PACKED_NODE = 9 #sent by: server | args: PackedScene, node path (string)
 const BMSG_FREE_SCENE_NODE = 10 #sent by: server | args: node path (string)
 
 # this is part of the surface area for FPSC_Activatable and FPSC_Trigger (both expose on_enter methods, so both can run through this.)
@@ -151,10 +151,10 @@ func gmod_nocollide_ahh(node:Node):
 		if child is CollisionObject3D and not child is StaticBody3D:
 			child.collision_layer = 0
 			child.collision_mask = 0
-		#if child is CSGShape3D: # dear godot: please, next time, just extend CollisionObject3D. it collides. it's an object. it does not need to extend FUCKING VISUALINSTANCE3D-
-		#	child.use_collision = false
-		#	child.collision_layer = 0
-		#	child.collision_mask = 0
+		if child is CSGShape3D and is_solo: # dear godot: please, next time, just extend CollisionObject3D. it collides. it's an object. it does not need to extend FUCKING VISUALINSTANCE3D-
+			child.use_collision = false
+			child.collision_layer = 0
+			child.collision_mask = 0
 		gmod_nocollide_ahh(child)
 
 var cl_map_todo : PackedScene
@@ -262,12 +262,15 @@ func CL_MessageHandler(m_id, m_body):
 			if get_node_or_null(str(m_body).replace("SV_Level","C_Level")) != null:
 				get_node(str(m_body).replace("SV_Level","C_Level")).queue_free()
 		BMSG_SEND_PACKED_NODE:
-			var ps : PackedScene = bytes_to_var_with_objects(m_body)
+			var ps : PackedScene = bytes_to_var_with_objects(m_body[0])
 			var o : Node = ps.instantiate()
 			if o is CollisionObject3D:
 				o.collision_layer = 0
 				o.collision_mask = 0
 			get_node("C_Level").add_child(o)
+			print("Creating object ",o.name," SV path ",m_body[1])
+			if str(o.get_path()) != str(m_body[1]).replace("SV_Level","C_Level"):
+				o.name = str(m_body[1]).rsplit("/",true,1)[1]
 
 var CL_ChatMessageBuffer = "" # we do use a global, shared buffer for all chat messages ever sent
 

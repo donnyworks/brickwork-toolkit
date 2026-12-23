@@ -39,6 +39,13 @@ func _ready():
 	if not preserve_original: instance.queue_free() # We fucking kill the original for existing
 
 func on_enter(_body:Node3D):
+	if not _body.is_inside_tree():
+		push_warning("ATTEMPTED TO INTERACT WITH NULLFIIED OBJECT: UH, NO.")
+		return
+	print("($m) CONTACT COLLISION WITH $e FROM WORLD $w".replace("$m","CLIENT" if BWTK_Coordinator.is_client or BWTK_Coordinator.get_node_or_null("C_World") != null else "SERVER").replace("$e",_body.name).replace("$w",_body.get_parent().name))
+	if BWTK_Coordinator.is_client or _body.get_parent().name == "C_Level":
+		print("THIS OBJECT CANNOT EXIST CLIENT-SIDE!")
+		return # We cannot. Just can't.
 	#if new_inst != null and destroy_preexisting: new_inst.queue_free()
 	print(len(new_insts))
 	if len(new_insts) >= maximum_amount_allowed and destroy_preexisting:
@@ -47,7 +54,10 @@ func on_enter(_body:Node3D):
 			new_insts[0].queue_free()
 		new_insts.remove_at(0)
 	var new_inst = inst.duplicate()
-	get_tree().current_scene.add_child(new_inst)
+	#get_tree().current_scene.add_child(new_inst)
+	# get_tree().current_scene.add_child doesn't work here because current_scene is the game launcher
+	if BWTK_Coordinator.SV_targetMap != "": # targetMap != "", get SV_Level
+		BWTK_Coordinator.get_node("SV_Level").add_child(new_inst) # adds it to replication list
 	new_inst.name = inst.name + str(instance_id)
 	instance_id += 1
 	new_inst.global_position = instantiation_position.global_position
@@ -58,5 +68,5 @@ func on_enter(_body:Node3D):
 		FPSC_LevelManager.set_owner_recursive(new_inst,new_inst)
 		var ps = PackedScene.new()
 		ps.pack(new_inst)
-		BWTK_Coordinator.BroadcastMessageToClients(BWTK_CoordinatorCore.BMSG_SEND_PACKED_NODE,var_to_bytes_with_objects(ps))
+		BWTK_Coordinator.BroadcastMessageToClients(BWTK_CoordinatorCore.BMSG_SEND_PACKED_NODE,[var_to_bytes_with_objects(ps),new_inst.get_path()])
 	just_spawned_node = true

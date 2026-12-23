@@ -9,6 +9,11 @@ class_name FPSC_Portal
 @export var portal_color : bool = true
 
 func _ready():
+	if get_parent().name == "SV_Level":
+		SV_PortalIndex.append(self)
+		SV_ID = len(SV_PortalIndex) - 1
+	else:
+		CL_PortalIndex.append(self)
 	var newmat = StandardMaterial3D.new()
 	if size != Vector3(0.001,2.0,1.0):
 		$CSGBox3D.visible = false
@@ -106,11 +111,41 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 	pass # Replace with function body.
 
 func FPSC_GetMPState():
-	return [position,rotation]
+	return [position,rotation,
+	marked_collider.get_path() if marked_collider != null else null,
+	marked_other_collider.get_path() if marked_other_collider != null else null,
+	other_portal.get_by_id() if other_portal != null else null]
 
 func FPSC_ApplyMPState(state):
 	position = state[0]
 	rotation = state[1]
+	if state[2] != null:
+		if get_node_or_null(str(state[2]).replace("SV_Level","C_Level")) != null:
+			marked_collider = get_node(str(state[2]).replace("SV_Level","C_Level"))
+	if state[3] != null:
+		if get_node_or_null(str(state[3]).replace("SV_Level","C_Level")) != null:
+			marked_other_collider = get_node(str(state[3]).replace("SV_Level","C_Level"))
+	if state[4] != null:
+		if GetPortalFromID(state[4]) != null:
+			other_portal = GetPortalFromID(state[4])
+	
+
+static var SV_PortalIndex = []
+static var CL_PortalIndex = []
+
+static var SV_ID = -1
+
+func _exit_tree() -> void:
+	if self in SV_PortalIndex:
+		SV_PortalIndex[SV_PortalIndex.find(self)] = null
+	else:
+		CL_PortalIndex[CL_PortalIndex.find(self)] = null
+
+func get_by_id():
+	return SV_ID
+
+func GetPortalFromID(id):
+	return CL_PortalIndex[id] if len(CL_PortalIndex) <= id and id > -1 else null
 
 # Add this variable at the top of your FPSC_Portal script
 var bodies_to_ignore: Array[Node3D] = []
