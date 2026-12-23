@@ -81,6 +81,8 @@ const BMSG_PLAYER_RESPAWN = 12 # sent by: client | args: none
 
 const BMSG_CHAT_MESSAGE = 13   # sent by: both   | args: chat message text
 
+const BMSG_SEND_NODE_REFERENCE = 14 #sent by: server | args: instance path in game folder, ideal name
+
 var ActiveClient = ""
 
 var WeaponClassRegistry = {}
@@ -262,8 +264,11 @@ func CL_MessageHandler(m_id, m_body):
 			if get_node_or_null(str(m_body).replace("SV_Level","C_Level")) != null:
 				get_node(str(m_body).replace("SV_Level","C_Level")).queue_free()
 		BMSG_SEND_PACKED_NODE:
+			print("Producing PackedScene object")
 			var ps : PackedScene = bytes_to_var_with_objects(m_body[0])
+			print("PackedScene produced, creating instance")
 			var o : Node = ps.instantiate()
+			print("Instance produced, adding instance.")
 			if o is CollisionObject3D:
 				o.collision_layer = 0
 				o.collision_mask = 0
@@ -271,6 +276,10 @@ func CL_MessageHandler(m_id, m_body):
 			print("Creating object ",o.name," SV path ",m_body[1])
 			if str(o.get_path()) != str(m_body[1]).replace("SV_Level","C_Level"):
 				o.name = str(m_body[1]).rsplit("/",true,1)[1]
+		BMSG_SEND_NODE_REFERENCE:
+			var ni = load(m_body[0]).instantiate()
+			ni.name = m_body[1]
+			get_node("C_Level").add_child(ni)
 
 var CL_ChatMessageBuffer = "" # we do use a global, shared buffer for all chat messages ever sent
 

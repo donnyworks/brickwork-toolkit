@@ -51,7 +51,7 @@ var firing = false:
 	set(v):
 		if FPSC_CanPrimaryFire():
 			if v and not firing:
-				print("start firing")
+				print("start firing ($w)".replace("$w",OwnerPlayer.get_parent().name))
 				FPSC_StartPrimaryFire()
 			if firing and not v:
 				FPSC_EndPrimaryFire()
@@ -98,6 +98,7 @@ func FPSC_Reload():
 	pass # If you were working with a gun, you'd do something like "if round(FPSC_GetPrimaryAmmoCount() / clipSize) > 0, reload"
 
 func FPSC_GivePlayerMyself(player : FPSC_Player):
+	print("Assigning to player ", player.name)
 	OwnerPlayer = player
 	player.currentWeapon = self ## TODO: Add proper inventory system, this is a horrific cheap hack!
 	player.FPSC_SetupViewmodel(viewmodel)

@@ -6,8 +6,8 @@ func FPSC_LoadViewmodel():
 	wpn_portalgun.OwnerWeapon = self
 	return wpn_portalgun
 
-var current_portal1 = null
-var current_portal2 = null
+var current_portal1 : FPSC_Portal = null
+var current_portal2 : FPSC_Portal = null
 var portal_template = preload("res://instances/portal/PortalInstance.tscn")
 var edict = {} # edict because source hates me
 func FPSC_Reload():
@@ -87,16 +87,45 @@ func FPSC_StartPrimaryFire():
 	var point = get_cam_raycast().get_collision_point()
 	var normal = get_cam_raycast().get_collision_normal()
 	if current_portal1 == null:
-		current_portal1 = portal_template.duplicate().instantiate()
-		get_tree().current_scene.add_child(current_portal1)
+		if OwnerPlayer.get_parent().name != "C_Level":
+			print("Registering portal 1 (SERVER)")
+			current_portal1 = portal_template.instantiate()
+			current_portal1.portal_pair_linkage_id = int(OwnerPlayer.name)
+			current_portal1.name = OwnerPlayer.name + "_P1"
+			BWTK_Coordinator.get_node("SV_Level").add_child(current_portal1)
+			#var psp = PackedScene.new()
+			#FPSC_LevelManager.set_owner_recursive(current_portal1,current_portal1)
+			#current_portal1.scene_file_path = portal_template.resource_path
+			#var dupe = current_portal1.duplicate(DUPLICATE_USE_INSTANTIATION)
+			#dupe.set_script(current_portal1.get_script())
+			#psp.pack(dupe) # extremely memory wasteful, but it must be done
+			BWTK_Coordinator.BroadcastMessageToClients(BWTK_Coordinator.BMSG_SEND_NODE_REFERENCE,[portal_template.resource_path,current_portal1.name])
+		else:
+			print("Attempting to register portal 1 (CLIENT, ID $i WORLD $w)".replace("$i",OwnerPlayer.name).replace("$w",OwnerPlayer.get_parent().name))
+			if BWTK_Coordinator.get_node("C_Level").has_node(OwnerPlayer.name + "_P1"):
+				current_portal1 = BWTK_Coordinator.get_node("C_Level").get_node(OwnerPlayer.name + "_P1")
+				current_portal1.portal_pair_linkage_id = int(OwnerPlayer.name) + 128
+			else:
+				return
 	ModifyHelper(current_portal1,point,normal)
 
 func FPSC_StartSecondaryFire():
 	var point = get_cam_raycast().get_collision_point()
 	var normal = get_cam_raycast().get_collision_normal()
 	if current_portal2 == null:
-		current_portal2 = portal_template.duplicate().instantiate()
-		get_tree().current_scene.add_child(current_portal2)
+		if OwnerPlayer.get_parent().name != "C_Level":
+			print("Registering portal 2 (SERVER)")
+			current_portal2 = portal_template.duplicate().instantiate()
+			current_portal2.portal_pair_linkage_id = int(OwnerPlayer.name)
+			current_portal2.name = OwnerPlayer.name + "_P2"
+			BWTK_Coordinator.get_node("SV_Level").add_child(current_portal2)
+			BWTK_Coordinator.BroadcastMessageToClients(BWTK_Coordinator.BMSG_SEND_NODE_REFERENCE,[portal_template.resource_path,current_portal2.name])
+		else:
+			if BWTK_Coordinator.get_node("C_Level").has_node(OwnerPlayer.name + "_P2"):
+				current_portal2 = BWTK_Coordinator.get_node("C_Level").get_node(OwnerPlayer.name + "_P2")
+				current_portal2.portal_pair_linkage_id = int(OwnerPlayer.name) + 128
+			else:
+				return
 	ModifyHelper(current_portal2,point,normal)
 
 func _process(delta: float) -> void:
@@ -124,9 +153,13 @@ func _ready():
 func _on_pickup_radius_body_entered(body: Node3D) -> void:
 	if body is FPSC_Player: # the last check is VERY scary (only runs if local client player) but should be in valid context if fail-early rules exist
 		if body.get_parent() == registered_world or (registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name): # this (registered world = client and body = local player) happens because when running lo, the game disables client collision
-			if registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name: print("Passed LO check: ",body.name," from universe ",body.get_parent().name)
-			FPSC_GivePlayerMyself(body)
-			if registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name: FPSC_GivePlayerMyself(FPSC_Player.cl_localPlayer)
+			#if registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name: print("Passed LO check: ",body.name," from universe ",body.get_parent().name)
+			if registered_world.name == "SV_Level" and body.get_parent().name == "SV_Level":
+				print("Right now, we're the server and we're equipping a weapon. Player ",body.name)
+				FPSC_GivePlayerMyself(body)
+			if registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name:
+				print("Right now, we're the client and we're equipping a weapon. Player ",body.name)
+				FPSC_GivePlayerMyself(FPSC_Player.cl_localPlayer)
 			$PickupRadius.queue_free()
 			visible = false
 		else:

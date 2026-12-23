@@ -7,6 +7,7 @@ class_name FPSC_Portal
 @export var other_portal : FPSC_Portal = null
 @export var portal_pair_linkage_id : int = 0
 @export var portal_color : bool = true
+var lf_linkage_id = 0
 
 func _ready():
 	if get_parent().name == "SV_Level":
@@ -14,6 +15,8 @@ func _ready():
 		SV_ID = len(SV_PortalIndex) - 1
 	else:
 		CL_PortalIndex.append(self)
+		#$PassthroughArea/CollisionShape3D.disabled = true
+		#$Area3D/CollisionShape3D.disabled = true
 	var newmat = StandardMaterial3D.new()
 	if size != Vector3(0.001,2.0,1.0):
 		$CSGBox3D.visible = false
@@ -52,6 +55,12 @@ func _process(delta):
 		$CSGBox3D.material = StandardMaterial3D.new()
 		$CSGBox3D.material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		$CSGBox3D.material.albedo_color = Color(0,0,1)
+	if lf_linkage_id != portal_pair_linkage_id:
+		linked = false # we break the connection
+		if other_portal != null:
+			other_portal.linked = false
+			$Portal1Texture/FPSC_FollowCamera.CameraOrigin = null
+			other_portal.get_node("Portal1Texture/FPSC_FollowCamera").CameraOrigin = null
 	if not linked:
 		$A1.visible = true
 		$A2.visible = true
@@ -73,6 +82,7 @@ func _process(delta):
 		if $RayCast3D.get_collider() is CSGShape3D:
 			$RayCast3D.get_collider().set_layer_mask_value(1,false)
 			$RayCast3D.get_collider().set_layer_mask_value(3,true)
+	lf_linkage_id = portal_pair_linkage_id
 
 var marked_collider : CSGShape3D = null
 
@@ -114,7 +124,8 @@ func FPSC_GetMPState():
 	return [position,rotation,
 	marked_collider.get_path() if marked_collider != null else null,
 	marked_other_collider.get_path() if marked_other_collider != null else null,
-	other_portal.get_by_id() if other_portal != null else null]
+	other_portal.get_by_id() if other_portal != null else null,
+	portal_pair_linkage_id]
 
 func FPSC_ApplyMPState(state):
 	position = state[0]
@@ -125,9 +136,10 @@ func FPSC_ApplyMPState(state):
 	if state[3] != null:
 		if get_node_or_null(str(state[3]).replace("SV_Level","C_Level")) != null:
 			marked_other_collider = get_node(str(state[3]).replace("SV_Level","C_Level"))
-	if state[4] != null:
-		if GetPortalFromID(state[4]) != null:
-			other_portal = GetPortalFromID(state[4])
+	#if state[4] != null:
+	#	if GetPortalFromID(state[4]) != null:
+	#		other_portal = GetPortalFromID(state[4])
+	portal_pair_linkage_id = state[5] + 128
 	
 
 static var SV_PortalIndex = []
@@ -173,7 +185,31 @@ func _on_passthrough_area_body_entered(body: Node3D) -> void:
 				marked_collider.use_collision = false
 			if marked_other_collider != null: 
 				marked_other_collider.use_collision = false
+		if get_parent().name == "C_Level":
+			if body is FPSC_Player:
+				var exit_facing_flip := Basis(Vector3.UP, PI)
+				var portal_delta_basis := other_portal.global_transform.basis * exit_facing_flip * global_transform.affine_inverse().basis
+				portal_delta_basis = portal_delta_basis.orthonormalized()
 
+				var entity_pos := body.global_transform.origin
+				var relative_pos := entity_pos - global_transform.origin
+				
+				# Keep a modest safety push out of the wall/floor surface
+				var exit_forward := -other_portal.global_transform.basis.z.normalized()
+				var safety_push := exit_forward * 0.05 # Increased this because we weren't clipping 
+				print(exit_forward)
+				if exit_forward.z > 0.25:
+					safety_push = Vector3(safety_push.x,-safety_push.z,safety_push.y)*10.0
+				print(safety_push)
+				
+				var final_position := other_portal.global_transform.origin + (portal_delta_basis * relative_pos) + safety_push
+
+				# Tell the destination portal to ignore this body when it arrives
+				other_portal.bodies_to_ignore.append(body)
+				FPSC_Player.cl_localPlayer.global_transform.origin = final_position
+				FPSC_Player.cl_localPlayer.global_transform.basis = portal_delta_basis * FPSC_Player.cl_localPlayer.global_transform.basis
+				FPSC_Player.cl_localPlayer.global_rotation *= Vector3(0,1,0)
+			return
 		# --- TRANSLATION MATH ---
 		var exit_facing_flip := Basis(Vector3.UP, PI)
 		var portal_delta_basis := other_portal.global_transform.basis * exit_facing_flip * global_transform.affine_inverse().basis
@@ -197,7 +233,9 @@ func _on_passthrough_area_body_entered(body: Node3D) -> void:
 		# Apply complete transform
 		body.global_transform.origin = final_position
 		body.global_transform.basis = portal_delta_basis * body.global_transform.basis
-
+		if body.name == "1" and body.get_parent().name == "SV_Level":
+			FPSC_Player.cl_localPlayer.global_transform.origin = final_position
+			FPSC_Player.cl_localPlayer.global_transform.basis = body.global_transform.basis
 		# Rotate velocity using your clean inline dynamic statement
 		var body_velocity : Vector3 = body.velocity if "velocity" in body else body.linear_velocity
 		var rotated_velocity = portal_delta_basis * body_velocity
@@ -211,6 +249,8 @@ func _on_passthrough_area_body_entered(body: Node3D) -> void:
 			body.move_and_slide()
 		if body is FPSC_Player: body.global_rotation.x = 0
 		if body is FPSC_Player: body.global_rotation.z = 0
+		if body.name == "1" and body.get_parent().name == "SV_Level":
+			FPSC_Player.cl_localPlayer.global_rotation *= Vector3(0,1,0)
 
 
 # Clean up the array when they leave the destination portal

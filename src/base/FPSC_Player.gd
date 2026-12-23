@@ -701,7 +701,8 @@ func FPSC_GetInputs():
 		stored_crouch,
 		stored_sprint,
 		currentWeapon.FPSC_GetInputs() if currentWeapon != null else [],
-		stored_interact]
+		stored_interact,
+		currentWeapon.get_path() if currentWeapon != null else null]
 
 func FPSC_ApplyInputs(m_args):
 	stored_jump = m_args[0]
@@ -713,6 +714,15 @@ func FPSC_ApplyInputs(m_args):
 	stored_sprint = m_args[5]
 	if currentWeapon != null and m_args[6] != []: currentWeapon.FPSC_ApplyInputs(m_args[6]) # if m_args[6] is null, it means the local client hasn't wielded their weapon yet
 	stored_interact = m_args[7]
+	if currentWeapon == null and m_args[8] != null: # inverse of previous operation in GetMPState
+		var state = [0,0,0,0,0,0,0,m_args[8]]
+		if get_node_or_null(str(state[7]).replace("C_Level","SV_Level")) != null:
+			currentWeapon = get_node_or_null(str(state[7]).replace("C_Level","SV_Level"))
+			currentWeapon.FPSC_GivePlayerMyself(self)
+		else:
+			if not AS_SUPPRESS_ERR:
+				push_error("Could not equip weapon: No such weapon (ref: $w)".replace("$w",str(state[7])))
+				AS_SUPPRESS_ERR = true
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
