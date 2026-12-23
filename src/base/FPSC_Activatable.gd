@@ -3,6 +3,19 @@ class_name FPSC_Activatable
 
 @export var delay := 0.0 ## Delay, in seconds
 
+func recrursive(n:Node):
+	if n.get_parent() == null:
+		push_error("Cannot continue: Level not loaded properly!")
+		owner_world = null
+		return
+	if n.get_parent().name == "C_Level" or n.get_parent().name == "SV_Level":
+		owner_world = n.get_parent()
+		return
+	recrursive(n.get_parent())
+
+var owner_world = null
+func _ready(): owner_world = recrursive(self)
+
 func on_enter(_body:Node3D): pass
 	#print("Replace this with function body.")
 

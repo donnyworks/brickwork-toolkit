@@ -180,7 +180,7 @@ func BroadcastMessageToClients(msg_id,msg_body):
 	if maxplayers == 1: return # We never started a server in this timeline so...
 	rpc("RecieveMessageFromServer",{"id":msg_id,"body":msg_body,"departure":Time.get_unix_time_from_system()})
 
-@rpc("any_peer")
+@rpc("any_peer","unreliable")
 func RecieveMessageFromClient(data_struct):
 	if data_struct.departure >= latest_departures[SH_GetClientID() if not "_src" in data_struct else 1]:
 		latest_departures[SH_GetClientID() if not "_src" in data_struct else 1] = data_struct.departure
@@ -189,7 +189,7 @@ func RecieveMessageFromClient(data_struct):
 		print("[From: $] Message out of date, not processing.".replace("$",str(SH_GetClientID())))
 		return
 
-@rpc("any_peer")
+@rpc("any_peer","unreliable")
 func RecieveMessageFromServer(data_struct):
 	if data_struct.departure >= latest_departures_c[1]:
 		latest_departures_c[1] = data_struct.departure

@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Brickwork Toolkit"
+config/description="It's like Masonry Toolkit except it sucks and supports multiplayer"
 run/main_scene="uid://bm28tpux1v4u4"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Brickwork Toolkit"
 config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://bqwblabm5joiu"
+config/windows_native_icon="res://BWTK_ProtoLogo.ico"
 
 [autoload]
 

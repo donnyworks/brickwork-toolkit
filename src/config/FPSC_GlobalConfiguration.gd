@@ -231,7 +231,7 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	DisplayServer.window_set_title(metadata.GameName)
-	if get_tree().current_scene.scene_file_path != "res://instances/core/gameboot.tscn":
+	if get_tree().current_scene.scene_file_path != "res://instances/core/gameboot.tscn" and get_tree().current_scene.scene_file_path != "res://instances/mainmenu.tscn":
 		SpecialLaunchMap = get_tree().current_scene.scene_file_path
 		get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
 	#ChangeLevel("res://instances/mainmenu.tscn")

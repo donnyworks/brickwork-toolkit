@@ -70,6 +70,7 @@ func animate_door_open():
 	var t1 = create_tween()
 	t1.set_pause_mode(Tween.TWEEN_PAUSE_BOUND)
 	current_tween = t1.tween_property(object_as_door,"position",ending_position,time)
+	current_tween.connect("finished",func(): current_tween = null)
 
 func on_enter(_body:Node3D):
 	print("Bodyiingg")
@@ -81,6 +82,7 @@ func animate_door_close():
 	var t1 = create_tween()
 	t1.set_pause_mode(Tween.TWEEN_PAUSE_BOUND)
 	current_tween = t1.tween_property(object_as_door,"position",starting_position,time)
+	current_tween.connect("finished",func(): current_tween = null)
 
 func on_exit(_body:Node3D):
 	print("Bodiing")

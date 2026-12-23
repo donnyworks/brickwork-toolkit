@@ -9,6 +9,14 @@ class_name FPSC_BaseMotionAI
 signal OnAnimationFinished()
 signal OnPathingFinished()
 
+func FPSC_GetMPState():
+	return [position,rotation,velocity]
+
+func FPSC_SetMPState(state):
+	position = state[0]
+	rotation = state[1]
+	velocity = state[2]
+
 func _ready():
 	assert(agent != null,"Whoops! You have to put the agent in your computer!")
 	agent.target_desired_distance = 1.5

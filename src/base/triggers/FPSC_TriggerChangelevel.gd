@@ -1,4 +1,4 @@
-extends FPSC_Trigger
+extends FPSC_ServerTrigger
 class_name FPSC_TriggerChangelevel
 
 @export var other_level : PackedScene

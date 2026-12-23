@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cbuoxl6trvib2"]
+
+[resource]
+resource_local_to_scene = true
+albedo_color = Color(0.43776292, 0.43776295, 0.43776277, 1)

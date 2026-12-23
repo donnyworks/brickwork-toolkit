@@ -177,6 +177,7 @@ func _ready():
 	wpn.OwnerPlayer = self
 	currentWeapon = wpn
 	get_parent().add_child.call_deferred(wpn)
+	sessionPlayers.append(self)
 	if isSimulated:
 		@warning_ignore("confusable_local_declaration")
 		return
@@ -189,7 +190,6 @@ func _ready():
 		dynamo_setup_lightmodel()
 	$Camera3D.fov = fov_desired
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	sessionPlayers.append(self)
 	BWTK_Coordinator.ChatMessage.connect(OnChatMessageRecieved)
 	await get_tree().process_frame
 	mapNames = FPSC_GlobalState.maps_listed.keys()

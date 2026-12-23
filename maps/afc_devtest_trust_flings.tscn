@@ -710,7 +710,7 @@ size = Vector2i(1356, 632)
 script = ExtResource("8_fc0qb")
 
 [node name="Camera3D" type="Camera3D" parent="Skybox/ViewTexture" node_paths=PackedStringArray("CameraOrigin")]
-transform = Transform3D(0.85128814, -0.21046385, 0.48063755, 0, 0.9160272, 0.40111446, -0.5246976, -0.3414641, 0.77980363, 0.5777035, 38.445053, 0.636083)
+transform = Transform3D(0.85128814, -0.21046384, 0.48063755, 0, 0.9160271, 0.40111446, -0.5246976, -0.34146407, 0.77980363, 0.5777035, 38.445053, 0.636083)
 fov = 70.01
 script = ExtResource("9_u3138")
 CameraOrigin = NodePath("../../SkyCameraPivot")

@@ -1,0 +1,100 @@
+[gd_scene load_steps=7 format=3 uid="uid://bkaqvu2ucqymb"]
+
+[ext_resource type="Script" uid="uid://bkw0h30qk5x7i" path="res://src/base/FPSC_InteractivityMarker.gd" id="1_jkvae"]
+
+[sub_resource type="GDScript" id="GDScript_hl2lp"]
+resource_name = "CommentaryNode"
+script/source = "extends Node3D
+
+@export var voicelines : Array[AudioStream]
+@export var caption_base : String = \"Commentary.[NAME].\"
+@export var actions : Dictionary[int,FPSC_Activatable]
+
+var i = 1
+
+func toggle_commentary():
+	if not BWTK_Coordinator.maxplayers == 1: return # maxplayers > 1? no.
+	if $AudioStreamPlayer.playing:
+		$AudioStreamPlayer.stop()
+		if i + 1 in actions:
+			actions[i + 1]._delay_on_enter(FPSC_Player.cl_localPlayer)
+		i = 1
+		
+	else:
+		for voiceline in voicelines:
+			if i in actions:
+				actions[i]._delay_on_enter(FPSC_Player.cl_localPlayer) # sessionPlayer is deprecated. Bite me.
+			$AudioStreamPlayer.stream = voiceline
+			$AudioStreamPlayer.play()
+			FPSC_CaptionSystem.FPSC_AddCaptionLine(caption_base + (\"\" if i > 9 else \"0\") + str(i),voiceline.get_length() + 2)
+			await get_tree().create_timer(voiceline.get_length() - $AudioStreamPlayer.get_playback_position()).timeout
+			i += 1
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr4sn"]
+shading_mode = 0
+albedo_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[sub_resource type="GDScript" id="GDScript_jkvae"]
+resource_name = "FakeBillboard"
+script/source = "extends Node3D
+
+
+func _process(delta: float) -> void:
+	if get_viewport().get_camera_3d() == null: return
+	look_at(get_viewport().get_camera_3d().global_position)
+	rotation.x = 0
+	rotation.z = 0
+	rotation.y += deg_to_rad(90)
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hl2lp"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_clk7c"]
+resource_name = "MockActivatable"
+script/source = "extends FPSC_Activatable
+
+func on_enter(_body:Node3D):
+	if _body is FPSC_Player:
+		get_parent().toggle_commentary()
+"
+
+[node name="CommentaryNode" type="Node3D"]
+script = SubResource("GDScript_hl2lp")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." groups=["Non-Portalable"]]
+use_collision = true
+flip_faces = true
+radius = 0.58724636
+material = SubResource("StandardMaterial3D_jr4sn")
+
+[node name="FPSC_InteractivityMarker" type="Node" parent="CSGSphere3D" node_paths=PackedStringArray("activatable")]
+script = ExtResource("1_jkvae")
+activatable = NodePath("../../MockActivatable")
+
+[node name="Node3D" type="Node3D" parent="."]
+script = SubResource("GDScript_jkvae")
+
+[node name="1" type="CSGSphere3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.272)
+flip_faces = true
+radius = 0.070044175
+material = SubResource("StandardMaterial3D_hl2lp")
+
+[node name="2" type="CSGSphere3D" parent="Node3D"]
+flip_faces = true
+radius = 0.070044175
+material = SubResource("StandardMaterial3D_hl2lp")
+
+[node name="3" type="CSGSphere3D" parent="Node3D"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.1911203e-08, 0, -0.27392316)
+flip_faces = true
+radius = 0.070044175
+material = SubResource("StandardMaterial3D_hl2lp")
+
+[node name="MockActivatable" type="Node" parent="."]
+script = SubResource("GDScript_clk7c")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

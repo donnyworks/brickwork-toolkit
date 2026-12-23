@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8qn3k737kmjr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scyyt"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[node name="CSGBox3D22" type="CSGBox3D" groups=["Non-Portalable"]]
+use_collision = true
+size = Vector3(1, 0.36083984, 2)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008178711, -0.07171631, -0.009887695)
+operation = 2
+use_collision = true
+size = Vector3(0.904541, 0.36083984, 1.916748)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+radius = 0.064941406
+height = 1.98
+material = SubResource("StandardMaterial3D_scyyt")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.24426267, 0, 0)
+radius = 0.064941406
+height = 1.98
+material = SubResource("StandardMaterial3D_scyyt")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.25386775, 0, 0)
+radius = 0.064941406
+height = 1.98
+material = SubResource("StandardMaterial3D_scyyt")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95496345, 0)
+light_energy = 0.75
+shadow_enabled = true
+omni_range = 11.784538

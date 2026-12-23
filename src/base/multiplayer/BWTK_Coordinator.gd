@@ -6,6 +6,11 @@ var sv_cheats = 1
 func GetFunnyID():
 	return CL_GetClientID()
 
+func recitems(n:Node):
+	for item in n.get_children():
+		if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
+		else: recitems(item)
+
 var SV_targetMap = "":
 	set(v):
 		if is_running:# and v != SV_targetMap:
@@ -20,7 +25,7 @@ var SV_targetMap = "":
 				scn.name = "SV_Level" # this is important
 				if scn is Node3D: scn.visible = false # this is also important
 				player_spawnpoints = []
-				for item in scn.get_children(): if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
+				recitems(scn)
 				add_child(scn)
 				# readd all players
 				for player in playerlist:
@@ -41,7 +46,7 @@ func SV_Init():
 	var scn : Node = map.instantiate()
 	scn.name = "SV_Level" # this is important
 	if scn is Node3D: scn.visible = false # this is also important
-	for item in scn.get_children(): if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
+	recitems(scn)
 	add_child(scn)
 
 var enumerated = [
@@ -291,7 +296,7 @@ func CL_MessageHandler(m_id, m_body):
 			get_node("C_Level").add_child(ni)
 		BMSG_SEND_COLLAPSED_UPDATE: # Added in PV2, basically a more efficient version of BMSG_SEND_NODE_STATE
 			for f_body in m_body:
-				print("Applying collapsed update to ",f_body[0])
+				#print("Applying collapsed update to ",f_body[0])
 				var nodepath = str(f_body[0]).replace("SV_Level","C_Level")
 				if get_node_or_null(nodepath) == null:
 					FPSC_LevelManager.cmd_print("WARN: Could not find node " + nodepath + " CID " + str(multiplayer.get_unique_id()))
@@ -367,11 +372,11 @@ func _process(delta: float) -> void:
 			state_extraneous = []
 			mass(get_node("SV_Level"))
 			if elapsed_extr >= 1.0/float(tickrate_extraneous):
-				print("extr. update, sv")
+				#print("extr. update, sv")
 				BroadcastMessageToClients(BMSG_SEND_COLLAPSED_UPDATE,state_extraneous)
 				elapsed_extr = 0.0
 			if elapsed_rb >= 1.0/float(tickrate_props):
-				print("prop update, sv")
+				#print("prop update, sv")
 				BroadcastMessageToClients(BMSG_SEND_COLLAPSED_UPDATE,state_rb)
 				elapsed_rb = 0.0
 			if elapsed_player >= 1.0/float(tickrate_players):
