@@ -259,7 +259,8 @@ func CL_MessageHandler(m_id, m_body):
 			if trigger_path == null or target_path == null:
 				push_warning("Cannot. Just can't.")
 				return
-			trigger_path.on_enter(target_path) if m_body[2] else trigger_path.on_exit(target_path)
+			#trigger_path.on_enter(target_path) if m_body[2] else trigger_path.on_exit(target_path)
+			trigger_path.call_deferred("on_enter" if m_body[2] else "on_exit",target_path)
 		BMSG_FREE_SCENE_NODE:
 			if get_node_or_null(str(m_body).replace("SV_Level","C_Level")) != null:
 				get_node(str(m_body).replace("SV_Level","C_Level")).queue_free()

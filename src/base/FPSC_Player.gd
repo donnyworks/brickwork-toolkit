@@ -475,10 +475,9 @@ func _process(delta):
 	if isSimulated:
 		#print("Simulating character " + name)
 		$Camera3D.current = false
-		$TextureRect.visible = false
-		$MapSelectionLabel.visible = false
-		$TransFade.visible = false
-		$health.visible = false
+		for child in get_children():
+			if "visible" in child and not child is VisualInstance3D and not child is Camera3D:
+				child.visible = false
 		return
 	if not is_inside_tree(): return
 	if not LegacyViewMode:

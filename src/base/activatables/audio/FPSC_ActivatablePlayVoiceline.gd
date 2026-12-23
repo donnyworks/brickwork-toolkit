@@ -11,9 +11,20 @@ class_name FPSC_VoicelineActivatable
 var executed := false
 
 func _ready():
+	dad(self)
 	if character_voiceline.resource_path.contains("res://sound/vo"): # Ripe for localization!
 		if FileAccess.file_exists(character_voiceline.resource_path.replace("res://sound/vo","res://sound/vo_" + FPSC_LocalizationSystem.language)):
 			character_voiceline = load(character_voiceline.resource_path.replace("res://sound/vo","res://sound/vo_" + FPSC_LocalizationSystem.language))
+
+var parent_universe = null
+
+func dad(n:Node):
+	if n.get_parent() == get_node("/root"):
+		return
+	if n.get_parent().name == "C_Level" or n.get_parent().name == "SV_Level":
+		parent_universe = n.get_parent()
+		return
+	dad(n.get_parent())
 
 func on_enter(_body:Node3D):
 	if execute_once:
@@ -24,7 +35,8 @@ func on_enter(_body:Node3D):
 		await get_tree().create_timer(voiceline_player.stream.get_length() - voiceline_player.get_playback_position()).timeout
 	voiceline_player.stream = character_voiceline
 	voiceline_player.play()
-	FPSC_CaptionSystem.FPSC_AddCaptionLine(FPSC_LocalizationSystem.FPSC_GetLocalString(localized_caption),character_voiceline.get_length())
+	if (BWTK_Coordinator.is_client or parent_universe.name == "C_Level"): FPSC_CaptionSystem.FPSC_AddCaptionLine(FPSC_LocalizationSystem.FPSC_GetLocalString(localized_caption),character_voiceline.get_length())
 	await voiceline_player.finished
+	if (BWTK_Coordinator.is_client or parent_universe.name == "C_Level"): return
 	if execute_after_playing != null:
-		execute_after_playing.on_enter(_body)
+		execute_after_playing._on_enter(_body)
