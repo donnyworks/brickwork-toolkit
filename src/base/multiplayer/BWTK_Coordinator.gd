@@ -21,7 +21,7 @@ var SV_targetMap = "":
 				FPSC_LevelManager.cmd_print("Failed to load level " + v + " - map does not exist or is not a valid scene")
 			else:
 				SV_targetMap = v
-				get_node("SV_Level").free() # we cannot queue, we must FUCKING EXTERMINATE.
+				if has_node("SV_Level"): get_node("SV_Level").free() # we cannot queue, we must FUCKING EXTERMINATE.
 				BroadcastMessageToClients(BMSG_SEND_LEVEL_UPD,[v])
 				var scn : Node = map.instantiate()
 				scn.name = "SV_Level" # this is important

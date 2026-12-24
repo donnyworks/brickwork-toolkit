@@ -33,6 +33,7 @@ static var viewControllers = []
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not is_inside_tree(): return
+	if owner_world == null: return
 	if owner_world.name == "SV_Level": return
 	if FPSC_Player.cl_localPlayer == null:
 		target_camera.current = false

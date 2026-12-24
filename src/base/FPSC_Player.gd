@@ -370,7 +370,7 @@ func _process(delta):
 		$Camera3D/RayCast3D/Sprite3D.global_position = $Camera3D/RayCast3D.get_collision_point()
 	if host_object != null:
 		host_object.visible = FPSC_LevelManager.propvis
-		if $Camera3D/GrabCast.is_colliding():
+		if $Camera3D/GrabCast.is_colliding() and $Camera3D/GrabCast.get_collider() != host_object:
 			var host_collider = null
 			for object in host_object.get_children():
 				if object is CollisionShape3D:
@@ -383,6 +383,7 @@ func _process(delta):
 			host_object.freeze = true
 			host_object.global_position = $Camera3D/RayEndpoint.global_position
 	if stored_interact:
+		stored_interact = false
 		if $Camera3D/GrabCast.is_colliding():
 			if $Camera3D/GrabCast.get_collider() is RigidBody3D:
 				if pocket_object != null and host_object != null:
@@ -485,6 +486,7 @@ func _process(delta):
 	if not is_inside_tree(): return
 	if not LegacyViewMode:
 		dynamo_cam_track()
+	$ViewmodelRenderer.world_3d.environment = get_world_3d().environment
 	$health.text = str(int(floor(health))) # finally, after 6 months, patched decimals appearing in the player's HP value when they got damaged
 	$velocity.volume_linear = min(max((velocity.length() - SPEED_SPRINT)/velocity_music_threshold,0.0),1.0)
 	camera_fov_extents = [FPSC_LevelManager.fov, FPSC_LevelManager.fov + 10.0]

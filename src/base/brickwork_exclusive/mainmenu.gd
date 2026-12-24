@@ -56,7 +56,7 @@ class_name DefaultImpl_MainMenu
 
 func on_chapter_selected(map:String):
 	BWTK_Coordinator.maxplayers = 1 # quick fix, why wasn't this here in history-hall?
-	# answer: it's here now
+	# well, I just overwrote the entire src/base/ directory just to be safe that we're up to date with atc_legacy
 	FPSC_LevelManager.ChangeLevel("res://maps/" + map + ".tscn")
 	if is_instance_valid(self) and is_inside_tree():
 		get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")

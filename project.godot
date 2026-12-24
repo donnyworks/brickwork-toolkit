@@ -26,6 +26,11 @@ FPSC_LevelManager="*res://src/config/FPSC_GlobalConfiguration.gd"
 FPSC_CaptionSystem="*res://instances/CaptionSystem.tscn"
 FPSC_ConsoleInstance="*res://instances/console.tscn"
 
+[global_group]
+
+lights=""
+Non-Portalable=""
+
 [input]
 
 showconsole={
