@@ -162,6 +162,10 @@ func _ready():
 	if get_parent().name != "C_Level" and get_parent().name != "SV_Level":
 		queue_free()
 		return
+	if not name.is_valid_int():
+		queue_free()
+		BWTK_Coordinator.player_spawnpoints.append([global_position,global_rotation])
+		return
 	$velocity.stream = velocity_music
 	$velocity.autoplay = true
 	$velocity.playing = true
@@ -567,7 +571,10 @@ func _process(delta):
 	if health <= 0:
 		$Camera3D.position.y = -0.2
 		if Input.is_action_just_pressed("ui_accept"):
-			BWTK_Coordinator.SendMessageToServer(BWTK_CoordinatorCore.BMSG_PLAYER_RESPAWN,null)
+			if BWTK_Coordinator.maxplayers > 1 or BWTK_Coordinator.is_client:
+				BWTK_Coordinator.SendMessageToServer(BWTK_CoordinatorCore.BMSG_PLAYER_RESPAWN,null)
+			else:
+				FPSC_LevelManager.ChangeLevel(BWTK_Coordinator.SV_targetMap)
 		return
 	else:
 		$Camera3D.position.y = 0.7
