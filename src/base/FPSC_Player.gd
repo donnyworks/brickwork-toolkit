@@ -66,7 +66,7 @@ var LegacyViewMode = false
 
 var health = 100:
 	set(v):
-		if v <= 0:
+		if v <= 0 and health > 0: # this prevents duped player deaths caused by infinitely touching an ImpulseDamageActivatable
 			FPSC_ExecuteFade(Color(1,0,0,0.5),FadeTypes.FADE_IN,2)
 			$death.play()
 			FPSC_CaptionSystem.FPSC_AddCaptionLine("Player.Death")
@@ -179,7 +179,6 @@ func _ready():
 	get_parent().add_child.call_deferred(wpn)
 	sessionPlayers.append(self)
 	if isSimulated:
-		@warning_ignore("confusable_local_declaration")
 		return
 	else:
 		cl_localPlayer = self
@@ -482,7 +481,7 @@ func _process(delta):
 	if not is_inside_tree(): return
 	if not LegacyViewMode:
 		dynamo_cam_track()
-	$health.text = str(floor(health))
+	$health.text = str(int(floor(health))) # finally, after 6 months, patched decimals appearing in the player's HP value when they got damaged
 	$velocity.volume_linear = min(max((velocity.length() - SPEED_SPRINT)/velocity_music_threshold,0.0),1.0)
 	camera_fov_extents = [FPSC_LevelManager.fov, FPSC_LevelManager.fov + 10.0]
 	$MapSelectionLabel.text = """Map Selector

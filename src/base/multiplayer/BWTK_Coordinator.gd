@@ -33,7 +33,7 @@ var SV_targetMap = "":
 					pi.name = str(player)
 					if len(player_spawnpoints) > 0:
 						pi.position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
-						pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
+						pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][1]
 					get_node("SV_Level").add_child(pi)
 		else:
 			SV_targetMap = v
@@ -134,7 +134,7 @@ func SV_HandlePlayerJoin(player_id):
 	pi.name = str(player_id)
 	if len(player_spawnpoints) > 0:
 		pi.position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
-		pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
+		pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][1]
 	get_node("SV_Level").add_child(pi)
 
 func SOLO_OnKicked():
@@ -158,6 +158,14 @@ func SV_MessageHandler(m_id,m_body,sender):
 		BMSG_SEND_SERVER_CMD:
 			# we run command
 			FPSC_LevelManager.CMDLine(m_body)
+		BMSG_PLAYER_RESPAWN:
+			get_node("SV_Level").get_node(str(sender)).health = 100
+			if len(player_spawnpoints) > 0:
+				get_node("SV_Level").get_node(str(sender)).position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
+				get_node("SV_Level").get_node(str(sender)).rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][1]
+			else:
+				get_node("SV_Level").get_node(str(sender)).position = Vector3.ZERO
+				get_node("SV_Level").get_node(str(sender)).rotation = Vector3.ZERO
 
 func gmod_nocollide_ahh(node:Node):
 	for child in node.get_children():

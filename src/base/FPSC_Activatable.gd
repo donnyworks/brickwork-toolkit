@@ -14,7 +14,8 @@ func recrursive(n:Node):
 	recrursive(n.get_parent())
 
 var owner_world = null
-func _ready(): owner_world = recrursive(self)
+func _ready():
+	owner_world = recrursive(self)
 
 func on_enter(_body:Node3D): pass
 	#print("Replace this with function body.")
