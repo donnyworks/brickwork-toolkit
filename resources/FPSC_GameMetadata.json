@@ -1,20 +1,23 @@
-
 {
-	"GameName":"History Hall: Redux",
-	"Version":"1.0",
-	"GameInternalName":"HistoryHall",
+	"GameName":"Aerial Testing Course",
+	"Version":"1.0 [Chapter 1 Playtest]",
+	"GameInternalName":"atc",
 	"Chapters":{
-		"introanim":"chapter0_image.png",
-		"devtest/devtest2":"chapter0_image.png"
+		"afc_ch1_intro":"chapter0_image.png",
+		"afc_ch1_fling_over_goo":"chapter1_image.png",
 	},
 	"BonusChapters":{
+		"nullified/afc_ch1_escape_attempt":"scrapter2_backoffices.png",
+		"nullified/afc_ch2_surprise":"chapter0_image.png",
+		"nullified/afc_devtest_trust_flings":"devtest_trustflings.png",
+		"afc_ch1_intro_hard":"chapter0_image.png",
 	},
 	"BackgroundMaps":[
-        "devtest/background_devtest2"
+		"afc_ch1_background"
 	],
 	"HasMultiplayer":false,
 	"SupportsChapters":true,
-	"SupportsBonusChapters":false,
+	"SupportsBonusChapters":true,
 	"BuildFeatures":{
 		"FEATURE_SRCBOX":true,
 		"FEATURE_TESTWPN":false,
@@ -25,11 +28,14 @@
 	"DebugMapList":{
 		"DYNAMO lighting system test":"res://maps/devtest/FPSC_Test.tscn",
 		"Physics testing area":"res://maps/devtest/devtest2.tscn",
+		"Aerial Testing Course":"res://maps/afc_ch1_intro.tscn",
 		"Portal testing area":"res://maps/devtest/devtest_portals.tscn",
-		"Catapult testing area":"res://maps/devtest/devtest_catapult.tscn",
-		"NPC testing area":"res://maps/devtest/devtest_pathfinder.tscn"
+		"NPC testing area":"res://maps/devtest/devtest_pathfinder.tscn",
+		"ATC zoo area":"res://maps/zoo_afc_elements.tscn"
 	},
 	"CheckboxValues":{
-		"propvis":"Show Held Props"
+		"legacy_buttons":"Enable Legacy Buttons",
+		"propvis":"Show Held Props",
+		"disable_box_dropper_logic":"Animated Box Droppers (Unstable)"
 	}
 }

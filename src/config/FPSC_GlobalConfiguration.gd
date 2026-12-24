@@ -141,7 +141,7 @@ var fov = 75.0
 
 var legacy_buttons = false
 var propvis = true
-var disable_box_dropper_logic = false
+var disable_box_dropper_logic = true
 
 var server = TCPServer.new()
 

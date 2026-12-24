@@ -1,0 +1,121 @@
+[gd_scene load_steps=13 format=3 uid="uid://dkrwbd8coiujm"]
+
+[ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="1_kkakh"]
+[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="2_vnuue"]
+[ext_resource type="AudioStream" uid="uid://blb0v2bitmuch" path="res://sound/afc-sfx/floor_button_down.wav" id="3_ihdyw"]
+[ext_resource type="Script" uid="uid://b6e7p2uycpn08" path="res://src/base/FPSC_SettingVisibilityController.gd" id="3_vnuue"]
+[ext_resource type="AudioStream" uid="uid://c1l17iw7qlxfv" path="res://sound/afc-sfx/floor_button_up.wav" id="4_mfjji"]
+[ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="5_mfjji"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ayas8"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ip3cr"]
+albedo_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ihdyw"]
+height = 0.6582031
+radius = 0.93896484
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkakh"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnuue"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihdyw"]
+albedo_color = Color(0.6790145, 2.815649e-06, 5.7756904e-07, 1)
+
+[node name="prefab_geomesh_button" type="Node3D"]
+
+[node name="new" type="Node3D" parent="."]
+
+[node name="CSGBox3D51" type="CSGCylinder3D" parent="new" groups=["Non-Portalable"]]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0.2809161, 0)
+radius = 0.94140625
+height = 0.2203125
+sides = 16
+material = SubResource("StandardMaterial3D_ayas8")
+
+[node name="FPSC_DoorActivatable" type="Node" parent="new/CSGBox3D51" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("1_kkakh")
+object_as_door = NodePath("..")
+move_direction = 2
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="CSGBox3D50" type="CSGCylinder3D" parent="new" groups=["Non-Portalable"]]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0.052208304, 0)
+radius = 1.25
+height = 0.133
+sides = 16
+material = SubResource("StandardMaterial3D_ip3cr")
+
+[node name="CSGBox3D52" type="CSGCylinder3D" parent="new" groups=["Non-Portalable"]]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0.1855973, 0)
+radius = 1.25
+height = 0.133
+sides = 16
+material = SubResource("StandardMaterial3D_ip3cr")
+
+[node name="CSGBox3D53" type="CSGCylinder3D" parent="new/CSGBox3D52" groups=["Non-Portalable"]]
+operation = 2
+radius = 1.0371094
+height = 0.133
+sides = 16
+material = SubResource("StandardMaterial3D_ip3cr")
+
+[node name="relay_button_dwon" type="Area3D" parent="new" node_paths=PackedStringArray("activated")]
+script = ExtResource("2_vnuue")
+activated = [NodePath("../CSGBox3D51/FPSC_DoorActivatable"), NodePath("../FPSC_SoundPlayerActivatable"), NodePath("../FPSC_SoundPlayerActivatable2")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="new/relay_button_dwon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31640625, 0)
+shape = SubResource("CylinderShape3D_ihdyw")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="new"]
+stream = ExtResource("3_ihdyw")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="new"]
+stream = ExtResource("4_mfjji")
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="new" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("5_mfjji")
+stream_player = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="FPSC_SoundPlayerActivatable2" type="Node" parent="new" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("5_mfjji")
+stream_player = NodePath("../AudioStreamPlayer3D2")
+do_on_enter = false
+do_on_exit = true
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="old" type="Node3D" parent="."]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.069481134, 0)
+visible = false
+
+[node name="CSGBox3D61" type="CSGBox3D" parent="old" groups=["Non-Portalable"]]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.09509277, 0)
+size = Vector3(1.5, 0.319, 1.5)
+material = SubResource("StandardMaterial3D_kkakh")
+
+[node name="CSGBox3D62" type="CSGBox3D" parent="old" groups=["Non-Portalable"]]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.1350441, 0)
+size = Vector3(1, 0.39890283, 1)
+material = SubResource("StandardMaterial3D_vnuue")
+
+[node name="CSGBox3D63" type="CSGBox3D" parent="old" groups=["Non-Portalable"]]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+size = Vector3(2, 0.12866211, 2)
+material = SubResource("StandardMaterial3D_ihdyw")
+
+[node name="FPSC_SettingVisibilityController" type="Node" parent="." node_paths=PackedStringArray("show_if_enabled", "hide_if_enabled")]
+script = ExtResource("3_vnuue")
+LM_property = "legacy_buttons"
+TARGET_property = "visible"
+show_if_enabled = NodePath("../old")
+hide_if_enabled = NodePath("../new")
+metadata/_custom_type_script = "uid://b6e7p2uycpn08"
