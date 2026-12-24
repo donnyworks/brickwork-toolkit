@@ -8,6 +8,8 @@ func GetFunnyID():
 
 func recitems(n:Node):
 	for item in n.get_children():
+		if item is AudioStreamPlayer: item.volume_db = -100
+		if item is AudioStreamPlayer3D: item.volume_db = -100
 		if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
 		else: recitems(item)
 
