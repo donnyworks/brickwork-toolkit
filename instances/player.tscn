@@ -233,18 +233,32 @@ stream = ExtResource("6_kipg0")
 [node name="velocity" type="AudioStreamPlayer" parent="."]
 
 [node name="Label" type="Label" parent="."]
-offset_left = 1071.0
-offset_top = 578.0
-offset_right = 1134.0
-offset_bottom = 601.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -70.0
+offset_right = -18.0
+offset_bottom = -47.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_fonts/font = ExtResource("7_cns3y")
 text = "HEALTH"
 
 [node name="health" type="Label" parent="."]
-offset_left = 1071.0
-offset_top = 597.0
-offset_right = 1134.0
-offset_bottom = 635.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -52.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_fonts/font = ExtResource("7_cns3y")
 theme_override_font_sizes/font_size = 32
 text = "100"

@@ -78,6 +78,8 @@ func FPSC_GetMPState():
 	return data
 
 func FPSC_ApplyMPState(state):
+	if not state is Array:
+		return
 	if not state[0]:
 		if get_node_or_null("PickupRadius") != null:
 			$PickupRadius.queue_free()

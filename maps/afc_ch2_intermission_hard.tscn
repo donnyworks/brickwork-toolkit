@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://dudivh1t345hg"]
+[gd_scene load_steps=57 format=3 uid="uid://dudivh1t345hg"]
 
 [ext_resource type="Script" uid="uid://c8qe6f7ec08oo" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="2_v8n5y"]
 [ext_resource type="Script" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableDoorForceStateChange.gd" id="4_h4p6p"]
@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://cxd1a6wpgs77g" path="res://textures/afc/sign_base.png" id="29_nw6c3"]
 [ext_resource type="PackedScene" path="res://instances/afc/teleporter_entrance.tscn" id="30_7c2op"]
 [ext_resource type="PackedScene" uid="uid://bxvkj3h8iyn2u" path="res://instances/afc/prefab_box_dropper.tscn" id="31_6kjfu"]
+[ext_resource type="Script" uid="uid://dfoa1w5hf4xtt" path="res://src/base/multiplayer/BWTK_PlayerSpawn.gd" id="33_lr0xe"]
 [ext_resource type="Texture2D" uid="uid://rtiywcq0ivwj" path="res://textures/clipboard/texture_clipboard_3sb.png" id="33_ws7lp"]
 [ext_resource type="AudioStream" uid="uid://cyknn6or7iug6" path="res://sound/music/radio-greener-sb.wav" id="34_noab0"]
 
@@ -1143,5 +1144,10 @@ doppler_tracking = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D33"]
 shape = SubResource("BoxShape3D_yrqh2")
+
+[node name="BWTK_PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+script = ExtResource("33_lr0xe")
+metadata/_custom_type_script = "uid://dfoa1w5hf4xtt"
 
 [editable path="PrefabBoxDropper"]
