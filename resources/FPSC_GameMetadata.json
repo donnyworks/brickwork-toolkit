@@ -1,33 +1,33 @@
 
 {
-	"GameName":"Multiplayer Test 3",
-	"Version":"3.0 [Brickwork Toolkit]",
-	"GameInternalName":"mpt3",
-	"HasRichPresence":true,
+	"GameName":"History Hall: Redux",
+	"Version":"1.0",
+	"GameInternalName":"HistoryHall",
 	"Chapters":{
-		"introanim":""
+		"introanim":"chapter0_image.png",
+		"devtest/devtest2":"chapter0_image.png"
 	},
 	"BonusChapters":{
-		"devtest2":""
 	},
 	"BackgroundMaps":[
-		"devtest/background_devtest2"
+        "devtest/background_devtest2"
 	],
-	"HasMultiplayer":true,
-	"SupportsChapters":false,
+	"HasMultiplayer":false,
+	"SupportsChapters":true,
 	"SupportsBonusChapters":false,
-	"use_logo":false,
 	"BuildFeatures":{
 		"FEATURE_SRCBOX":true,
-		"FEATURE_TESTWPN":false,
+		"FEATURE_TESTWPN":true,
 		"FEATURE_DYNAMO":true,
 		"FEATURE_SCRIPTEDSEQUENCE":true,
-		"FEATURE_MAPSELECTOR":false,
-		"FORCE_MATERIALS":true,
-		"FEATURE_INTERLOPE":true
+		"FEATURE_MAPSELECTOR":false
 	},
 	"DebugMapList":{
-		"hello":"MapThatUhh"
+		"DYNAMO lighting system test":"res://maps/devtest/FPSC_Test.tscn",
+		"Physics testing area":"res://maps/devtest/devtest2.tscn",
+		"Portal testing area":"res://maps/devtest/devtest_portals.tscn",
+		"Catapult testing area":"res://maps/devtest/devtest_catapult.tscn",
+		"NPC testing area":"res://maps/devtest/devtest_pathfinder.tscn"
 	},
 	"CheckboxValues":{
 		"propvis":"Show Held Props"

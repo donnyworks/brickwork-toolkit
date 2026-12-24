@@ -54,6 +54,11 @@ class_name DefaultImpl_MainMenu
 @export_group("Cancel Buttons")
 @export var cancel_buttons : Array[Button] = []
 
+func on_chapter_selected(map:String):
+	FPSC_LevelManager.ChangeLevel("res://maps/" + map + ".tscn")
+	if is_instance_valid(self) and is_inside_tree():
+		get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
+
 func _ready():
 	if PostDisconnect:
 		if not BWTK_Coordinator.is_solo:
@@ -92,7 +97,19 @@ func _ready():
 		savesp_button.visible = not (FPSC_Player.cl_localPlayer == null or not is_instance_valid(FPSC_Player.cl_localPlayer))
 		startmp_button.visible = false
 		findmp_button.visible = false
-		disconnect_btn.text = "Return to Main Menu"
+		disconnect_btn.visible = false
+		for chapterName in FPSC_LevelManager.metadata.Chapters:
+			var button = Button.new()
+			button.text = FPSC_LocalizationSystem.FPSC_GetLocalString("Chapters." + chapterName)
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.pressed.connect(on_chapter_selected.bind(chapterName))
+			chapter_container.add_child(button)
+		for chapterName in FPSC_LevelManager.metadata.BonusChapters:
+			var button = Button.new()
+			button.text = FPSC_LocalizationSystem.FPSC_GetLocalString("BonusChapters." + chapterName)
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.pressed.connect(on_chapter_selected.bind(chapterName))
+			bonus_chapter_container.add_child(button)
 	quit_button.pressed.connect(func():
 		if BWTK_Coordinator.is_client:
 			BWTK_Coordinator.SendMessageToServer(BWTK_Coordinator.BMSG_CONNECTION_DROP,"Disconnect from server")
