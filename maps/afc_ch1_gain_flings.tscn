@@ -1,43 +1,43 @@
-[gd_scene load_steps=71 format=3 uid="uid://da8fywn53c78t"]
+[gd_scene load_steps=71 format=3 uid="uid://2g1grv62vbkv"]
 
 [ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="1_i4tkx"]
-[ext_resource type="PackedScene" uid="uid://cihvtue137xn7" path="res://instances/afc/prefab_chamber_entryway.tscn" id="1_v4uc3"]
-[ext_resource type="PackedScene" uid="uid://dkrwbd8coiujm" path="res://instances/afc/prefab_geomesh_button.tscn" id="3_04veb"]
-[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="4_n1mh4"]
-[ext_resource type="PackedScene" uid="uid://btjkhkjtog1vo" path="res://instances/afc/prefab_radio.tscn" id="5_bhnlf"]
+[ext_resource type="PackedScene" path="res://instances/afc/prefab_chamber_entryway.tscn" id="1_v4uc3"]
+[ext_resource type="PackedScene" path="res://instances/afc/prefab_geomesh_button.tscn" id="3_04veb"]
+[ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="4_n1mh4"]
+[ext_resource type="PackedScene" path="res://instances/afc/prefab_radio.tscn" id="5_bhnlf"]
 [ext_resource type="Script" uid="uid://cd37fw45rkj5r" path="res://src/base/activatables/world/doers/FPSC_ActivatablePlayAnimation.gd" id="5_l6bet"]
 [ext_resource type="Texture2D" uid="uid://m4dbkv17xmm1" path="res://textures/afc/indicator_light.png" id="5_nchtp"]
-[ext_resource type="Texture2D" uid="uid://wmpactx1jwkd" path="res://textures/afc/target_endpoint.png" id="5_vffpw"]
-[ext_resource type="Script" uid="uid://bqnrdvouphbtn" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableToggleModulationColor.gd" id="6_l15d5"]
+[ext_resource type="Texture2D" uid="uid://46eldvx4se0g" path="res://textures/afc/target_endpoint.png" id="5_vffpw"]
+[ext_resource type="Script" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableToggleModulationColor.gd" id="6_l15d5"]
 [ext_resource type="Script" uid="uid://cgae4dmf6xfos" path="res://src/base/activatables/logic/FPSC_ActivatableRelay.gd" id="6_rw1k0"]
 [ext_resource type="Texture2D" uid="uid://d7l7ukkyywfk" path="res://textures/afc/sign_incomplete.png" id="7_7b1nh"]
-[ext_resource type="PackedScene" uid="uid://dq51aafo7rnkc" path="res://models/fencingtest.glb" id="7_mamfh"]
+[ext_resource type="PackedScene" uid="uid://bv2ag6qimq1u0" path="res://models/fencingtest.glb" id="7_mamfh"]
 [ext_resource type="AudioStream" uid="uid://cjt8g3mh4jbe" path="res://sound/afc-sfx/doorOpen.wav" id="7_n273v"]
 [ext_resource type="Script" uid="uid://c10lkodrlqtba" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoicelines.gd" id="8_apnpf"]
 [ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="8_buwyv"]
 [ext_resource type="Script" uid="uid://cfqhdd8f1sq3h" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableSpriteTextureModifier.gd" id="8_tc4iw"]
-[ext_resource type="PackedScene" uid="uid://bmwgm7cropbr4" path="res://models/fencingtest-bend.glb" id="8_y315y"]
+[ext_resource type="PackedScene" uid="uid://bay3cbwdbygg2" path="res://models/fencingtest-bend.glb" id="8_y315y"]
 [ext_resource type="Texture2D" uid="uid://b3pd6wfbt7svk" path="res://textures/afc/warning_floorcaution.png" id="9_lmqjk"]
 [ext_resource type="Texture2D" uid="uid://b0e6bipfjqrfm" path="res://textures/afc/sign_complete.png" id="9_mq8bb"]
 [ext_resource type="AudioStream" uid="uid://c4is3teurfxti" path="res://sound/vo/announcer/ch4/Chamber4.01.wav" id="9_y0riy"]
-[ext_resource type="Script" uid="uid://bibdote7bt40k" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableToggleLightModulationColor.gd" id="10_oxf4t"]
+[ext_resource type="Script" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableToggleLightModulationColor.gd" id="10_oxf4t"]
 [ext_resource type="AudioStream" uid="uid://ddh7xbgw0uyj6" path="res://sound/vo/announcer/ch4/Chamber4.02.wav" id="10_vffpw"]
 [ext_resource type="Script" uid="uid://b84g1xo7620ij" path="res://src/base/activatables/logic/FPSC_ActivatableToggleTriggerEnablement.gd" id="11_n273v"]
-[ext_resource type="PackedScene" uid="uid://dnt5wa40ueymc" path="res://instances/afc/prefab_box_dropper.tscn" id="12_buwyv"]
+[ext_resource type="PackedScene" uid="uid://bxvkj3h8iyn2u" path="res://instances/afc/prefab_box_dropper.tscn" id="12_buwyv"]
 [ext_resource type="Script" uid="uid://whqnccb8m4hc" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoiceline.gd" id="12_v0i48"]
 [ext_resource type="AudioStream" uid="uid://chu8sf3giqtol" path="res://sound/vo/announcer/GenericCubeSoftlockMessage.wav" id="13_eyxgt"]
 [ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="13_rmt7r"]
 [ext_resource type="Script" uid="uid://d25myaapjjml7" path="res://src/base/activatables/player/FPSC_ActivatableModifyPlayerSpeed.gd" id="14_eyxgt"]
-[ext_resource type="PackedScene" uid="uid://f0qlfetn1pdk" path="res://instances/afc/prefab_catapult.tscn" id="14_mamfh"]
+[ext_resource type="PackedScene" path="res://instances/afc/prefab_catapult.tscn" id="14_mamfh"]
 [ext_resource type="Script" uid="uid://bilm264c25p6e" path="res://src/base/activatables/FPSC_ActivatableDealDamage.gd" id="15_hcj4l"]
 [ext_resource type="PackedScene" uid="uid://dllfki6pae3cx" path="res://instances/afc/AudioQueueMarker.tscn" id="15_y315y"]
 [ext_resource type="Texture2D" uid="uid://cxd1a6wpgs77g" path="res://textures/afc/sign_base.png" id="19_43q6j"]
 [ext_resource type="PackedScene" uid="uid://b6lemoo8ic8o2" path="res://instances/portal/PortalInstance.tscn" id="23_fekfh"]
-[ext_resource type="PackedScene" uid="uid://b5a64hrilgh04" path="res://instances/afc/prefab_chamber_exithall.tscn" id="27_nchtp"]
+[ext_resource type="PackedScene" path="res://instances/afc/prefab_chamber_exithall.tscn" id="27_nchtp"]
 [ext_resource type="Script" uid="uid://bxrwaxtx06m0r" path="res://src/base/activatables/world/doers/FPSC_ActivatableTeleportNode3D.gd" id="29_tc4iw"]
 [ext_resource type="AudioStream" uid="uid://tx1dpdclypng" path="res://sound/vo/announcer/Ch1DemoFinishNEW.wav" id="30_n273v"]
-[ext_resource type="Script" uid="uid://cn3f2saw8lsmn" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="34_lmqjk"]
-[ext_resource type="PackedScene" uid="uid://cofcwahptm2ts" path="res://maps/afc_ch2_intro.tscn" id="35_lmqjk"]
+[ext_resource type="Script" uid="uid://c8qe6f7ec08oo" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="34_lmqjk"]
+[ext_resource type="PackedScene" path="res://maps/afc_ch2_intro.tscn" id="35_lmqjk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ah5jf"]
 
@@ -738,9 +738,6 @@ shader_parameter/TEXTURE = SubResource("ViewportTexture_tc4iw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="prefab_chamber_entryway" parent="." instance=ExtResource("1_v4uc3")]
-
-[node name="AudioStreamPlayer3D2" parent="prefab_chamber_entryway/door_entrance" index="2"]
-stream = null
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="prefab_chamber_entryway" groups=["Non-Portalable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4689817, 1.6302683, -7.5)
@@ -7520,7 +7517,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 script = ExtResource("4_n1mh4")
 activated = [NodePath("../intro_voiceline_player")]
 trigger_once = true
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -7531,7 +7527,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 6, -37)
 script = ExtResource("4_n1mh4")
 activated = [NodePath("../door_to_part2/FPSC_DoorActivatable"), NodePath("../door_to_part2/FPSC_SoundPlayerActivatable")]
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, -2.5)
@@ -7552,7 +7547,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -42, 0)
 script = ExtResource("4_n1mh4")
 activated = [NodePath("FPSC_VoicelineActivatable"), NodePath("../dropper_door2/Node3D/dropper_door1/PrefabBoxDropper/dropper")]
 interact_with = 4
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AntiSoftlock"]
 shape = SubResource("WorldBoundaryShape3D_hcj4l")
@@ -7570,7 +7564,6 @@ script = ExtResource("4_n1mh4")
 activated = [NodePath("FPSC_PlayerPropertiesActivatable"), NodePath("FPSC_ImpulseDamageActivatable")]
 UseActivationDelay = true
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerMurder"]
 shape = SubResource("WorldBoundaryShape3D_hcj4l")
@@ -7598,7 +7591,6 @@ script = ExtResource("4_n1mh4")
 activated = [NodePath("../IndicatorLight/FPSC_SpriteColorActivatable"), NodePath("../IndicatorLight2/FPSC_SpriteColorActivatable"), NodePath("../FPSC_TriggerStatusActivatable")]
 UseActivationDelay = true
 UseActivationDelayOnExit = true
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="button_catapult/FPSC_TriggerRelay"]
 shape = SubResource("BoxShape3D_t3iqa")
@@ -7617,7 +7609,6 @@ script = ExtResource("6_l15d5")
 sprite = NodePath("..")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
-metadata/_custom_type_script = "uid://bqnrdvouphbtn"
 
 [node name="IndicatorLight2" type="Sprite3D" parent="button_catapult"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1274056, 0, -2.0873308)
@@ -7634,7 +7625,6 @@ sprite = NodePath("..")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
 delay = 0.05
-metadata/_custom_type_script = "uid://bqnrdvouphbtn"
 
 [node name="FPSC_TriggerStatusActivatable" type="Node" parent="button_catapult" node_paths=PackedStringArray("trigger")]
 script = ExtResource("11_n273v")
@@ -7649,7 +7639,6 @@ script = ExtResource("4_n1mh4")
 activated = [NodePath("../IndicatorLight/FPSC_SpriteColorActivatable"), NodePath("../IndicatorLight2/FPSC_SpriteColorActivatable"), NodePath("../IndicatorLight3/FPSC_SpriteColorActivatable"), NodePath("../IndicatorLight4/FPSC_SpriteColorActivatable"), NodePath("../sign/FPSC_TextureChangeActivatable"), NodePath("../sign/signlite"), NodePath("../FPSC_TriggerStatusActivatable"), NodePath("../../door/FPSC_SoundPlayerActivatable")]
 UseActivationDelay = true
 UseActivationDelayOnExit = true
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="button_exitdoor/FPSC_TriggerRelay"]
 shape = SubResource("BoxShape3D_t3iqa")
@@ -7668,7 +7657,6 @@ script = ExtResource("6_l15d5")
 sprite = NodePath("..")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
-metadata/_custom_type_script = "uid://bqnrdvouphbtn"
 
 [node name="IndicatorLight2" type="Sprite3D" parent="button_exitdoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1274056, 0, -2.0873308)
@@ -7685,7 +7673,6 @@ sprite = NodePath("..")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
 delay = 0.05
-metadata/_custom_type_script = "uid://bqnrdvouphbtn"
 
 [node name="IndicatorLight3" type="Sprite3D" parent="button_exitdoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4633427, 0, -3.8394928)
@@ -7702,7 +7689,6 @@ sprite = NodePath("..")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
 delay = 0.1
-metadata/_custom_type_script = "uid://bqnrdvouphbtn"
 
 [node name="IndicatorLight4" type="Sprite3D" parent="button_exitdoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6666603, 1.896204, -3.8377533)
@@ -7719,7 +7705,6 @@ sprite = NodePath("..")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
 delay = 0.15
-metadata/_custom_type_script = "uid://bqnrdvouphbtn"
 
 [node name="FPSC_TriggerStatusActivatable" type="Node" parent="button_exitdoor" node_paths=PackedStringArray("object_as_door")]
 script = ExtResource("13_rmt7r")
@@ -7747,7 +7732,6 @@ light = NodePath("../OmniLight3D")
 off_color = Color(1, 0.5058824, 0, 1)
 on_color = Color(0.007843138, 1, 1, 1)
 delay = 0.15
-metadata/_custom_type_script = "uid://bibdote7bt40k"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="button_exitdoor/sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1275053)
@@ -7757,7 +7741,6 @@ shadow_enabled = true
 [node name="FPSC_TriggerCatapult2" parent="." node_paths=PackedStringArray("destination") instance=ExtResource("14_mamfh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 26.035934, 7.3270254, -63.473763)
 destination = NodePath("../Marker3D")
-visibility_dependant = null
 
 [node name="Marker3D" parent="." instance=ExtResource("15_y315y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.766045, 21.147024, -79.328926)
@@ -7771,7 +7754,6 @@ activated = [NodePath("../FPSC_VoicelineActivatable")]
 delay = 2.0
 trigger_once = true
 interact_with = 0
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="prefab_chamber_exithall/FPSC_TriggerRelay"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3953769, 0.17739749)
@@ -7793,7 +7775,6 @@ other_level = ExtResource("35_lmqjk")
 delay = 2.0
 trigger_once = true
 interact_with = 1
-metadata/_custom_type_script = "uid://cn3f2saw8lsmn"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="prefab_chamber_exithall/FPSC_TriggerRelay2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3953769, 0.17739749)
@@ -7827,7 +7808,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9305305, -1.2738483, 10.631
 script = ExtResource("4_n1mh4")
 activated = [NodePath("../dropper")]
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="afc_ch1_intro_chamber/PrefabBoxDropper/FPSC_Trigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.722065, 0)
@@ -7919,7 +7899,6 @@ script = ExtResource("4_n1mh4")
 activated = [NodePath("../FPSC_TeleportActivatable"), NodePath("../../../prefab_chamber_entryway/teleporter_entrance/anim_teleporter_enter")]
 delay = 2.0
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="afc_ch1_intro_chamber/prefab_chamber_exithall/FPSC_TriggerRelay"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3953769, 0)

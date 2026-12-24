@@ -1,22 +1,22 @@
-[gd_scene load_steps=23 format=3 uid="uid://dvo5sktrubeps"]
+[gd_scene load_steps=23 format=3 uid="uid://dp3uepyhsr61q"]
 
-[ext_resource type="PackedScene" uid="uid://cihvtue137xn7" path="res://instances/afc/prefab_chamber_entryway.tscn" id="1_geg1n"]
+[ext_resource type="PackedScene" path="res://instances/afc/prefab_chamber_entryway.tscn" id="1_geg1n"]
 [ext_resource type="Script" uid="uid://d25myaapjjml7" path="res://src/base/activatables/player/FPSC_ActivatableModifyPlayerSpeed.gd" id="2_dlwbk"]
-[ext_resource type="Script" uid="uid://b4c6tlpkvw6tk" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableDoorForceStateChange.gd" id="3_6d6ir"]
+[ext_resource type="Script" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableDoorForceStateChange.gd" id="3_6d6ir"]
 [ext_resource type="Script" uid="uid://c10lkodrlqtba" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoicelines.gd" id="3_nvsgt"]
 [ext_resource type="AudioStream" uid="uid://cjt8g3mh4jbe" path="res://sound/afc-sfx/doorOpen.wav" id="4_jjryi"]
 [ext_resource type="Script" uid="uid://whqnccb8m4hc" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoiceline.gd" id="4_mthve"]
 [ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="5_73inm"]
 [ext_resource type="AudioStream" uid="uid://cc0nb85un1158" path="res://sound/vo/announcer/CH2PTTeaser.wav" id="5_dtlno"]
-[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="6_cmhr0"]
-[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="7_qndq6"]
+[ext_resource type="Script" uid="uid://dfoa1w5hf4xtt" path="res://src/base/multiplayer/BWTK_PlayerSpawn.gd" id="6_5534u"]
+[ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="6_cmhr0"]
 [ext_resource type="Script" uid="uid://b2jvylkbhi11c" path="res://src/afc/AFC_UnfreezeSubnodesActivatable.gd" id="7_u7dv1"]
 [ext_resource type="PackedScene" uid="uid://uqh80uow2ja1" path="res://instances/ch2pt_teaser/catwalk/catwalk_straightseg_phys.tscn" id="8_6d6ir"]
 [ext_resource type="AudioStream" uid="uid://c7f8sbr3n1ltx" path="res://sound/vo/makeshift/CH1PTEnd.01.wav" id="12_fkkkk"]
 [ext_resource type="AudioStream" uid="uid://dr4322kv52cp3" path="res://sound/vo/makeshift/CH1PTEnd.02.wav" id="13_q7m8x"]
 [ext_resource type="AudioStream" uid="uid://r6mvdn7vtgay" path="res://sound/vo/makeshift/CH1PTEnd.03.wav" id="14_q8bfc"]
-[ext_resource type="Script" uid="uid://cn3f2saw8lsmn" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="15_5534u"]
-[ext_resource type="PackedScene" uid="uid://bkdci0uch5cu2" path="res://maps/afc_ch1pt_credits.tscn" id="16_xgkp3"]
+[ext_resource type="Script" uid="uid://c8qe6f7ec08oo" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="15_5534u"]
+[ext_resource type="PackedScene" path="res://maps/afc_ch1pt_credits.tscn" id="16_xgkp3"]
 [ext_resource type="Script" uid="uid://cjnmxt3t4q2b8" path="res://src/afc/AFC_ActivatableThatTriggersTriggers.gd" id="17_a1dfs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q8bfc"]
@@ -72,7 +72,6 @@ activated = [NodePath("FPSC_DoorStateActivatable"), NodePath("../AFC_UnfreezeSub
 UseActivationDelay = true
 trigger_once = true
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -14)
@@ -82,7 +81,6 @@ shape = SubResource("BoxShape3D_q8bfc")
 script = ExtResource("3_6d6ir")
 target_door = NodePath("../../prefab_chamber_entryway/entry_door")
 target_state = 1
-metadata/_custom_type_script = "uid://b4c6tlpkvw6tk"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 
@@ -96,8 +94,10 @@ metadata/_custom_type_script = "uid://whqnccb8m4hc"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_6rm03")
 
-[node name="Player" parent="." instance=ExtResource("7_qndq6")]
+[node name="BWTK_PlayerSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1797466, 0)
+script = ExtResource("6_5534u")
+metadata/_custom_type_script = "uid://dfoa1w5hf4xtt"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.219646, -3.997688)
@@ -240,7 +240,6 @@ metadata/_custom_type_script = "uid://c10lkodrlqtba"
 [node name="FPSC_TriggerChangelevel" type="Area3D" parent="."]
 script = ExtResource("15_5534u")
 other_level = ExtResource("16_xgkp3")
-metadata/_custom_type_script = "uid://cn3f2saw8lsmn"
 
 [node name="AFC_TriggerTriggeringActivatable" type="Node" parent="." node_paths=PackedStringArray("trigger")]
 script = ExtResource("17_a1dfs")
@@ -261,7 +260,6 @@ script = ExtResource("6_cmhr0")
 activated = [NodePath("../FPSC_PlayerPropertiesActivatable"), NodePath("../FPSC_MultiVoicelineActivatable"), NodePath("../AFC_TriggerTriggeringActivatable")]
 UseActivationDelay = true
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -210, 0)

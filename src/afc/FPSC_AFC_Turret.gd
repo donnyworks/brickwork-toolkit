@@ -3,7 +3,7 @@ extends RigidBody3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	queue_free() # Look, I'm sorry to say this, but triggers are too unruly for the game's framerate to stay stable. I'll ask Gev how he made his Spotters later.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

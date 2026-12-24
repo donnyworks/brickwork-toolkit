@@ -162,6 +162,9 @@ func _ready():
 	if get_parent().name != "C_Level" and get_parent().name != "SV_Level":
 		queue_free()
 		return
+	if not name.is_valid_int():
+		queue_free()
+		return
 	$velocity.stream = velocity_music
 	$velocity.autoplay = true
 	$velocity.playing = true
