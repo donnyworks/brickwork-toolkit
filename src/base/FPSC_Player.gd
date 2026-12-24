@@ -576,7 +576,7 @@ func _process(delta):
 	if Input.is_action_pressed("p_zoom"):
 		camera_fov_extents[0] = 30.0
 	else:
-		camera_fov_extents[0] = 75.0
+		camera_fov_extents[0] = FPSC_LevelManager.fov
 	if abs(velocity.x) > base_speed or abs(velocity.z) > base_speed:
 		$Camera3D.fov = lerp($Camera3D.fov, camera_fov_extents[1], 10*delta)
 	else:

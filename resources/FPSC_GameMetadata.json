@@ -13,7 +13,7 @@
 	"BackgroundMaps":[
 		"devtest/background_devtest2"
 	],
-	"HasMultiplayer":false,
+	"HasMultiplayer":true,
 	"SupportsChapters":false,
 	"SupportsBonusChapters":false,
 	"use_logo":false,

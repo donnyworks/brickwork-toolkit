@@ -15,6 +15,7 @@ class_name DefaultImpl_MainMenu
 
 # Shared
 @export_group("Misc. Main Menu Buttons")
+@export var resume_button : Button
 @export var options_button : Button
 @export var quit_button : Button
 
@@ -60,17 +61,31 @@ func _ready():
 		else:
 			BWTK_Coordinator.BroadcastMessageToClients(BWTK_Coordinator.BMSG_CONNECTION_DROP,"Server shutting down")
 		if BWTK_Coordinator.is_solo:
+			BWTK_Coordinator.get_node("SV_Level").queue_free()
 			BWTK_Coordinator.SV_targetMap = ""
-			BWTK_Coordinator.is_running = false
 			BWTK_Coordinator.is_solo = false
+		BWTK_Coordinator.is_running = false
+		BWTK_Coordinator.get_node("C_Level").queue_free()
+		FPSC_Player.cl_localPlayer = null
+		FPSC_Player.sessionPlayers = []
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	name_label.text = FPSC_LevelManager.metadata.GameName
 	version_label.text = FPSC_LevelManager.metadata.Version
 	if FPSC_Player.cl_localPlayer == null or not is_instance_valid(FPSC_Player.cl_localPlayer):
 		var menubg = load("res://maps/" + FPSC_LevelManager.metadata.BackgroundMaps[0] + ".tscn").instantiate()
 		add_child(menubg)
 		disconnect_btn.visible = false
+		resume_button.visible = false
 	else:
 		disconnect_btn.connect("pressed",_disconnect)
+		resume_button.pressed.connect(func():
+			FPSC_Player.cl_localPlayer.paused = false
+			get_tree().paused = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			FPSC_ConsoleInstance.stale_mode = Input.MOUSE_MODE_VISIBLE
+			FPSC_Player.cl_localPlayer.pausemenu.queue_free() # self
+			cancel()
+		)
 	if not FPSC_LevelManager.metadata.HasMultiplayer:
 		newsp_button.visible = true
 		loadsp_button.visible = true
@@ -103,7 +118,8 @@ func _ready():
 		else:
 			var map = levels_by_id[selected_item]
 			FPSC_LevelManager.ChangeLevel(map)
-			get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
+			if is_instance_valid(self) and is_inside_tree():
+				get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
 	)
 	map_dropdown.get_popup().id_pressed.connect(id_pressed)
 	join_server_button.pressed.connect(func():
@@ -136,13 +152,17 @@ func _ready():
 	for cancel_button in cancel_buttons:
 		cancel_button.pressed.connect(_cancel)
 	
-	sensitivity_slider.drag_ended.connect(set_value_to_slider.bind("sensitivity",sensitivity_slider))
-	fov_slider.drag_ended.connect(set_value_to_slider.bind("fov",fov_slider))
+	sensitivity_slider.value_changed.connect(set_value_to_slider.bind(sensitivity_slider,&"sensitivity"))
+	fov_slider.value_changed.connect(set_value_to_slider.bind(fov_slider,&"fov"))
 	if volume_slider != null: volume_slider.drag_ended.connect(set_volume)
 	
 	find_maps("res://maps")
 	
 	maxplayers_slider.drag_ended.connect(set_maxplayers)
+	
+	for item in flags_container.get_children():
+		if item is Button:
+			item.button_pressed = FPSC_LevelManager.get(item.name)
 	
 
 var selected_item = -1
@@ -233,8 +253,9 @@ func save_config():
 func set_maxplayers(changed:bool):
 	if changed: BWTK_Coordinator.maxplayers = maxplayers_slider.value
 
-func set_value_to_slider(changed:bool,slider:Slider,target:StringName):
-	if changed: FPSC_LevelManager.set(target,slider.value)
+func set_value_to_slider(value:float,slider:Slider,target:StringName):
+	print("set_value_to_slider ",value," ",slider.name," ",target)
+	FPSC_LevelManager.set(target,value)
 
 func set_volume(changed:bool):
 	if changed: AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"),volume_slider.value)

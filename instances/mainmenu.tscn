@@ -8,7 +8,7 @@ border_width_left = 256
 border_width_right = 256
 border_blend = true
 
-[node name="Mainmenu" type="Control" node_paths=PackedStringArray("newsp_button", "loadsp_button", "savesp_button", "disconnect_btn", "startmp_button", "findmp_button", "options_button", "quit_button", "name_label", "version_label", "main_menu", "sensitivity_slider", "fov_slider", "volume_slider", "flags_container", "buttonmap_container", "options_menu", "maxplayers_slider", "map_dropdown", "start_server_button", "start_server_menu", "ip_address_input", "join_server_button", "join_server_menu", "chapter_container", "bonus_chapter_container", "new_game_menu", "cancel_buttons")]
+[node name="Mainmenu" type="Control" node_paths=PackedStringArray("newsp_button", "loadsp_button", "savesp_button", "disconnect_btn", "startmp_button", "findmp_button", "resume_button", "options_button", "quit_button", "name_label", "version_label", "main_menu", "sensitivity_slider", "fov_slider", "volume_slider", "flags_container", "buttonmap_container", "options_menu", "maxplayers_slider", "map_dropdown", "start_server_button", "start_server_menu", "ip_address_input", "join_server_button", "join_server_menu", "chapter_container", "bonus_chapter_container", "new_game_menu", "cancel_buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,7 @@ savesp_button = NodePath("PanelContainer/MainMenuPanelBody/savesingleplayergamed
 disconnect_btn = NodePath("PanelContainer/MainMenuPanelBody/disconnect")
 startmp_button = NodePath("PanelContainer/MainMenuPanelBody/newmultiplayergamedlg")
 findmp_button = NodePath("PanelContainer/MainMenuPanelBody/joinmultiplayergamedlg")
+resume_button = NodePath("PanelContainer/MainMenuPanelBody/resume")
 options_button = NodePath("PanelContainer/MainMenuPanelBody/optionsdlg")
 quit_button = NodePath("PanelContainer/MainMenuPanelBody/quitdlg")
 name_label = NodePath("PanelContainer/MainMenuPanelBody/GameName")
@@ -70,6 +71,10 @@ text = "Version 69.420"
 [node name="disconnect" type="Button" parent="PanelContainer/MainMenuPanelBody"]
 layout_mode = 2
 text = "DISCONNECT"
+
+[node name="resume" type="Button" parent="PanelContainer/MainMenuPanelBody"]
+layout_mode = 2
+text = "RESUME"
 
 [node name="newsingleplayergamedlg" type="Button" parent="PanelContainer/MainMenuPanelBody"]
 visible = false
@@ -265,7 +270,9 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="propvis" type="CheckBox" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/checkboxcontainer"]
+visible = false
 layout_mode = 2
+button_pressed = true
 text = "Show Held Props"
 
 [node name="legacy_buttons" type="CheckBox" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/checkboxcontainer"]

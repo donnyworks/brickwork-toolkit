@@ -12,7 +12,7 @@ signal OnPathingFinished()
 func FPSC_GetMPState():
 	return [position,rotation,velocity]
 
-func FPSC_SetMPState(state):
+func FPSC_ApplyMPState(state):
 	position = state[0]
 	rotation = state[1]
 	velocity = state[2]

@@ -250,12 +250,17 @@ func _ready():
 			await get_tree().create_timer(float(command.split(" ")[1])).timeout
 
 func ChangeLevel(target_path: String):
-	BWTK_Coordinator.SV_targetMap = target_path
-	if not BWTK_Coordinator.is_running:
-		BWTK_Coordinator.start_server()
-		print("Server detected as: not started")
+	if target_path == "res://instances/mainmenu.tscn":
+		get_tree().change_scene_to_file("res://instances/mainmenu.tscn")
+		DefaultImpl_MainMenu.PostDisconnect = true
+		await get_tree().scene_changed
 	else:
-		print("Server detected as: started")
+		BWTK_Coordinator.SV_targetMap = target_path
+		if not BWTK_Coordinator.is_running:
+			BWTK_Coordinator.start_server()
+			print("Server detected as: not started")
+		else:
+			print("Server detected as: started")
 	#push_error("Until we've sorted out all the issues, none of this is gonna work")
 
 func cmd_creatwep(args):

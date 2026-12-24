@@ -362,7 +362,7 @@ var elapsed_rb = 0.0
 var elapsed_player = 0.0
 
 func _process(delta: float) -> void:
-	if SV_targetMap != "": # this is the best check for if we're a server or not
+	if SV_targetMap != "" and is_running and has_node("SV_Level"): # this is the best check for if we're a server or not
 		elapsed_extr += delta
 		elapsed_rb += delta
 		elapsed_player += delta
