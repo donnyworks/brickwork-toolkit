@@ -164,6 +164,7 @@ func _ready():
 		return
 	if not name.is_valid_int():
 		queue_free()
+		BWTK_Coordinator.player_spawnpoints.append([global_position,global_rotation])
 		return
 	$velocity.stream = velocity_music
 	$velocity.autoplay = true
