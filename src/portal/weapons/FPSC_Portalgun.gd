@@ -6,6 +6,9 @@ func FPSC_LoadViewmodel():
 	wpn_portalgun.OwnerWeapon = self
 	return wpn_portalgun
 
+
+@export var pickup_activatable : FPSC_Activatable
+
 var current_portal1 : FPSC_Portal = null
 var current_portal2 : FPSC_Portal = null
 var portal_template = preload("res://instances/portal/PortalInstance.tscn")
@@ -51,6 +54,9 @@ func ModifyHelper(portal : FPSC_Portal, point, normal):
 	if portal.marked_other_collider != null:
 		portal.marked_other_collider.use_collision = true
 	portal.global_position = point
+	for helper in FPSC_PortalPlacementHelper.helpers:
+		if helper.global_position.distance_to(portal.global_position) <= helper.distance_max:
+			portal.global_position = helper.global_position #snap
 	
 	# 1. Establish stable world sky reference
 	var up_reference = Vector3.UP if abs(normal.dot(Vector3.UP)) < 0.99 else Vector3.FORWARD
@@ -78,6 +84,7 @@ func FPSC_GetMPState():
 	return data
 
 func FPSC_ApplyMPState(state):
+	if not state is Array: return
 	if not state[0]:
 		if get_node_or_null("PickupRadius") != null:
 			$PickupRadius.queue_free()
@@ -156,9 +163,11 @@ func _on_pickup_radius_body_entered(body: Node3D) -> void:
 			#if registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name: print("Passed LO check: ",body.name," from universe ",body.get_parent().name)
 			if registered_world.name == "SV_Level" and body.get_parent().name == "SV_Level":
 				print("Right now, we're the server and we're equipping a weapon. Player ",body.name)
+				if pickup_activatable != null: pickup_activatable._delay_on_enter(body)
 				FPSC_GivePlayerMyself(body)
 			if registered_world.name == "C_Level" and body.name == FPSC_Player.cl_localPlayer.name:
 				print("Right now, we're the client and we're equipping a weapon. Player ",body.name)
+				if pickup_activatable != null: pickup_activatable._delay_on_enter(body)
 				FPSC_GivePlayerMyself(FPSC_Player.cl_localPlayer)
 			$PickupRadius.queue_free()
 			visible = false

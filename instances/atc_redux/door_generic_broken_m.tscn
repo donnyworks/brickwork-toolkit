@@ -1,0 +1,104 @@
+[gd_scene load_steps=7 format=3 uid="uid://sv8s8uynpp2h"]
+
+[ext_resource type="AudioStream" uid="uid://d2bb5kq8lldrc" path="res://sound/sfx-historyhall/156507__primeval_polypod__door_open_close.wav" id="2_x2iro"]
+[ext_resource type="AudioStream" uid="uid://b54hxc0j2l2tq" path="res://sound/sfx-historyhall/156509__primeval_polypod__pneumatic_door.wav" id="3_o876d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_33lnw"]
+albedo_color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xia72"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l25e6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjows"]
+
+[node name="DoorGeneric" type="Node3D"]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1, 0, 0)
+use_collision = true
+radius = 1.75
+height = 0.25
+sides = 24
+material = SubResource("StandardMaterial3D_33lnw")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCylinder3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.742278e-08, 2.5)
+operation = 2
+size = Vector3(7, 3, 1)
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCylinder3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 0, -0.5)
+operation = 2
+size = Vector3(2, 4, 1)
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCylinder3D"]
+operation = 2
+radius = 0.35
+sides = 24
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(0.9490852, 1.3769947e-08, 0.31501967, 0.31501967, -4.148583e-08, -0.9490852, 0, 1, -4.371139e-08, 0.5995735, 0, 0)
+use_collision = true
+radius = 1.75
+height = 0.25
+sides = 24
+material = SubResource("StandardMaterial3D_l25e6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.742278e-08, 2.5)
+operation = 2
+size = Vector3(7, 3, 1)
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 0, -0.5)
+operation = 2
+size = Vector3(2, 4, 1)
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCylinder3D2"]
+operation = 2
+radius = 0.35
+sides = 24
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="spinroot" type="Node3D" parent="."]
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="spinroot" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1, 0, 0.0015545785)
+use_collision = true
+radius = 0.35
+height = 0.15
+sides = 24
+material = SubResource("StandardMaterial3D_l25e6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="spinroot/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 0, -0.5)
+operation = 2
+size = Vector3(2, 2, 1)
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="spinroot" groups=["Non-Portalable"]]
+transform = Transform3D(-0.8928925, -1.9681924e-08, -0.45026994, -0.45026994, 3.902957e-08, 0.8928925, 0, 1, -4.371139e-08, -0.6328618, -0.6349423, 0.0015545785)
+use_collision = true
+radius = 0.35
+height = 0.15
+sides = 24
+material = SubResource("StandardMaterial3D_33lnw")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="spinroot/CSGCylinder3D4"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 0, -0.5)
+operation = 2
+size = Vector3(2, 2, 1)
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_x2iro")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_o876d")

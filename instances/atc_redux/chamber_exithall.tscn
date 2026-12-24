@@ -1,0 +1,427 @@
+[gd_scene load_steps=28 format=3 uid="uid://ddxdvs6n34n0w"]
+
+[ext_resource type="PackedScene" path="res://instances/atc_redux/doorframe_punchout.tscn" id="1_pwarn"]
+[ext_resource type="Material" path="res://resources/noportals_ceiling_001a.tres" id="2_yw64g"]
+[ext_resource type="Material" path="res://resources/noportals_wall_001a.tres" id="3_5kvbj"]
+[ext_resource type="Material" path="res://resources/noportals_wall_001c.tres" id="4_r3f62"]
+[ext_resource type="Material" path="res://resources/noportals_ceiling_001b.tres" id="5_wytpe"]
+[ext_resource type="PackedScene" uid="uid://b8qn3k737kmjr" path="res://instances/historyhall/lightbox.tscn" id="6_t827w"]
+[ext_resource type="Material" path="res://resources/noportals_floor_001a.tres" id="7_2eycb"]
+[ext_resource type="Material" uid="uid://c13eurlyj6vjc" path="res://materials/hh_glass.tres" id="8_1sbh3"]
+[ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="9_um45e"]
+[ext_resource type="Script" uid="uid://d25myaapjjml7" path="res://src/base/activatables/player/FPSC_ActivatableModifyPlayerSpeed.gd" id="10_m38to"]
+[ext_resource type="Script" uid="uid://wx07wnk25blo" path="res://src/base/activatables/world/doers/FPSC_ActivatablePush.gd" id="11_mejet"]
+[ext_resource type="Script" uid="uid://whqnccb8m4hc" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoiceline.gd" id="12_5kvbj"]
+[ext_resource type="AudioStream" uid="uid://bs0v35we8t3hb" path="res://sound/atc-sfx/temp_airsuckchamberlock.wav" id="13_r3f62"]
+[ext_resource type="Script" uid="uid://bawuhbedcdsgq" path="res://src/atc/ATC_AmbienceArea.gd" id="14_um45e"]
+[ext_resource type="AudioStream" uid="uid://fatrqs20xhui" path="res://sound/atc-sfx/amb_wind1.wav" id="15_m38to"]
+[ext_resource type="AudioStream" uid="uid://ddea47748njoi" path="res://sound/atc-sfx/amb_wind2.wav" id="16_mejet"]
+[ext_resource type="AudioStream" uid="uid://0lxw1pmh37rr" path="res://sound/atc-sfx/amb_wind3.wav" id="17_1iu7f"]
+[ext_resource type="AudioStream" uid="uid://bo8xvdvpr4egw" path="res://sound/atc-sfx/amb_wind4.wav" id="18_obtf6"]
+[ext_resource type="AudioStream" uid="uid://c562a4b14r52q" path="res://sound/atc-sfx/amb_wind5.wav" id="19_7vscv"]
+[ext_resource type="Script" uid="uid://d1dttigkwumqs" path="res://src/atc/ATC_RandomChanceSprite.gd" id="20_m38to"]
+[ext_resource type="Texture2D" uid="uid://bqwblabm5joiu" path="res://BWTK_ProtoLogo.png" id="20_obtf6"]
+[ext_resource type="Texture2D" uid="uid://egfjmvtn0hne" path="res://models/atc_cube_Untitled.png" id="22_7vscv"]
+[ext_resource type="Texture2D" uid="uid://46eldvx4se0g" path="res://textures/afc/target_endpoint.png" id="23_1s1fm"]
+[ext_resource type="Texture2D" uid="uid://d32qdf01fd6r" path="res://textures/historyhall/destruction_leaves.png" id="23_7vscv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f35kf"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f35kf"]
+height = 35.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1s1fm"]
+size = Vector3(8, 39, 7)
+
+[node name="chamber_exithall" type="Node3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="DoorframeGeneric4" parent="." instance=ExtResource("1_pwarn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, 0)
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.5, 0)
+use_collision = true
+size = Vector3(9, 1, 5)
+material = ExtResource("2_yw64g")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+operation = 2
+radius = 1.0
+material = ExtResource("2_yw64g")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 2, 2.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("3_5kvbj")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, 2, -2.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("3_5kvbj")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 7, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D" groups=["lights"]]
+shadow_enabled = true
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 13, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D2" groups=["lights"]]
+shadow_enabled = true
+
+[node name="CSGCombiner3D3" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 19, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D3" groups=["lights"]]
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="CSGCombiner3D4" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 25, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D4" groups=["lights"]]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D5" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 31, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+use_collision = true
+size = Vector3(4, 1, 4)
+material = ExtResource("5_wytpe")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_r3f62")
+
+[node name="CSGBox3D49" parent="." instance=ExtResource("6_t827w")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3, 2.806, 0)
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -1.5, -0.5)
+use_collision = true
+size = Vector3(8, 1, 6)
+material = ExtResource("7_2eycb")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 18.15625, 0)
+use_collision = true
+radius = 1.0
+height = 33.3125
+material = ExtResource("8_1sbh3")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D2"]
+operation = 2
+use_collision = true
+radius = 0.9
+height = 33.3125
+material = ExtResource("8_1sbh3")
+
+[node name="FPSC_TriggerRelay2" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 32, 0)
+script = ExtResource("9_um45e")
+activated = [NodePath("FPSC_PlayerPropertiesActivatable")]
+UseActivationDelay = true
+interact_with = 1
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay2"]
+shape = SubResource("BoxShape3D_f35kf")
+
+[node name="FPSC_PlayerPropertiesActivatable" type="Node" parent="FPSC_TriggerRelay2"]
+script = ExtResource("10_m38to")
+IgnoreEntryClass = true
+activate_fade = true
+fade_type = 2
+fade_color = Color(1, 1, 1, 1)
+fade_duration = 2.0
+chapter_title = "End of Playtest"
+chapter_subtext = "[font_size=24]End of Playtest[/font_size]"
+delay = 0.5
+metadata/_custom_type_script = "uid://d25myaapjjml7"
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 0)
+script = ExtResource("9_um45e")
+activated = [NodePath("FPSC_PushActivatable"), NodePath("FPSC_SoundPlayerActivatable")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.5, 0)
+shape = SubResource("CylinderShape3D_f35kf")
+
+[node name="FPSC_PushActivatable" type="Node" parent="FPSC_TriggerRelay" node_paths=PackedStringArray("push_towards")]
+script = ExtResource("11_mejet")
+push_towards = NodePath("../Marker3D")
+metadata/_custom_type_script = "uid://wx07wnk25blo"
+
+[node name="Marker3D" type="Marker3D" parent="FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 39, 0)
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="FPSC_TriggerRelay" node_paths=PackedStringArray("voiceline_player")]
+script = ExtResource("12_5kvbj")
+voiceline_player = NodePath("../../AudioStreamPlayer")
+character_voiceline = ExtResource("13_r3f62")
+localized_caption = "[i][Air Suction][/i]"
+override_preexisting_vo = true
+metadata/_custom_type_script = "uid://whqnccb8m4hc"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_r3f62")
+
+[node name="ATC_AmbienceArea" type="Area3D" parent="."]
+script = ExtResource("14_um45e")
+tracks = Array[AudioStream]([ExtResource("15_m38to"), ExtResource("16_mejet"), ExtResource("17_1iu7f"), ExtResource("18_obtf6"), ExtResource("19_7vscv")])
+metadata/_custom_type_script = "uid://bawuhbedcdsgq"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ATC_AmbienceArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 18, -5.5636264e-08)
+shape = SubResource("BoxShape3D_1s1fm")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.9738928, -0.22700827, -1.1411814e-09, 0.22700827, 0.9738928, 9.9228465e-09, -1.1411814e-09, -9.9228465e-09, 1, -3.4756947, 0.62116826, -1.974691)
+visible = false
+modulate = Color(1, 1, 1, 0.32156864)
+pixel_size = 0.02
+texture = ExtResource("20_obtf6")
+script = ExtResource("20_m38to")
+chance = 256
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(0.9836377, 0.18015867, -7.152252e-10, -0.18015867, 0.9836377, -7.874987e-09, -7.1522166e-10, 7.874987e-09, 1, -5.2220316, 0.93292654, 1.9726479)
+visible = false
+flip_h = true
+modulate = Color(1, 1, 1, 0.32156864)
+pixel_size = 0.02
+texture = ExtResource("22_7vscv")
+script = ExtResource("20_m38to")
+chance = 512
+
+[node name="Sprite3D4" type="Sprite3D" parent="."]
+transform = Transform3D(0.99973756, -0.022914141, -1.1478818e-11, 0.022914141, 0.99973756, 1.0016077e-09, -1.1478818e-11, -1.001608e-09, 1, -2.2220316, 2.6428432, 1.972648)
+visible = false
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+script = ExtResource("20_m38to")
+chance = 512
+
+[node name="Sprite3D5" type="Sprite3D" parent="Sprite3D4"]
+transform = Transform3D(0.99706346, 0.07657981, -1.2835955e-10, -0.07657981, 0.99706346, -3.347409e-09, -1.2835955e-10, 3.3474103e-09, 1, -1.4734421, 0.13595915, 0)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Sprite3D4"]
+transform = Transform3D(0.99927825, -0.03798669, -3.155165e-11, 0.03798669, 0.99927825, 1.6604508e-09, -3.1548097e-11, -1.660451e-09, 1, -3.0091944, 0.17115879, -1.1920929e-07)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Sprite3D4"]
+transform = Transform3D(0.983137, 0.18287045, -7.3710993e-10, -0.18287045, 0.983137, -7.993522e-09, -7.371064e-10, 7.993522e-09, 1, -4.513164, 0.2056303, 0)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D8" type="Sprite3D" parent="Sprite3D4"]
+transform = Transform3D(0.983137, 0.18287045, -7.3710993e-10, -0.18287045, 0.983137, -7.993523e-09, -7.371064e-10, 7.993522e-09, 1, 1.4017675, 0.07005906, 3.5762787e-07)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Sprite3D4"]
+transform = Transform3D(0.99816334, -0.060578167, -8.0298435e-11, 0.060578167, 0.99816334, 2.6479525e-09, -8.028067e-11, -2.6479565e-09, 1, 0.80688584, -0.8351811, 2.3841858e-07)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D5" type="Sprite3D" parent="."]
+transform = Transform3D(-0.99973756, 0.022914143, 8.743426e-08, 0.022914143, 0.99973756, 1.0016078e-09, -8.738836e-08, 3.0048262e-09, -1, -5.622072, 2.6428432, -1.9987128)
+visible = false
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+script = ExtResource("20_m38to")
+chance = 512
+
+[node name="Sprite3D5" type="Sprite3D" parent="Sprite3D5"]
+transform = Transform3D(0.99706346, 0.07657981, -1.2835955e-10, -0.07657981, 0.99706346, -3.347409e-09, -1.2835955e-10, 3.3474103e-09, 1, -1.4734421, 0.13595915, 0)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Sprite3D5"]
+transform = Transform3D(0.99927825, -0.03798669, -3.155165e-11, 0.03798669, 0.99927825, 1.6604508e-09, -3.1548097e-11, -1.660451e-09, 1, -3.0091944, 0.17115879, -1.1920929e-07)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Sprite3D5"]
+transform = Transform3D(0.983137, 0.18287045, -7.3710993e-10, -0.18287045, 0.983137, -7.993522e-09, -7.371064e-10, 7.993522e-09, 1, -4.513164, 0.2056303, 0)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D8" type="Sprite3D" parent="Sprite3D5"]
+transform = Transform3D(0.983137, 0.18287045, -7.3710993e-10, -0.18287045, 0.983137, -7.993523e-09, -7.371064e-10, 7.993522e-09, 1, 1.4017675, 0.07005906, 3.5762787e-07)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Sprite3D5"]
+transform = Transform3D(0.99816334, -0.060578167, -8.0298435e-11, 0.060578167, 0.99816334, 2.6479525e-09, -8.028067e-11, -2.6479565e-09, 1, 0.80688584, -0.8351811, 2.3841858e-07)
+flip_h = true
+modulate = Color(1, 1, 1, 0.7294118)
+pixel_size = 0.0025
+texture = ExtResource("23_7vscv")
+
+[node name="Sprite3D3" type="Sprite3D" parent="."]
+transform = Transform3D(0.98158395, -0.19103174, 4.2906386e-08, 3.536114e-08, -4.2906397e-08, -1, 0.19103174, 0.98158395, -3.5361122e-08, -5.3342986, -0.97272027, 0.016915327)
+visible = false
+flip_h = true
+modulate = Color(1, 1, 1, 0.32156864)
+pixel_size = 0.02
+texture = ExtResource("23_1s1fm")
+script = ExtResource("20_m38to")

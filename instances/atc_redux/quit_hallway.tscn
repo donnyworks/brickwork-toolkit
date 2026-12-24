@@ -1,0 +1,2088 @@
+[gd_scene load_steps=31 format=3 uid="uid://3ingv0uo7b1e"]
+
+[ext_resource type="PackedScene" uid="uid://bgm0wme3fi7r5" path="res://instances/atc_redux/doorframe_punchout.tscn" id="1_mdpkw"]
+[ext_resource type="Material" uid="uid://cm3ft2iqsidq" path="res://resources/noportals_ceiling_001a.tres" id="2_0k7lo"]
+[ext_resource type="Material" uid="uid://wegbxiyv0e2b" path="res://resources/noportals_wall_001a.tres" id="3_2kg5d"]
+[ext_resource type="Material" uid="uid://dhbcpw6j56pmx" path="res://resources/noportals_wall_001c.tres" id="4_de10y"]
+[ext_resource type="Material" uid="uid://temunuaanr43" path="res://resources/noportals_ceiling_001b.tres" id="5_wogg6"]
+[ext_resource type="PackedScene" uid="uid://b8qn3k737kmjr" path="res://instances/historyhall/lightbox.tscn" id="6_d22p0"]
+[ext_resource type="Material" uid="uid://y4xumrrl63nx" path="res://resources/noportals_floor_001a.tres" id="7_hahlm"]
+[ext_resource type="Material" uid="uid://c13eurlyj6vjc" path="res://materials/hh_glass.tres" id="8_hdh1j"]
+[ext_resource type="Texture2D" uid="uid://b1rf2roi0kg3h" path="res://textures/atc/noportals_wall_001a.png" id="9_7csg7"]
+[ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="10_6rwwg"]
+[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="11_2dptg"]
+[ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="12_n1b4v"]
+[ext_resource type="AudioStream" uid="uid://b54hxc0j2l2tq" path="res://sound/sfx-historyhall/156509__primeval_polypod__pneumatic_door.wav" id="13_k7yp6"]
+[ext_resource type="Script" uid="uid://wx07wnk25blo" path="res://src/base/activatables/world/doers/FPSC_ActivatablePush.gd" id="14_wrj0k"]
+[ext_resource type="PackedScene" uid="uid://dqpwvm8yucyhg" path="res://instances/atc_redux/doorframe_generic.tscn" id="15_ljcn0"]
+[ext_resource type="Script" uid="uid://sl4hinpkxef0" path="res://src/base/FPSC_DevNote.gd" id="16_ewqvu"]
+[ext_resource type="Script" uid="uid://cky0gd278skxy" path="res://src/atc/ATC_FogDisablerActivatable.gd" id="17_k0rcc"]
+[ext_resource type="Script" uid="uid://bawuhbedcdsgq" path="res://src/atc/ATC_AmbienceArea.gd" id="18_68wb1"]
+[ext_resource type="AudioStream" uid="uid://fatrqs20xhui" path="res://sound/atc-sfx/amb_wind1.wav" id="19_gjjxr"]
+[ext_resource type="AudioStream" uid="uid://ddea47748njoi" path="res://sound/atc-sfx/amb_wind2.wav" id="20_m2isa"]
+[ext_resource type="AudioStream" uid="uid://0lxw1pmh37rr" path="res://sound/atc-sfx/amb_wind3.wav" id="21_twn4s"]
+[ext_resource type="AudioStream" uid="uid://bo8xvdvpr4egw" path="res://sound/atc-sfx/amb_wind4.wav" id="22_i7tuf"]
+[ext_resource type="AudioStream" uid="uid://c562a4b14r52q" path="res://sound/atc-sfx/amb_wind5.wav" id="23_bgcvf"]
+[ext_resource type="Script" uid="uid://dl10s063krqwl" path="res://src/atc/ATC_ActivatableCloseGame.gd" id="24_kll0j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6oyu"]
+albedo_texture = ExtResource("9_7csg7")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(0, 0.5, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dh5i0"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f35kf"]
+height = 351.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u15sw"]
+size = Vector3(7, 367, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sngdp"]
+size = Vector3(9, 364, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iust3"]
+size = Vector3(2, 1, 2)
+
+[node name="quit" type="Node3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="DoorframeGeneric4" parent="." instance=ExtResource("1_mdpkw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, 0)
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.5, 0)
+use_collision = true
+size = Vector3(8, 1, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 2, 2.5)
+use_collision = true
+size = Vector3(1, 6, 8)
+material = ExtResource("3_2kg5d")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.5, 2, -2.5)
+use_collision = true
+size = Vector3(1, 6, 8)
+material = ExtResource("3_2kg5d")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -5, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D"]
+shadow_enabled = true
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -11, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D2"]
+shadow_enabled = true
+
+[node name="CSGCombiner3D3" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -17, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D3" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D3"]
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="CSGCombiner3D4" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -23, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D4" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D4"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D5" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -335, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+use_collision = true
+size = Vector3(4, 1, 4)
+material = ExtResource("5_wogg6")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D5" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D49" parent="." instance=ExtResource("6_d22p0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3, 2.806, 0)
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -1.5, -9.940692e-09)
+use_collision = true
+size = Vector3(12, 1, 5)
+material = ExtResource("7_hahlm")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGBox3D45"]
+operation = 2
+use_collision = true
+radius = 0.9
+height = 33.3125
+material = ExtResource("8_hdh1j")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -167.85156, 0)
+use_collision = true
+radius = 1.0
+height = 333.32813
+material = ExtResource("8_hdh1j")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D2"]
+operation = 2
+use_collision = true
+radius = 0.9
+height = 360.656
+material = ExtResource("8_hdh1j")
+
+[node name="door_left_dispenser" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.3711385e-08, -1, -4.371139e-08, 1, -4.371139e-08, 4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -5.5, -1.1, -0.4999999)
+use_collision = true
+size = Vector3(0.135, 2, 1)
+material = SubResource("StandardMaterial3D_x6oyu")
+
+[node name="FPSC_DoorActivatable" type="Node" parent="door_left_dispenser" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("10_6rwwg")
+object_as_door = NodePath("..")
+time = 0.5
+move_direction = 5
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="door_right_dispenser" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.3711385e-08, -1, -4.371139e-08, 1, -4.371139e-08, 4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -5.5, -1.1, 0.50000006)
+use_collision = true
+size = Vector3(0.135, 2, 1)
+material = SubResource("StandardMaterial3D_x6oyu")
+
+[node name="FPSC_DoorActivatable2" type="Node" parent="door_right_dispenser" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("10_6rwwg")
+object_as_door = NodePath("..")
+time = 0.5
+move_direction = 6
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="FPSC_TriggerRelay2" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -2, 0)
+script = ExtResource("11_2dptg")
+activated = [NodePath("../door_left_dispenser/FPSC_DoorActivatable"), NodePath("../door_right_dispenser/FPSC_DoorActivatable2"), NodePath("FPSC_SoundPlayerActivatable"), NodePath("FPSC_SoundPlayerActivatable2")]
+UseActivationDelay = true
+DelayAmount = 0.5
+interact_with = 1
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5.7610578e-08)
+shape = SubResource("BoxShape3D_dh5i0")
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="FPSC_TriggerRelay2" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("12_n1b4v")
+stream_player = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="FPSC_SoundPlayerActivatable2" type="Node" parent="FPSC_TriggerRelay2" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("12_n1b4v")
+stream_player = NodePath("../AudioStreamPlayer3D")
+do_on_enter = false
+do_on_exit = true
+delay = 0.5
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="FPSC_TriggerRelay2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96871245, 0)
+stream = ExtResource("13_k7yp6")
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -32, 0)
+script = ExtResource("11_2dptg")
+activated = [NodePath("FPSC_PushActivatable")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -145.375, 0)
+shape = SubResource("CylinderShape3D_f35kf")
+
+[node name="FPSC_PushActivatable" type="Node" parent="FPSC_TriggerRelay" node_paths=PackedStringArray("push_towards")]
+script = ExtResource("14_wrj0k")
+push_towards = NodePath("../Marker3D")
+metadata/_custom_type_script = "uid://wx07wnk25blo"
+
+[node name="Marker3D" type="Marker3D" parent="FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -304, 0)
+
+[node name="DoorframeGeneric" parent="." instance=ExtResource("15_ljcn0")]
+transform = Transform3D(-1.39090695e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, -1.39090695e-08, 0, 0, 0)
+
+[node name="FPSC_DevNote" type="Label3D" parent="DoorframeGeneric"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+text = "The reason the door
+isn't part of this prefab
+is because when you want
+the door to close is something
+the prefab shouldn't choose"
+script = ExtResource("16_ewqvu")
+metadata/_custom_type_script = "uid://sl4hinpkxef0"
+
+[node name="Label3D" type="Label3D" parent="DoorframeGeneric"]
+transform = Transform3D(-1, 0, -8.940695e-08, 0, 1, 0, 8.940695e-08, 0, -1, 1.4972173e-08, 2, -0.502383)
+text = "QUIT"
+font_size = 64
+outline_size = 24
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="DoorframeGeneric" node_paths=PackedStringArray("activated")]
+script = ExtResource("11_2dptg")
+activated = [NodePath("FPSC_SoundPlayerActivatable"), NodePath("FPSC_SoundPlayerActivatable2"), NodePath("ATC_FogDisablerActivatable")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorframeGeneric/FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -185.5, 5.4999995)
+shape = SubResource("BoxShape3D_u15sw")
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="DoorframeGeneric/FPSC_TriggerRelay" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("12_n1b4v")
+stream_player = NodePath("")
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="FPSC_SoundPlayerActivatable2" type="Node" parent="DoorframeGeneric/FPSC_TriggerRelay" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("12_n1b4v")
+stream_player = NodePath("")
+do_on_enter = false
+do_on_exit = true
+stop = true
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="ATC_FogDisablerActivatable" type="Node" parent="DoorframeGeneric/FPSC_TriggerRelay" node_paths=PackedStringArray("target_we")]
+script = ExtResource("17_k0rcc")
+target_we = NodePath("")
+inverse = true
+metadata/_custom_type_script = "uid://cky0gd278skxy"
+
+[node name="ATC_AmbienceArea" type="Area3D" parent="."]
+script = ExtResource("18_68wb1")
+tracks = Array[AudioStream]([ExtResource("19_gjjxr"), ExtResource("20_m2isa"), ExtResource("21_twn4s"), ExtResource("22_i7tuf"), ExtResource("23_bgcvf")])
+metadata/_custom_type_script = "uid://bawuhbedcdsgq"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ATC_AmbienceArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -177.5, -5.5636264e-08)
+shape = SubResource("BoxShape3D_sngdp")
+
+[node name="CSGCombiner3D6" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -29, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D6" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D6" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D6" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D6" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D6"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D7" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -35, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D7" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D7" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D7" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D7" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D7"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D8" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -41, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D8" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D8" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D8" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D8" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D8"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D9" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -47, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D9" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D9" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D9" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D9" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D9"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D10" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -53, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D10" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D10" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D10" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D10" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D10"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D11" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -59, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D11" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+visible = false
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D11" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+visible = false
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D11" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+visible = false
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D11" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+visible = false
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D11"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D12" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -65, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D12" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D12" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D12" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D12" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D12"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D13" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -71, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D13" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D13" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D13" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D13" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D13"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D14" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -77, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D14" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D14" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D14" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D14" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D14"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D15" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -83, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D15" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D15" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D15" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D15" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D15"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D16" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -89, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D16" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D16" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D16" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D16" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D16"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D17" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -95, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D17"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D18" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -101, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D18"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D19" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -107, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D19"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D20" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -113, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D20" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D20" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D20" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D20" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D20"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D21" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -119, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D21" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D21" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D21" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D21" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D21"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D22" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -125, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D22" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D22" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D22" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D22" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D22"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D23" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -131, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D23" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D23" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D23" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D23" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D23"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D24" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -137, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D24" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D24" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D24" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D24" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D24"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D25" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -143, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D25" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D25" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D25" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D25" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D25"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D26" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -149, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D26" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D26" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D26" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D26" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D26"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D27" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -155, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D27" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D27" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D27" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D27" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D27"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D28" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -161, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D28" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D28" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D28" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D28" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D28"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D29" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -167, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D29" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D29" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D29" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D29" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D29"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D30" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -173, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D30" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D30" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D30" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D30" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D30"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D31" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -179, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D31" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D31/CSGBox3D50"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.5, 0)
+operation = 2
+size = Vector3(8, 4, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D31" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D31/CSGBox3D51"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.5, 0)
+operation = 2
+size = Vector3(8, 4, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D31" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D31/CSGBox3D52"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.5, 0)
+operation = 2
+size = Vector3(8, 4, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D31" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D31/CSGBox3D53"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.5, 0)
+operation = 2
+size = Vector3(8, 4, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D31"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D32" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -185, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D32" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D32/CSGBox3D50"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 0)
+operation = 2
+size = Vector3(8, 5, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D32" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D32/CSGBox3D51"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 0)
+operation = 2
+size = Vector3(8, 5, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D32" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D32/CSGBox3D52"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 0)
+operation = 2
+size = Vector3(8, 5, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D32" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D32/CSGBox3D53"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 0)
+operation = 2
+size = Vector3(8, 5, 5)
+material = ExtResource("2_0k7lo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D32"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D33" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -191, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D33" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D33" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D33" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D33" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D33"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D34" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -197, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D34" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D34" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D34" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D34" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D34"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D35" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -203, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D35" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D35" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D35" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D35" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D35"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D36" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -209, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D36" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D36" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D36" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D36" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D36"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D37" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -215, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D37" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D37" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D37" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D37" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D37"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D38" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -221, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D38" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D38" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D38" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D38" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D38"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D39" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -227, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D39" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D39" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D39" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D39" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D39"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D40" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -233, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D40" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D40" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D40" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D40" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D40"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D41" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -239, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D41" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D41" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D41" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D41" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D41"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D42" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -245, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D42" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D42" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D42" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D42" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D42"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D43" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -251, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D43" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D43" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D43" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D43" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D43"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D44" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -257, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D44" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D44" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D44" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D44" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D44"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D45" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -263, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D45" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D45" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D45" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D45" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D45"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D46" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -269, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D46" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D46" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D46" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D46" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D46"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D47" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -275, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D47" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D47" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D47" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D47" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D47"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D48" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -281, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D48" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D48" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D48" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D48" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D48"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D49" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -287, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D49" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D49" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D49" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D49" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D49"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D50" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -293, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D50" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D50" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D50" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D50" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D50"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D51" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -299, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D51" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D51" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D51" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D51" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D51"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D52" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -305, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D52" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D52" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D52" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D52" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D52"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D53" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -311, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D53" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D53" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D53" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D53" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D53"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D54" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -317, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D54" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D54" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D54" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D54" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D54"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D55" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -323, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D55" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D55" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D55" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D55" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D55"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGCombiner3D56" type="CSGCombiner3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, -329, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGCombiner3D56" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGCombiner3D56" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -9.536743e-07)
+use_collision = true
+size = Vector3(1, 6, 4)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGCombiner3D56" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5000005)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGCombiner3D56" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("4_de10y")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D56"]
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="FPSC_TriggerRelay3" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -337, 0)
+script = ExtResource("11_2dptg")
+activated = [NodePath("aaccc")]
+interact_with = 1
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay3"]
+shape = SubResource("BoxShape3D_iust3")
+
+[node name="aaccc" type="Node" parent="FPSC_TriggerRelay3"]
+script = ExtResource("24_kll0j")

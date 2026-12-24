@@ -1,0 +1,304 @@
+[gd_scene load_steps=27 format=3 uid="uid://cwjyro8nk81tm"]
+
+[ext_resource type="Material" uid="uid://temunuaanr43" path="res://resources/noportals_ceiling_001b.tres" id="1_f8sbv"]
+[ext_resource type="Material" uid="uid://bgq5673vuhkyf" path="res://resources/noportals_floor_001b.tres" id="2_sjr41"]
+[ext_resource type="Material" uid="uid://dhbcpw6j56pmx" path="res://resources/noportals_wall_001c.tres" id="3_4j3af"]
+[ext_resource type="PackedScene" uid="uid://djdud1f5d51ak" path="res://models/office_chair.glb" id="4_2bcmw"]
+[ext_resource type="PackedScene" uid="uid://c1finyw17d53k" path="res://models/scifi_desk.glb" id="5_ow662"]
+[ext_resource type="PackedScene" uid="uid://4hwb1pnuwhri" path="res://instances/atc_redux/portal_monitor_pose_01.tscn" id="6_0731k"]
+[ext_resource type="Texture2D" uid="uid://d3j5wl1mt15f2" path="res://textures/portal/monitor_lines.bmp" id="7_vfghm"]
+[ext_resource type="Material" uid="uid://y4xumrrl63nx" path="res://resources/noportals_floor_001a.tres" id="8_t7cyf"]
+[ext_resource type="PackedScene" uid="uid://bg72kw8hpryj8" path="res://instances/afc/prefab_bed.tscn" id="9_otx0d"]
+[ext_resource type="Material" uid="uid://c13eurlyj6vjc" path="res://materials/hh_glass.tres" id="10_aoghj"]
+[ext_resource type="Texture2D" uid="uid://cxd1a6wpgs77g" path="res://textures/afc/sign_base.png" id="11_fje48"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_o0oac"]
+viewport_path = NodePath("monitor_internals/CSGBox3D29/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8ybp3"]
+viewport_path = NodePath("monitor_internals/CSGBox3D29/SubViewport")
+
+[sub_resource type="Shader" id="Shader_f5j4d"]
+code = "shader_type spatial;
+//render_mode blend_mix, depth_draw_always;
+
+uniform sampler2D src : filter_nearest_mipmap;
+uniform sampler2D tex : filter_nearest_mipmap;
+
+uniform float speed;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+	ALBEDO = texture(src, UV).rgb + texture(tex, UV + vec2(0.0,TIME*speed)).rgb;
+	EMISSION = texture(src, UV).rgb + texture(tex, UV + vec2(0.0,TIME*speed)).rgb;
+	ALPHA = texture(tex, UV + vec2(0.0,TIME*speed)).r * texture(src, UV).r;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the material.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wv3l4"]
+viewport_path = NodePath("monitor_internals/CSGBox3D29/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bm363"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_f5j4d")
+shader_parameter/src = SubResource("ViewportTexture_wv3l4")
+shader_parameter/tex = ExtResource("7_vfghm")
+shader_parameter/speed = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_erm70"]
+resource_local_to_scene = true
+next_pass = SubResource("ShaderMaterial_bm363")
+albedo_texture = SubResource("ViewportTexture_o0oac")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_8ybp3")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swap7"]
+shading_mode = 0
+albedo_color = Color(0.21568628, 0.12156863, 0.011764706, 1)
+
+[sub_resource type="Environment" id="Environment_vw1u7"]
+
+[sub_resource type="GDScript" id="GDScript_gi6bi"]
+resource_name = "autorotate"
+script/source = "extends CSGBox3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	rotation.y += 1.0*delta
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xjyo5"]
+albedo_color = Color(0.97982866, 0.4564759, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hqtel"]
+material = SubResource("StandardMaterial3D_xjyo5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kompu"]
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u18w4"]
+albedo_color = Color(0.769632, 0.39000636, 0.12728679, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xg57"]
+albedo_texture = ExtResource("11_fje48")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7uw7c"]
+size = Vector3(0.157, 0.38, 0.535)
+
+[node name="ObservationCh1PtCredits" type="Node3D"]
+
+[node name="observation" type="Node3D" parent="."]
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="observation" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 7, 1)
+use_collision = true
+size = Vector3(8, 1, 6)
+material = ExtResource("1_f8sbv")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="observation/CSGBox3D26"]
+transform = Transform3D(-0.4084937, 0.4829629, -0.7745191, 0.35355338, 0.86602545, 0.35355335, 0.84150636, -0.12940952, -0.5245191, -2, -2, 1)
+shadow_enabled = true
+spot_range = 24.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="observation/CSGBox3D26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.9394884, 0)
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="observation" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 2, 0.5)
+use_collision = true
+size = Vector3(8, 1, 5)
+material = ExtResource("2_sjr41")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="observation" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 3.5, -3)
+use_collision = true
+size = Vector3(1, 6, 5)
+material = ExtResource("3_4j3af")
+
+[node name="Sketchfab_Scene" parent="observation" instance=ExtResource("4_2bcmw")]
+transform = Transform3D(0.007256711, -0.006879097, 0.00013488442, 1.288671e-05, 0.00020962903, 0.009997794, -0.0068804077, -0.0072549353, 0.00016098615, 10.716143, 2.9201508, -0.820348)
+
+[node name="Sketchfab_Scene4" parent="observation" instance=ExtResource("4_2bcmw")]
+transform = Transform3D(0.009462435, 0, 0.00323455, 0, 0.01, 0, -0.00323455, 0, 0.009462435, 10.045868, 2.5630398, 1.5542661)
+
+[node name="Sketchfab_Scene2" parent="observation" instance=ExtResource("4_2bcmw")]
+transform = Transform3D(0.004332659, 0, -0.009012662, 0, 0.01, 0, 0.009012662, 0, 0.004332659, 11.901642, 2.5630398, 0.29633033)
+
+[node name="Sketchfab_Scene3" parent="observation" instance=ExtResource("5_ow662")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.285458, 5.215499, -1.3076581)
+
+[node name="portal_monitor_pose02" parent="observation" instance=ExtResource("6_0731k")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 11.002281, 4.10273, 3.0319986)
+
+[node name="lab_monitor_pose01" parent="observation/portal_monitor_pose02" index="0"]
+surface_material_override/1 = SubResource("StandardMaterial3D_erm70")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="observation" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14, 3.5, 0.5)
+use_collision = true
+size = Vector3(6, 6, 1)
+material = ExtResource("3_4j3af")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="observation" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 3.5, 4)
+use_collision = true
+size = Vector3(1, 6, 5)
+material = ExtResource("3_4j3af")
+
+[node name="monitor_internals" type="Node3D" parent="."]
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="monitor_internals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 2, -1.5)
+flip_faces = true
+size = Vector3(20, 19, 22)
+material = SubResource("StandardMaterial3D_swap7")
+
+[node name="SubViewport" type="SubViewport" parent="monitor_internals/CSGBox3D29"]
+size = Vector2i(1024, 1024)
+
+[node name="Camera3D" type="Camera3D" parent="monitor_internals/CSGBox3D29/SubViewport"]
+transform = Transform3D(-1, 0, -8.940697e-08, 0, 1, 0, 8.940697e-08, 0, -1, 26, 3, -14)
+environment = SubResource("Environment_vw1u7")
+
+[node name="Label3D" type="Label3D" parent="monitor_internals/CSGBox3D29"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 3, 1)
+modulate = Color(1, 0.7137255, 0, 1)
+text = "TEST SUBJECT 4080
+SUSPENSION DATE: JUNE 18, 2026
+CURRENT DATE: NOVEMBER 5, 2026
+HEALTH STATUS: 100 HP
+CURRENT HOST: NONE/TERMINATED
+STATUS: ASLEEP
+OBSERVATION: UNNECCESARYa
+ADDITIONAL NOTES:
+SEMI-FRIENDSHIP WITH THE PRE-RESET NARRATOR."
+font_size = 64
+horizontal_alignment = 0
+vertical_alignment = 0
+
+[node name="door_intro_raiseup2" type="CSGBox3D" parent="monitor_internals" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1, 0)
+use_collision = true
+size = Vector3(6.1, 0.1, 6.1)
+material = ExtResource("8_t7cyf")
+script = SubResource("GDScript_gi6bi")
+
+[node name="IamStealingthis" parent="monitor_internals/door_intro_raiseup2" instance=ExtResource("9_otx0d")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7247431, 0.7563, 1.0400392)
+
+[node name="Player" type="Node3D" parent="monitor_internals/door_intro_raiseup2/IamStealingthis" groups=["Non-Portalable"]]
+process_mode = 3
+transform = Transform3D(0.15145054, -0.98846483, -3.7091276e-08, 0.98846483, 0.15145054, 4.3207173e-08, -3.7091276e-08, -4.320717e-08, 1, 0, 0.29727364, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="monitor_internals/door_intro_raiseup2/IamStealingthis/Player"]
+mesh = SubResource("CapsuleMesh_hqtel")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2"]
+operation = 2
+size = Vector3(6.1, 0.1, 6.1)
+material = ExtResource("8_t7cyf")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/CSGBox3D3"]
+operation = 2
+size = Vector3(6, 0.1, 6)
+material = ExtResource("8_t7cyf")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="monitor_internals/door_intro_raiseup2"]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -0.17422938, 7.409913e-08)
+height = 0.30480957
+cone = true
+material = SubResource("StandardMaterial3D_kompu")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="monitor_internals/door_intro_raiseup2"]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -4.1229773, -2.2290101e-07)
+radius = 0.22998047
+height = 8.0
+material = SubResource("StandardMaterial3D_kompu")
+
+[node name="Node3D" type="Node3D" parent="monitor_internals/door_intro_raiseup2"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 2.25, 0)
+use_collision = true
+size = Vector3(0.05, 4.75, 6)
+material = ExtResource("10_aoghj")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.049999952, 2.25, -3)
+use_collision = true
+size = Vector3(0.05, 4.75, 6)
+material = ExtResource("10_aoghj")
+
+[node name="Node3D2" type="Node3D" parent="monitor_internals/door_intro_raiseup2"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 2.25, 0)
+use_collision = true
+size = Vector3(0.05, 4.75, 6)
+material = ExtResource("10_aoghj")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D2" groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.049999952, 2.25, -3)
+use_collision = true
+size = Vector3(0.05, 4.75, 6)
+material = ExtResource("10_aoghj")
+
+[node name="Node3D3" type="Node3D" parent="monitor_internals/door_intro_raiseup2"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D3"]
+transform = Transform3D(0.9358752, 0, 0.35233173, 0, 1, 0, -0.35233173, 0, 0.9358752, -1.6612015, 0.53819513, -1.7264758)
+use_collision = true
+size = Vector3(1.7967529, 1, 1)
+material = SubResource("StandardMaterial3D_u18w4")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D3/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06630659, 0)
+operation = 2
+size = Vector3(1.677, 1, 1)
+material = SubResource("StandardMaterial3D_u18w4")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/Node3D3/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06630659, 0)
+operation = 2
+size = Vector3(2.377, 1, 0.855)
+material = SubResource("StandardMaterial3D_u18w4")
+
+[node name="radio" type="RigidBody3D" parent="monitor_internals/door_intro_raiseup2"]
+transform = Transform3D(-0.49999994, 0, 0.86602515, 0, 1, 0, -0.86602515, 0, -0.49999994, -2.0697436, 1.2281952, -1.4666758)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="monitor_internals/door_intro_raiseup2/radio"]
+size = Vector3(0.157, 0.38, 0.535)
+material = SubResource("StandardMaterial3D_6xg57")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="monitor_internals/door_intro_raiseup2/radio"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+volume_db = -3.107
+max_distance = 15.0
+emission_angle_enabled = true
+emission_angle_degrees = 66.0
+doppler_tracking = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="monitor_internals/door_intro_raiseup2/radio"]
+shape = SubResource("BoxShape3D_7uw7c")
+
+[editable path="observation/portal_monitor_pose02"]

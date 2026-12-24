@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://y4xumrrl63nx"]
+
+[ext_resource type="Texture2D" uid="uid://dpa60ugd2f3y" path="res://textures/atc/noportals_floor_001a.png" id="1_fg853"]
+[ext_resource type="Texture2D" uid="uid://dfhvc12igl7ws" path="res://textures/atc/tile_floor_normals.png" id="2_vnqt3"]
+
+[resource]
+albedo_texture = ExtResource("1_fg853")
+normal_scale = -1.0
+normal_texture = ExtResource("2_vnqt3")
+uv1_triplanar = true

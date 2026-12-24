@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://cm3ft2iqsidq"]
+
+[ext_resource type="Texture2D" uid="uid://b1vy4pm6iv1j3" path="res://textures/atc/noportals_ceiling_001a.png" id="1_yynyb"]
+[ext_resource type="Texture2D" uid="uid://vyixfdl3yv8g" path="res://textures/atc/ceiling_normals.png" id="2_fgq5o"]
+
+[resource]
+albedo_texture = ExtResource("1_yynyb")
+normal_scale = -1.0
+normal_texture = ExtResource("2_fgq5o")
+uv1_triplanar = true

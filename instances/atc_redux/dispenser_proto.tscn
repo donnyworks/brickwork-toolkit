@@ -1,0 +1,117 @@
+[gd_scene load_steps=12 format=3 uid="uid://b7hsaxmrbe2ur"]
+
+[ext_resource type="Texture2D" uid="uid://b1rf2roi0kg3h" path="res://textures/atc/noportals_wall_001a.png" id="1_e2ruy"]
+[ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="2_c2drb"]
+[ext_resource type="Script" uid="uid://b4c6tlpkvw6tk" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableDoorForceStateChange.gd" id="3_orvqs"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/prefab_box.tscn" id="4_maib5"]
+[ext_resource type="Script" uid="uid://cmfhvuspob06n" path="res://src/base/activatables/world/doers/FPSC_ActivatableCreateFromInstance.gd" id="5_uxu5e"]
+[ext_resource type="Script" uid="uid://wx07wnk25blo" path="res://src/base/activatables/world/doers/FPSC_ActivatablePush.gd" id="6_trdq1"]
+[ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="7_gtupp"]
+[ext_resource type="Script" uid="uid://cgae4dmf6xfos" path="res://src/base/activatables/logic/FPSC_ActivatableRelay.gd" id="8_fbjll"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shj27"]
+albedo_texture = ExtResource("1_e2ruy")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(0, 0.5, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sba5e"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mu21s"]
+size = Vector3(2, 2, 2)
+
+[node name="dispenser_proto" type="Node3D"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="door_left_dispenser" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.5)
+use_collision = true
+size = Vector3(0.135, 2, 1)
+material = SubResource("StandardMaterial3D_shj27")
+
+[node name="FPSC_DoorActivatable" type="Node" parent="door_left_dispenser" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("2_c2drb")
+object_as_door = NodePath("..")
+time = 0.5
+move_direction = 5
+stay_open = true
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="FPSC_DoorStateActivatable" type="Node" parent="door_left_dispenser" node_paths=PackedStringArray("target_door")]
+script = ExtResource("3_orvqs")
+target_door = NodePath("../FPSC_DoorActivatable")
+target_state = 1
+delay = 3.0
+metadata/_custom_type_script = "uid://b4c6tlpkvw6tk"
+
+[node name="door_right_dispenser" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.5)
+use_collision = true
+size = Vector3(0.135, 2, 1)
+material = SubResource("StandardMaterial3D_shj27")
+
+[node name="FPSC_DoorActivatable2" type="Node" parent="door_right_dispenser" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("2_c2drb")
+object_as_door = NodePath("..")
+time = 0.5
+move_direction = 6
+stay_open = true
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="FPSC_DoorStateActivatable" type="Node" parent="door_right_dispenser" node_paths=PackedStringArray("target_door")]
+script = ExtResource("3_orvqs")
+target_door = NodePath("../FPSC_DoorActivatable2")
+target_state = 1
+delay = 3.0
+metadata/_custom_type_script = "uid://b4c6tlpkvw6tk"
+
+[node name="dispenser_box_spawnpoint" type="Marker3D" parent="."]
+
+[node name="dispenser_physical_interior" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+use_collision = true
+size = Vector3(3, 4, 4)
+material = SubResource("StandardMaterial3D_sba5e")
+
+[node name="dispenser_physical_interior2" type="CSGBox3D" parent="dispenser_physical_interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(3, 2, 2)
+material = SubResource("StandardMaterial3D_sba5e")
+
+[node name="OUT" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="box" parent="." instance=ExtResource("4_maib5")]
+
+[node name="FPSC_InstanceActivatable" type="Node" parent="." node_paths=PackedStringArray("instance", "instantiation_position")]
+script = ExtResource("5_uxu5e")
+instance = NodePath("../box")
+instantiation_position = NodePath("../dispenser_box_spawnpoint")
+preserve_original = false
+destroy_preexisting = true
+metadata/_custom_type_script = "uid://cmfhvuspob06n"
+
+[node name="FPSC_PushActivatable" type="Node" parent="." node_paths=PackedStringArray("push_towards")]
+script = ExtResource("6_trdq1")
+push_towards = NodePath("../OUT")
+delay = 0.1
+metadata/_custom_type_script = "uid://wx07wnk25blo"
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+script = ExtResource("7_gtupp")
+activated = [NodePath("../FPSC_PushActivatable")]
+UseActivationDelay = true
+interact_with = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
+shape = SubResource("BoxShape3D_mu21s")
+
+[node name="deploy_box" type="Node" parent="." node_paths=PackedStringArray("activatables")]
+script = ExtResource("8_fbjll")
+activatables = [NodePath("../door_left_dispenser/FPSC_DoorActivatable"), NodePath("../door_right_dispenser/FPSC_DoorActivatable2"), NodePath("../FPSC_InstanceActivatable"), NodePath("../door_left_dispenser/FPSC_DoorStateActivatable"), NodePath("../door_right_dispenser/FPSC_DoorStateActivatable")]
+use_delay_on_enter = true
+metadata/_custom_type_script = "uid://cgae4dmf6xfos"

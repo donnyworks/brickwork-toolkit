@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgm0wme3fi7r5"]
+
+[ext_resource type="Material" uid="uid://wegbxiyv0e2b" path="res://resources/noportals_wall_001a.tres" id="1_pyknx"]
+
+[node name="DoorframeGeneric" type="CSGBox3D" groups=["Non-Portalable"]]
+operation = 2
+use_collision = true
+size = Vector3(4, 6, 1)
+material = ExtResource("1_pyknx")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -2.1855698e-08)
+operation = 2
+size = Vector3(7, 3, 2)
+material = ExtResource("1_pyknx")

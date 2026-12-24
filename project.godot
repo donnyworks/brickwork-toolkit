@@ -26,10 +26,15 @@ FPSC_LevelManager="*res://src/config/FPSC_GlobalConfiguration.gd"
 FPSC_CaptionSystem="*res://instances/CaptionSystem.tscn"
 FPSC_ConsoleInstance="*res://instances/console.tscn"
 
+[editor]
+
+run/main_run_args="-server"
+
 [global_group]
 
 lights=""
 Non-Portalable=""
+Non-Pickup=""
 
 [input]
 

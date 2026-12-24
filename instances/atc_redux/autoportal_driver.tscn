@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://clbc62vuqpxf2"]
+
+[ext_resource type="Script" uid="uid://cckteiwjx7eve" path="res://src/atc/ATC_AutoportalDriver.gd" id="1_5tokb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_on3fa"]
+
+[node name="AutoportalDriver" type="Node3D"]
+script = ExtResource("1_5tokb")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0642207, 0, 0)
+size = Vector3(0.12448828, 2, 1.25)
+material = SubResource("StandardMaterial3D_on3fa")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D"]
+operation = 2
+size = Vector3(0.498, 2, 1)
+material = SubResource("StandardMaterial3D_on3fa")

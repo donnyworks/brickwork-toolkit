@@ -1,26 +1,38 @@
 
 {
-	"GameName":"History Hall: Redux",
-	"Version":"1.0",
-	"GameInternalName":"HistoryHall",
+	"GameName":"Aerial Testing Course",
+	"Version":"1.0 [Chapter 2 Playtest]",
+	"GameInternalName":"atc_p2",
+	"GameDiscordApp":"1548149862204317747",
+	"HasRichPresence":true,
 	"Chapters":{
-		"introanim":"chapter0_image.png",
-		"devtest/devtest2":"chapter0_image.png"
+		"atc_ch1_intro":"atc_ch1_icon.png",
+		"atc_ch2_flip_intro":"atc_ch2_icon.bmp"
 	},
 	"BonusChapters":{
+		"devtest/devtest2":"chapter0_image.png",
+		"menuldr/menuldr_historyhall":"chapter0_image.png",
+		"menuldr/menuldr_ch1pt":"chapter0_image.png",
+		"atc_ch1_trust_fling_m":"chapter0_image.png",
+		"atc_ch1_mad_cabin":"chapter0_image.png",
+		"atc_ch0_the_corrupt_mirror":"chapter0_image.png",
+		"atc_main_menu_ch1":"chapter0_image.png"
 	},
 	"BackgroundMaps":[
-        "devtest/background_devtest2"
+        "background_ch1_intro"
 	],
 	"HasMultiplayer":false,
 	"SupportsChapters":true,
-	"SupportsBonusChapters":false,
+	"SupportsBonusChapters":true,
+	"use_logo":true,
 	"BuildFeatures":{
 		"FEATURE_SRCBOX":true,
 		"FEATURE_TESTWPN":false,
 		"FEATURE_DYNAMO":true,
 		"FEATURE_SCRIPTEDSEQUENCE":true,
-		"FEATURE_MAPSELECTOR":false
+		"FEATURE_MAPSELECTOR":false,
+		"FORCE_MATERIALS":true,
+		"FEATURE_INTERLOPE":true
 	},
 	"DebugMapList":{
 		"DYNAMO lighting system test":"res://maps/devtest/FPSC_Test.tscn",

@@ -1,0 +1,140 @@
+[gd_scene load_steps=15 format=3 uid="uid://f0qlfetn1pdk"]
+
+[ext_resource type="Script" uid="uid://l3j5m0d3m6rj" path="res://src/base/triggers/FPSC_TriggerCatapult.gd" id="1_63mqg"]
+[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="2_l7xpi"]
+[ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="3_f2llv"]
+[ext_resource type="AudioStream" uid="uid://ddqsro7nr8i7g" path="res://sound/afc-sfx/faithPlateActivated.wav" id="4_sva4r"]
+[ext_resource type="Script" uid="uid://dwcy2l5tx0oea" path="res://src/atc/ATC_PropertyCopier.gd" id="5_f2llv"]
+[ext_resource type="Script" uid="uid://cd37fw45rkj5r" path="res://src/base/activatables/world/doers/FPSC_ActivatablePlayAnimation.gd" id="6_sva4r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gun10"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7xpi"]
+albedo_color = Color(0.27387273, 0.27387273, 0.27387273, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2llv"]
+albedo_color = Color(0.2012527, 0.3687583, 0.3823785, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sva4r"]
+shading_mode = 0
+albedo_color = Color(6.930828e-06, 0.50115937, 0.69688445, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ngy3f"]
+
+[sub_resource type="Animation" id="Animation_t73tx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gxkyd"]
+resource_name = "fling"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(0.17075515, 3.0314333, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.7853982), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f6gy4"]
+_data = {
+&"RESET": SubResource("Animation_t73tx"),
+&"fling": SubResource("Animation_gxkyd")
+}
+
+[node name="FPSC_TriggerCatapult2" type="Area3D"]
+script = ExtResource("1_63mqg")
+metadata/_custom_type_script = "uid://l3j5m0d3m6rj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+shape = SubResource("BoxShape3D_gun10")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.44458008, 0)
+size = Vector3(2, 0.110839844, 1)
+material = SubResource("StandardMaterial3D_l7xpi")
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 1, -0.38455242, -0.43259388, -0.01739502)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8606877, 0, 0)
+size = Vector3(1.7774658, 0.110839844, 0.6693115)
+material = SubResource("StandardMaterial3D_f2llv")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Node3D/CSGBox3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04421562, 0.05698353, 0.01739502)
+radius = 0.12646484
+height = 0.059326172
+material = SubResource("StandardMaterial3D_sva4r")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Node3D/CSGBox3D2"]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.44996217, -0.27722946, 0.01739502)
+radius = 0.20117188
+height = 0.5893402
+material = SubResource("StandardMaterial3D_ngy3f")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Node3D/CSGBox3D2"]
+transform = Transform3D(-5.9604513e-08, 0.9999977, 0, -0.9999977, -5.9604513e-08, 0, 0, 0, 1, -0.27773026, -0.7399068, 0.01739502)
+radius = 0.20117188
+height = 1.0712738
+material = SubResource("StandardMaterial3D_ngy3f")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Node3D/CSGBox3D2"]
+transform = Transform3D(-1.7763477e-15, 2.980217e-08, 0.99999464, -0.9999925, -5.9604204e-08, 0, 5.9604513e-08, -0.9999977, -1.4901161e-08, 0.4475305, -0.7399056, 0.03656192)
+radius = 0.2553711
+height = 0.50268173
+material = SubResource("StandardMaterial3D_ngy3f")
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+script = ExtResource("2_l7xpi")
+activated = [NodePath("FPSC_SoundPlayerActivatable"), NodePath("../AnimationPlayer/FPSC_AnimationActivatable")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="FPSC_TriggerRelay" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("3_f2llv")
+stream_player = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="FPSC_TriggerRelay"]
+stream = ExtResource("4_sva4r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+shape = SubResource("BoxShape3D_gun10")
+
+[node name="ATC_PropertyCopier" type="Node" parent="." node_paths=PackedStringArray("origin_node", "target_node")]
+script = ExtResource("5_f2llv")
+origin_node = NodePath("..")
+target_property = &"interact_with"
+target_node = NodePath("../FPSC_TriggerRelay")
+metadata/_custom_type_script = "uid://dwcy2l5tx0oea"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_f6gy4")
+}
+
+[node name="FPSC_AnimationActivatable" type="Node" parent="AnimationPlayer" node_paths=PackedStringArray("player")]
+script = ExtResource("6_sva4r")
+player = NodePath("..")
+animation = "fling"
+metadata/_custom_type_script = "uid://cd37fw45rkj5r"

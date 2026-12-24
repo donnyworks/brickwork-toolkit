@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqgw7j3kgnru5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13y5u"]
+transparency = 1
+albedo_color = Color(0, 0.67058825, 0.79607844, 0.5372549)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0sgw"]
+
+[node name="glass_unbroken_1x2" type="Node3D"]
+
+[node name="glassUnbroken" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+use_collision = true
+size = Vector3(1, 2, 0.1)
+material = SubResource("StandardMaterial3D_13y5u")
+
+[node name="frameUnbroken" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+use_collision = true
+size = Vector3(1, 2, 0.4)
+material = SubResource("StandardMaterial3D_c0sgw")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="frameUnbroken" groups=["Non-Portalable"]]
+operation = 2
+use_collision = true
+size = Vector3(0.7, 1.7, 2)
+material = SubResource("StandardMaterial3D_c0sgw")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="frameUnbroken/CSGBox3D7" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29866835, 0)
+operation = 2
+use_collision = true
+size = Vector3(0.7, 0.1, 2)
+material = SubResource("StandardMaterial3D_c0sgw")

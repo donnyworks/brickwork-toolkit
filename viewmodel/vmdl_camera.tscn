@@ -1,0 +1,113 @@
+[gd_scene load_steps=8 format=3 uid="uid://ddmort0cauwso"]
+
+[ext_resource type="Script" uid="uid://cj86th4244782" path="res://src/atc/weapon_camera_viewmodel.gd" id="1_dvt08"]
+[ext_resource type="Texture2D" uid="uid://bqwblabm5joiu" path="res://BWTK_ProtoLogo.png" id="2_rokfu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dvt08"]
+albedo_color = Color(0.83759415, 0.6710072, 0.4701177, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rokfu"]
+albedo_color = Color(0.99813837, 0.623714, 1.1551381e-06, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kos35"]
+albedo_color = Color(0.28118682, 0.28118688, 0.28118682, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8thm3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7tc45"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="VmdlCamera" type="Node3D"]
+script = ExtResource("1_dvt08")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="camera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.56)
+visible = false
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="camera"]
+transform = Transform3D(0.9206869, 0.33962286, -0.19233362, -0.019321412, 0.53183615, 0.84662676, 0.38982365, -0.77576196, 0.49621642, -0.92551565, -1.0598224, -0.14943093)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_dvt08")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="camera/CSGCylinder3D2"]
+transform = Transform3D(0.99999994, -2.9802322e-08, -1.1920929e-07, 2.0861626e-07, 0.99999964, 2.9802322e-08, 1.0430813e-07, 2.9802322e-08, 0.9999997, -2.3841858e-07, -0.34399402, 1.1920929e-07)
+radius = 0.2763672
+height = 1.947
+material = SubResource("StandardMaterial3D_rokfu")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="camera/CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_dvt08")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="camera"]
+transform = Transform3D(0.904262, -0.41817772, -0.086243026, 0.31516656, 0.5174381, 0.7955675, -0.28806308, -0.74658227, 0.5996952, 0.8623302, -1.0598224, -0.14943093)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_dvt08")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="camera/CSGCylinder3D3"]
+transform = Transform3D(0.99999994, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.34399396, 5.9604645e-08)
+radius = 0.2763672
+height = 1.947
+material = SubResource("StandardMaterial3D_rokfu")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="camera/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_dvt08")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.535, -0.8942483)
+size = Vector3(1, 0.57, 0.17)
+material = SubResource("StandardMaterial3D_kos35")
+
+[node name="Sprite3D" type="Sprite3D" parent="camera/CSGBox3D"]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, -0.34193587, 0.15351915, 0.09114212)
+pixel_size = 0.0025
+texture = ExtResource("2_rokfu")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39959142, -0.3027954, -0.9027756)
+radius = 0.06591797
+height = 0.22546387
+material = SubResource("StandardMaterial3D_8thm3")
+
+[node name="photo" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.56)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="photo"]
+transform = Transform3D(0.91068363, 0.15140328, -0.38435966, 0, 0.9304176, 0.3665012, 0.41310444, -0.33376667, 0.8473161, 0.63, -0.435, -0.895)
+size = Vector3(0.51, 0.605, 0.055)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="photo/CSGBox3D"]
+transform = Transform3D(1, -1.4901161e-08, 0, 0, 1, 0, 0, 0, 1, 0.0020458996, 0.037050813, 0.033530235)
+operation = 2
+size = Vector3(0.45000976, 0.4744922, 0.037431642)
+material = SubResource("StandardMaterial3D_7tc45")
+
+[node name="Sprite3D" type="Sprite3D" parent="photo/CSGBox3D/CSGBox3D2"]
+pixel_size = 0.0009
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="photo"]
+transform = Transform3D(0.94281524, -0.074881285, -0.3247964, 0.31516662, 0.51743823, 0.79556775, 0.10848926, -0.85243815, 0.51144856, 0.67828274, -1.2520972, -0.14943093)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_dvt08")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="photo/CSGCylinder3D3"]
+transform = Transform3D(0.99999994, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.34399396, 5.9604645e-08)
+radius = 0.2763672
+height = 1.947
+material = SubResource("StandardMaterial3D_rokfu")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="photo/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_dvt08")
+
+[connection signal="visibility_changed" from="photo" to="." method="_on_photo_visibility_changed"]

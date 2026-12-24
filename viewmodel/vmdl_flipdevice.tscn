@@ -1,0 +1,84 @@
+[gd_scene load_steps=7 format=3 uid="uid://bfaych541kl1y"]
+
+[ext_resource type="Script" uid="uid://cbgtf1encm57m" path="res://src/atc/ATC_ViewmodelFlipDevice.gd" id="1_fi1o7"]
+[ext_resource type="Material" uid="uid://cicgvwnya8yp7" path="res://resources/legacy_gray.tres" id="2_clg5q"]
+[ext_resource type="Material" uid="uid://c13eurlyj6vjc" path="res://materials/hh_glass.tres" id="2_wklru"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clg5q"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gxr14"]
+shading_mode = 0
+albedo_color = Color(0.5137255, 0.8039216, 0.08627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qqqi2"]
+shading_mode = 0
+albedo_color = Color(0.5137255, 0.8039216, 0.08627451, 1)
+
+[node name="VmdlFlipdevice" type="Node3D"]
+script = ExtResource("1_fi1o7")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="flipdevice" type="Node3D" parent="."]
+transform = Transform3D(-0.7987203, -0.537565, 0.27031416, -0.3214546, 0.76098967, 0.5635261, -0.50863814, 0.36320597, -0.78062063, 0.315, -0.255, -0.39)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="flipdevice"]
+size = Vector3(0.22, 0.055, 0.35)
+material = ExtResource("2_clg5q")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="flipdevice/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007090818, 0)
+operation = 2
+size = Vector3(0.18, 0.055, 0.315)
+material = SubResource("StandardMaterial3D_clg5q")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="flipdevice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2384843)
+size = Vector3(0.035, 0.035, 0.1432251)
+material = ExtResource("2_clg5q")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="flipdevice/CSGBox3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04731372)
+radius = 0.061977066
+material = ExtResource("2_wklru")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="flipdevice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.287)
+size = Vector3(0.015, 0.06, 0.015)
+material = SubResource("StandardMaterial3D_gxr14")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="flipdevice/CSGBox3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030753303, 0.010651857)
+polygon = PackedVector2Array(0, 0, 0, 0.015, 0.015, 0)
+depth = 0.02
+material = SubResource("StandardMaterial3D_qqqi2")
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="flipdevice/CSGBox3D3"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.030753303, -0.009811729)
+polygon = PackedVector2Array(0, 0, 0, 0.015, 0.015, 0)
+depth = 0.02
+material = SubResource("StandardMaterial3D_qqqi2")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="flipdevice"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.02, 0, 0.287)
+visible = false
+size = Vector3(0.015, 0.06, 0.015)
+material = SubResource("StandardMaterial3D_gxr14")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="flipdevice/CSGBox3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030753303, 0.010651857)
+polygon = PackedVector2Array(0, 0, 0, 0.015, 0.015, 0)
+depth = 0.02
+material = SubResource("StandardMaterial3D_qqqi2")
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="flipdevice/CSGBox3D4"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.030753303, -0.009811729)
+polygon = PackedVector2Array(0, 0, 0, 0.015, 0.015, 0)
+depth = 0.02
+material = SubResource("StandardMaterial3D_qqqi2")
+
+[node name="Label3D" type="Label3D" parent="flipdevice"]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 0, 0, 0)
+pixel_size = 0.001
+text = "FLIP READY"

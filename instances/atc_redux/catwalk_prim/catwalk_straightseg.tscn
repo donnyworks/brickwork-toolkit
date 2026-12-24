@@ -1,0 +1,96 @@
+[gd_scene load_steps=6 format=3 uid="uid://dqimggm8c2e15"]
+
+[ext_resource type="Texture2D" uid="uid://csl1lqvitfdpx" path="res://textures/atc/metal_catwalk_prototype.png" id="1_u8c7n"]
+[ext_resource type="Material" uid="uid://btr3b4hyemngo" path="res://materials/catwalk_metal.tres" id="2_fsvle"]
+[ext_resource type="Texture2D" uid="uid://b8nb3hqvljsx6" path="res://models/clipboard_grunge-wall-texture.jpg" id="3_56u8x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dc3r8"]
+transparency = 1
+albedo_texture = ExtResource("1_u8c7n")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vuguc"]
+albedo_texture = ExtResource("3_56u8x")
+
+[node name="CatwalkStraightseg" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+use_collision = true
+size = Vector3(2, 0.1, 2)
+material = SubResource("StandardMaterial3D_dc3r8")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 0.55, 0)
+radius = 0.10888672
+height = 1.0
+material = ExtResource("2_fsvle")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.89, 0.45274383, 0)
+radius = 0.10888672
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.89, 0.45274383, 0)
+radius = 0.10888672
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.89, 0.94177216, 0)
+radius = 0.10888672
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.89, 0.94177216, 0)
+radius = 0.10888672
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 0.55, 1)
+radius = 0.10888672
+height = 1.0
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D/CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+operation = 2
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 0.55, -1)
+radius = 0.10888672
+height = 1.0
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+operation = 2
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89, 0.55, 0)
+radius = 0.10888672
+height = 1.0
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89, 0.55, 1)
+radius = 0.10888672
+height = 1.0
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+operation = 2
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89, 0.55, -1)
+radius = 0.10888672
+height = 1.0
+material = SubResource("StandardMaterial3D_vuguc")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D/CSGCylinder3D6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+operation = 2
+material = SubResource("StandardMaterial3D_vuguc")

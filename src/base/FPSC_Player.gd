@@ -166,6 +166,7 @@ func _ready():
 		queue_free()
 		BWTK_Coordinator.player_spawnpoints.append([global_position,global_rotation])
 		return
+	#force_grounded = true
 	$velocity.stream = velocity_music
 	$velocity.autoplay = true
 	$velocity.playing = true
@@ -218,6 +219,9 @@ func _ready():
 			pocket_object = FPSC_LevelManager.PlayerPocketProp
 			FPSC_LevelManager.PlayerHeldProp = null
 		FPSC_LevelManager.PlayerRelPos = Vector3.ZERO
+	await get_tree().process_frame
+	await get_tree().process_frame
+	force_grounded = false
 
 var allow_open_on_use = false
 
@@ -574,12 +578,13 @@ func _process(delta):
 		$Camera3D.position.y = -0.2
 		if Input.is_action_just_pressed("ui_accept"):
 			if BWTK_Coordinator.maxplayers > 1 or BWTK_Coordinator.is_client:
+				$Camera3D.position.y = 0.7
 				BWTK_Coordinator.SendMessageToServer(BWTK_CoordinatorCore.BMSG_PLAYER_RESPAWN,null)
 			else:
 				FPSC_LevelManager.ChangeLevel(BWTK_Coordinator.SV_targetMap)
 		return
-	else:
-		$Camera3D.position.y = 0.7
+	#else:
+	#	$Camera3D.position.y = 0.7 if $Camera3D.position.y == -0.2 else $Camera3D.position.y
 	# SMORCE 3 / FPS CONTROLLER TEMPLATE
 	if Input.is_action_pressed("p_zoom"):
 		camera_fov_extents[0] = 30.0
@@ -623,27 +628,27 @@ var stored_sprint = false
 
 func modify_velocity(is_jumping:bool,move_vector:Vector2,delta:float):
 	if not noclip:
-		if is_jumping and is_on_floor():
-			velocity.y = JUMP_VELOCITY
+		if is_jumping and mstk_is_on_floor():
+			velocity.y = JUMP_VELOCITY if not is_inverted else -JUMP_VELOCITY
 
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay actions.
 		var input_dir := move_vector
-		var direction := (global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		if direction and is_on_floor() and not $AudioStreamPlayer3D.playing:
+		var direction := (global_transform.basis * Vector3(input_dir.x if not is_inverted else -input_dir.x, 0, input_dir.y)).normalized()
+		if direction and mstk_is_on_floor() and not $AudioStreamPlayer3D.playing:
 			$AudioStreamPlayer3D.stream = chooseRandomFromArray(footsteps)
 			$AudioStreamPlayer3D.play()
-		if not direction or not is_on_floor():
+		if not direction or not mstk_is_on_floor():
 			if $AudioStreamPlayer3D.playing:
 				$AudioStreamPlayer3D.stop()
-		if (not abs(velocity.x) > SPEED_SPRINT) or is_on_floor(): velocity.x = lerp(velocity.x, direction.x * SPEED, accel * delta)
-		if (not abs(velocity.z) > SPEED_SPRINT) or is_on_floor(): velocity.z = lerp(velocity.z, direction.z * SPEED, accel * delta)
+		if (not abs(velocity.x) > SPEED_SPRINT) or mstk_is_on_floor(): velocity.x = lerp(velocity.x, direction.x * SPEED, accel * delta)
+		if (not abs(velocity.z) > SPEED_SPRINT) or mstk_is_on_floor(): velocity.z = lerp(velocity.z, direction.z * SPEED, accel * delta)
 	else:
 		var input_dir := move_vector
-		var direction := (global_transform.basis * Vector3(input_dir.x, 1, input_dir.y)).normalized()
-		if (not abs(velocity.x) > SPEED_SPRINT) or is_on_floor(): velocity.x = lerp(velocity.x, direction.x * SPEED, accel * delta)
-		if (not abs(velocity.x) > SPEED_SPRINT) or is_on_floor(): velocity.y = lerp(velocity.y, direction.y * SPEED, accel * delta)
-		if (not abs(velocity.z) > SPEED_SPRINT) or is_on_floor(): velocity.z = lerp(velocity.z, direction.z * SPEED, accel * delta)
+		var direction = ($Camera3D.global_transform.basis * Vector3(input_dir.x if not is_inverted else -input_dir.x, 0, input_dir.y)).normalized()
+		velocity.x = lerp(velocity.x, direction.x * SPEED*2, accel * delta)
+		velocity.y = lerp(velocity.y, direction.y * SPEED*2, accel * delta)
+		velocity.z = lerp(velocity.z, (direction.z * SPEED)*2, accel * delta)
 	#if direction:
 		#if not abs(velocity.x) > SPEED: velocity.x = direction.x * SPEED
 		#if not abs(velocity.z) > SPEED: velocity.z = direction.z * SPEED
@@ -667,7 +672,9 @@ func FPSC_GetMPState():
 		noclip,
 		health,
 		str(currentWeapon.get_path()) if currentWeapon != null else null,
-		stored_interact]
+		stored_interact,
+		$Camera3D.position,
+		is_inverted]
 
 var AS_SUPPRESS_ERR = false
 
@@ -677,6 +684,7 @@ func FPSC_ApplyMPState(state):
 	if isSimulated: # clientside, not local player (or serverside!)
 		rotation = state[2]
 		$Camera3D.rotation = state[3]
+	$Camera3D.rotation.z = state[3].z
 	if currentWeapon != null: currentWeapon.FPSC_ApplyMPState(state[4])
 	# todo: crouch (state[5])
 	noclip = state[5]
@@ -691,6 +699,8 @@ func FPSC_ApplyMPState(state):
 				AS_SUPPRESS_ERR = true
 	if state[8]: # stored_interact, set to false when server responds
 		stored_interact = false
+	$Camera3D.position = state[9]
+	is_inverted = state[10]
 
 var noclip = false
 
@@ -716,7 +726,7 @@ func FPSC_ApplyInputs(m_args):
 	stored_movedir = m_args[1]
 	if isSimulated: # clientside, not local player (or serverside!)
 		rotation = m_args[2]
-		$Camera3D.rotation = m_args[3]
+		$Camera3D.rotation.x = m_args[3].x
 	stored_crouch = m_args[4]
 	stored_sprint = m_args[5]
 	if currentWeapon != null and m_args[6] != []: currentWeapon.FPSC_ApplyInputs(m_args[6]) # if m_args[6] is null, it means the local client hasn't wielded their weapon yet
@@ -731,6 +741,65 @@ func FPSC_ApplyInputs(m_args):
 				push_error("Could not equip weapon: No such weapon (ref: $w)".replace("$w",str(state[7])))
 				AS_SUPPRESS_ERR = true
 
+var has_gravity = true
+
+var has_movement = true
+
+var force_grounded = false
+
+var is_inverted := false
+
+@onready var world = get_world_3d()
+
+var ptctr = false
+
+func flip_up_is_up():
+	var camera_roll_tween = create_tween()
+	camera_roll_tween.tween_property($Camera3D,"rotation",$Camera3D.rotation * Vector3(1,0,0),1)
+	var camera_pos_tween = create_tween()
+	camera_pos_tween.tween_property($Camera3D,"position",Vector3(0,0.7,0),1)
+	time_remaining = 1.0
+	has_gravity = false
+	#has_movement = false
+	is_inverted = false
+	velocity = Vector3.ZERO
+	await get_tree().create_timer(1,false).timeout
+	time_remaining = 1.0
+	has_gravity = true
+	has_movement = true
+	velocity = velocity + Vector3(0,-velocity.y*2,0)
+
+var time_remaining = 1.0
+
+func flip_down_is_up():
+	var camera_roll_tween = create_tween()
+	camera_roll_tween.tween_property($Camera3D,"rotation",$Camera3D.rotation * Vector3(1,0,0) + Vector3(0,0,deg_to_rad(180)),1)
+	var camera_pos_tween = create_tween()
+	camera_pos_tween.tween_property($Camera3D,"position",Vector3(0,-0.7,0),1)
+	time_remaining = 1.0
+	has_gravity = false
+	#has_movement = false
+	is_inverted = true
+	#var newvel = -velocity
+	velocity = Vector3.ZERO
+	await get_tree().create_timer(1,false).timeout
+	time_remaining = 1.0
+	has_gravity = true
+	has_movement = true
+	velocity = velocity + Vector3(0,-velocity.y*2,0)
+
+func mstk_get_gravity():
+	return (get_gravity() if not is_inverted else -get_gravity()) if has_gravity else Vector3.ZERO
+
+func mstk_is_on_floor():
+	var queery = PhysicsRayQueryParameters3D.create(position + Vector3(0,1,0), position + Vector3(0,1.1,0))
+	var hr = world.direct_space_state.intersect_ray(queery)
+	if hr: # we're running a manual RAY TRACE[tm]
+		ptctr = true
+	else:
+		ptctr = false
+	return (is_on_floor() if not is_inverted else (ptctr or is_on_ceiling())) or force_grounded
+
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if not is_inside_tree(): return
@@ -739,7 +808,7 @@ func _physics_process(delta: float) -> void:
 	isSimulated = true if (get_parent().name != "C_Level") else name != str(BWTK_Coordinator.GetFunnyID())
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += mstk_get_gravity() * delta
 	if not isSimulated:
 		BWTK_Coordinator.SendMessageToServer(BWTK_CoordinatorCore.BMSG_SEND_NODE_STATE,[get_path(),FPSC_GetInputs()])
 	# Handle jump.
@@ -762,10 +831,15 @@ func _physics_process(delta: float) -> void:
 			# Apply an impulse to the RigidBody
 			# For 2D: collider.apply_impulse(push_dir * push_force)
 			collider.apply_impulse(push_dir * push_force, collision.get_position() - collider.global_position)
+
 func _input(event):
 	if Engine.is_editor_hint(): return
 	if not is_inside_tree(): return
 	if isSimulated: return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotation_degrees.y -= event.relative.x*FPSC_LevelManager.sensitivity
-		$Camera3D.rotation_degrees.x = clamp($Camera3D.rotation_degrees.x - event.relative.y*FPSC_LevelManager.sensitivity,lookMin,lookMax)
+		var mody = $Camera3D.rotation_degrees.x - event.relative.y*FPSC_LevelManager.sensitivity
+		if is_inverted:
+			rotation_degrees.y += event.relative.x*FPSC_LevelManager.sensitivity*2.0
+			mody = $Camera3D.rotation_degrees.x + event.relative.y*FPSC_LevelManager.sensitivity
+		$Camera3D.rotation_degrees.x = clamp(mody,lookMin,lookMax)

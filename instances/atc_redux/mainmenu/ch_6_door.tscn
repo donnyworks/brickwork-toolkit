@@ -1,0 +1,92 @@
+[gd_scene load_steps=8 format=3 uid="uid://b8syp38hu1k4r"]
+
+[ext_resource type="Material" uid="uid://wegbxiyv0e2b" path="res://resources/noportals_wall_001a.tres" id="1_cnyit"]
+[ext_resource type="PackedScene" uid="uid://fxh86cghndcl" path="res://instances/atc_redux/door_generic.tscn" id="2_jlo51"]
+[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="3_65duj"]
+[ext_resource type="PackedScene" uid="uid://ddxdvs6n34n0w" path="res://instances/atc_redux/chamber_exithall.tscn" id="4_cosig"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kcuef"]
+albedo_color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6nbn"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dh5i0"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="ch6_door" type="CSGBox3D" groups=["Non-Portalable"]]
+transform = Transform3D(-0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.7071069, 0, 0, 0)
+use_collision = true
+size = Vector3(4, 6, 1)
+material = ExtResource("1_cnyit")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -2.1855698e-08)
+operation = 2
+size = Vector3(7, 3, 2)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+operation = 2
+use_collision = true
+radius = 1.75
+height = 0.5
+sides = 24
+material = SubResource("StandardMaterial3D_kcuef")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCylinder3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.742278e-08, 2.5)
+operation = 2
+size = Vector3(7, 3, 1)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+operation = 2
+use_collision = true
+radius = 1.5
+sides = 24
+material = SubResource("StandardMaterial3D_kcuef")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.742278e-08, 2.5)
+operation = 2
+size = Vector3(7, 3, 1)
+
+[node name="DoorGeneric" parent="." instance=ExtResource("2_jlo51")]
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="DoorGeneric" node_paths=PackedStringArray("activated")]
+transform = Transform3D(-0.99999994, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999994, 0, 0, 0)
+script = ExtResource("3_65duj")
+activated = [NodePath("..")]
+interact_with = 0
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorGeneric/FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -9.536743e-07)
+shape = SubResource("BoxShape3D_x6nbn")
+
+[node name="Label3D" type="Label3D" parent="DoorGeneric/FPSC_TriggerRelay"]
+transform = Transform3D(-1, 0, -8.742279e-08, 0, 1, 0, 8.742279e-08, 0, -1, 0, 2, -0.50152636)
+text = "CHAPTER 6
+End Of File"
+
+[node name="SpotLight3D" type="SpotLight3D" parent="DoorGeneric/FPSC_TriggerRelay"]
+transform = Transform3D(1.0000001, -1.671843e-07, -4.036188e-07, 1.6718435e-07, -0.7071069, 0.7071067, -4.0361874e-07, -0.70710677, -0.70710695, -5.722046e-06, 4, -4.000001)
+light_energy = 0.36
+shadow_enabled = true
+spot_range = 12.0
+
+[node name="chamber_exithall" parent="." instance=ExtResource("4_cosig")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.96592563, 0.258819, -8.742277e-08, 0.25881898, 0.96592575, -5.2960456e-08, 7.0736725e-08, -7.378255e-08, -0.9999999, 0.151, -0.003459558, 0.523)
+use_collision = true
+size = Vector3(3.9840088, 0.19, 0.017)
+material = SubResource("StandardMaterial3D_dh5i0")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.86602527, -0.50000006, -8.742277e-08, -0.5, 0.8660254, 1.15216544e-07, 1.8102059e-08, 1.4349186e-07, -0.9999999, 0.151, 0.18644096, 0.523)
+use_collision = true
+size = Vector3(3.9840088, 0.19, 0.017)
+material = SubResource("StandardMaterial3D_dh5i0")

@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3 uid="uid://dnsp6ade4cxqw"]
+
+[ext_resource type="Script" uid="uid://b8qki0f8ivx42" path="res://src/atc/ATC_GravityFlipPad.gd" id="1_ythhv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ythhv"]
+albedo_color = Color(0, 0.60784316, 0.6901961, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8nu7b"]
+albedo_color = Color(0, 0.5294118, 0.6039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8hv8w"]
+albedo_color = Color(0, 0.41960785, 0.47843137, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8xqfm"]
+albedo_color = Color(0, 0.32156864, 0.36862746, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mfp7j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xg72u"]
+albedo_color = Color(0, 0.81509095, 0.88549984, 1)
+billboard_mode = 2
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_3ljad"]
+material = SubResource("StandardMaterial3D_xg72u")
+size = 0.07
+
+[node name="FlipPad" type="Node3D"]
+script = ExtResource("1_ythhv")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009349704, 0)
+size = Vector3(1, 0.005, 1)
+material = SubResource("StandardMaterial3D_ythhv")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014351085, 0)
+size = Vector3(0.9, 0.005, 0.9)
+material = SubResource("StandardMaterial3D_8nu7b")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.020747691, 0)
+size = Vector3(0.8, 0.005, 0.8)
+material = SubResource("StandardMaterial3D_8hv8w")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024143487, 0)
+size = Vector3(0.7, 0.005, 0.7)
+material = SubResource("StandardMaterial3D_8xqfm")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, 0, 0.060178816, 0)
+text = "STAND HERE
+TO FLIP GRAVITY"
+font_size = 16
+outline_size = 6
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5019869, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_mfp7j")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.010375619, 0)
+lifetime = 2.61
+randomness = 0.65
+draw_order = 2
+mesh = SubResource("RibbonTrailMesh_3ljad")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.01, 0.5)
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+spread = 180.0
+gravity = Vector3(0, 9.8, 0)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
