@@ -1,0 +1,405 @@
+[gd_scene load_steps=22 format=3 uid="uid://bkdci0uch5cu2"]
+
+[ext_resource type="PackedScene" uid="uid://cwjyro8nk81tm" path="res://instances/ch2pt_teaser/observation_ch1pt_credits.tscn" id="1_fjj0y"]
+[ext_resource type="PackedScene" uid="uid://bg72kw8hpryj8" path="res://instances/afc/prefab_bed.tscn" id="1_xaqb8"]
+[ext_resource type="PackedScene" uid="uid://bjj403lwphbjj" path="res://instances/player_scalemarker.tscn" id="2_i3o6j"]
+[ext_resource type="Texture2D" uid="uid://d3j5wl1mt15f2" path="res://instances/ch2pt_teaser/textures_portal/monitor_lines.bmp" id="2_la8dh"]
+[ext_resource type="AudioStream" uid="uid://cl0gedh7yncjp" path="res://sound/music/stilldead.wav" id="3_i3o6j"]
+
+[sub_resource type="GDScript" id="GDScript_7rcmj"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$AnimationPlayer.play(\"sequence\")
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"pause\"):
+		FPSC_LevelManager.ChangeLevel(\"res://instances/mainmenu.tscn\")
+
+func killbind():
+	FPSC_LevelManager.ChangeLevel(\"res://instances/mainmenu.tscn\")
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fjj0y"]
+viewport_path = NodePath("ObservationCh1PtCredits/monitor_internals/CSGBox3D29/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_la8dh"]
+viewport_path = NodePath("ObservationCh1PtCredits/monitor_internals/CSGBox3D29/SubViewport")
+
+[sub_resource type="Shader" id="Shader_f5j4d"]
+code = "shader_type spatial;
+//render_mode blend_mix, depth_draw_always;
+
+uniform sampler2D src : filter_nearest_mipmap;
+uniform sampler2D tex : filter_nearest_mipmap;
+
+uniform float speed;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+	ALBEDO = texture(src, UV).rgb + texture(tex, UV + vec2(0.0,TIME*speed)).rgb;
+	EMISSION = texture(src, UV).rgb + texture(tex, UV + vec2(0.0,TIME*speed)).rgb;
+	ALPHA = texture(tex, UV + vec2(0.0,TIME*speed)).r * texture(src, UV).r;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the material.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_umqfb"]
+viewport_path = NodePath("ObservationCh1PtCredits/monitor_internals/CSGBox3D29/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5jl28"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_f5j4d")
+shader_parameter/src = SubResource("ViewportTexture_umqfb")
+shader_parameter/tex = ExtResource("2_la8dh")
+shader_parameter/speed = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_55yxt"]
+resource_local_to_scene = true
+next_pass = SubResource("ShaderMaterial_5jl28")
+albedo_texture = SubResource("ViewportTexture_fjj0y")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_la8dh")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la8dh"]
+shading_mode = 0
+
+[sub_resource type="GDScript" id="GDScript_umqfb"]
+script/source = "extends CSGBox3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	rotation.x += delta
+	rotation.y += delta
+	rotation.z += delta
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjj0y"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_la8dh"]
+resource_name = "sequence"
+length = 61.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 7, 60, 60.08421, 60.14695, 60.19087, 60.241062, 60.28498, 60.310078),
+"transitions": PackedFloat32Array(1, 0.14865099, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1.5707964, 0, 0), Vector3(1.5707964, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.44783238, 0.28103492, 0.5880026), Vector3(-0.5521464, 2.742461, 0.70034397), Vector3(0.6590582, 2.2555153, -1.1071488), Vector3(0.22606425, -2.1095352, 1.437615), Vector3(-3.090862e-08, -0.7853982, -1.5707964), Vector3(0.5235988, -0.95531654, -2.186276)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 6.5, 6.54),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 8.8, 15.720109, 51.545074, 51.56995, 54.146698, 54.275314, 60, 60.310078, 60.805733),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -57.44306, 0), Vector3(-17, 24, 7), Vector3(-17, 24, 14), Vector3(0, 25.110645, -2.6200442), Vector3(0, 25.111, 1), Vector3(0, 25.111, 1), Vector3(0, 25.111, 3.1271195)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D/CSGBox3D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 45.02832, 49.106976, 51.542465, 51.58011),
+"transitions": PackedFloat32Array(1, 1.5691689, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 5, -5), Vector3(0, 5, -5), Vector3(0, 0, -5), Vector3(0, 0, -5), Vector3(0, 13, -5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera3D/CSGBox3D:material")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 51.32376),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_la8dh"), SubResource("StandardMaterial3D_la8dh")]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(60.833332),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"killbind"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_umqfb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.5707964, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D/CSGBox3D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 5, -5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera3D/CSGBox3D:material")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_la8dh")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5jl28"]
+_data = {
+&"RESET": SubResource("Animation_umqfb"),
+&"sequence": SubResource("Animation_la8dh")
+}
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xaqb8"]
+
+[sub_resource type="Sky" id="Sky_i3o6j"]
+sky_material = SubResource("ProceduralSkyMaterial_xaqb8")
+
+[sub_resource type="Environment" id="Environment_7rcmj"]
+background_mode = 1
+sky = SubResource("Sky_i3o6j")
+
+[node name="AfcCh1PtCredits" type="Node3D"]
+script = SubResource("GDScript_7rcmj")
+
+[node name="ObservationCh1PtCredits" parent="." instance=ExtResource("1_fjj0y")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 21, 0)
+
+[node name="lab_monitor_pose01" parent="ObservationCh1PtCredits/observation/portal_monitor_pose02" index="0"]
+surface_material_override/1 = SubResource("StandardMaterial3D_55yxt")
+
+[node name="Camera3D" parent="ObservationCh1PtCredits/monitor_internals/CSGBox3D29/SubViewport" index="0"]
+transform = Transform3D(1, 0, 1.7682974e-07, 0, 1, 0, -1.7682974e-07, 0, 1, -17, 24, 13)
+
+[node name="Label3D" parent="ObservationCh1PtCredits/monitor_internals/CSGBox3D29" index="1"]
+text = "TEST SUBJECT 4080
+SUSPENSION DATE: JUNE 18, 2026
+CURRENT DATE: NOVEMBER 5, 2026
+HEALTH STATUS: 100 HP
+CURRENT HOST: NONE/TERMINATED
+STATUS: ASLEEP
+OBSERVATION: UNNECCESARY
+ADDITIONAL NOTES:
+SEMI-FRIENDSHIP WITH THE PRE-RESET NARRATOR."
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="ColorRect" type="ColorRect" parent="Camera3D"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -5)
+material = SubResource("StandardMaterial3D_la8dh")
+script = SubResource("GDScript_umqfb")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.071269, -5)
+text = "AERIAL TESTING COURSE"
+font_size = 147
+
+[node name="Label3D2" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.899861, -5)
+text = "CHAPTER 1 PLAYTEST"
+font_size = 92
+
+[node name="Label3D3" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15.899861, -5)
+text = "CREDITS:
+GAME DESIGN TEAM @ BRICKMASON GAMES ARE
+========VOICE========
+DONOVAN - VOICE ACTOR, TEST SUBJECT 4080
+DONOVAN - VOICE ACTOR, ANNOUNCER
+MYLES - VOICE ACTOR, CHAMBER 5 ANNOUNCER
+MAKESHIFT - VOICE ACTOR, END OF PLAYTEST MSG.
+========GAMEPLAY========
+DONOVAN - LEAD GAME DESIGNER, LEVEL DESIGNER
+GEMINI - CODED THE EARLY PROTOTYPE PORTALS, BSPLOADER
+========PLAYTEST========
+MYLES
+MAKESHIFT
+DONOVAN
+NICK
+ANTHONY
+========MUSIC========
+STILL ALIVE - VALVE SOFTWARE
+GREENER - TALLY HALL
+GOOD DAY - TALLY HALL
+(I KNOW) IT'S JUST THE SAME - TALLY HALL - COVER BY PRAISEDRAYS
+FULL AND PROPER ATTRIBUTION CAN BE FOUND AT THE GITHUB:
+https://github.com/donnyworks/masonry-toolkit
+========SPECIAL CREDITS========
+MY PARENTS
+GEV CREATES (OSER, INSPIRATION)
+VALVE SOFTWARE (\"LIGHT\" INSPIRATION, STILL ALIVE)
+YOU
+
+
+
+THANK YOU FOR PARTICIPATING IN THIS
+HASSLEFORD RESEARCH EXPERIMENT.
+
+UNTIL NEXT TIME...
+
+(C) 2026 DONNYWORKS GAME STUDIOS"
+font_size = 92
+vertical_alignment = 0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+flip_faces = true
+size = Vector3(20, 20, 20)
+material = SubResource("StandardMaterial3D_fjj0y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5jl28")
+}
+
+[node name="IamStealingthis" parent="." instance=ExtResource("1_xaqb8")]
+transform = Transform3D(0.78849405, 0, -0.6150424, -0.36832175, 0.8008568, -0.47219428, 0.4925609, 0.59885585, 0.63147086, 0, 0, -4.6816945)
+
+[node name="Player" parent="IamStealingthis" instance=ExtResource("2_i3o6j")]
+transform = Transform3D(0.07351673, -0.997294, 0, 0.997294, 0.07351673, 0, 0, 0, 1, 0, 0.30511987, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7rcmj")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_i3o6j")
+volume_db = 20.991
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, -3)
+spot_range = 13.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.26738828, 0.95082444, 0.15632161, -0.4269233, 0.028538393, -0.90383744, -0.8638518, -0.3084129, 0.39829832, 0, -4, -3)
+light_color = Color(0.8272659, 0.7044538, 0.6428535, 1)
+spot_range = 13.0
+
+[editable path="ObservationCh1PtCredits"]
+[editable path="ObservationCh1PtCredits/observation/portal_monitor_pose02"]

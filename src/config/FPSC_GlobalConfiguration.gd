@@ -237,6 +237,9 @@ func _ready():
 	if get_tree().current_scene.scene_file_path != "res://instances/core/gameboot.tscn" and get_tree().current_scene.scene_file_path != "res://instances/mainmenu.tscn":
 		SpecialLaunchMap = get_tree().current_scene.scene_file_path
 		get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
+		await get_tree().scene_changed
+		print("HAS THE GAME STARTED YET?")
+		#ChangeLevel(SpecialLaunchMap)
 	#ChangeLevel("res://instances/mainmenu.tscn")
 	#await LevelChanged
 	print("CMDLine init!")

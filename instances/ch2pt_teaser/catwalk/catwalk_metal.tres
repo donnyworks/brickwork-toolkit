@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://btr3b4hyemngo"]
+
+[ext_resource type="Texture2D" uid="uid://dfld7hv61ll5h" path="res://instances/ch2pt_teaser/catwalk/clipboard_grunge-wall-texture.jpg" id="1_gctpf"]
+
+[resource]
+albedo_texture = ExtResource("1_gctpf")

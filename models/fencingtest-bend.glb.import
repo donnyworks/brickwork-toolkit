@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bmwgm7cropbr4"
+uid="uid://bay3cbwdbygg2"
 path="res://.godot/imported/fencingtest-bend.glb-239a476e86512f595c7cd8164cdcbd1e.scn"
 
 [deps]
@@ -13,9 +13,9 @@ dest_files=["res://.godot/imported/fencingtest-bend.glb-239a476e86512f595c7cd816
 
 [params]
 
-nodes/root_type="Node3D"
+nodes/root_type=""
 nodes/root_name=""
-nodes/root_script=Resource("uid://cxxm7luwo66df", "res://src/base/FPSC_ForceNonportallable.gd")
+nodes/root_script=null
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -37,14 +37,6 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:Cylinder": {
-"generate/physics": true,
-"node/script": null,
-"physics/shape_type": 0
-}
-}
-}
-gltf/naming_version=2
+_subresources={}
+gltf/naming_version=0
 gltf/embedded_image_handling=1
