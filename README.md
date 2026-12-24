@@ -11,7 +11,7 @@ Current progress:
  - Every trigger built into History Hall is functional
 
 Planned branches:
- - History Hall: Redux (you're in this one) (history_hall)
+ - History Hall: Redux (history_hall)
  - Aerial Testing Course: Chapter 1 Playtest (atc_legacy)
- - Aerial Testing Course: Chapter 2 Playtest (atc_remix)
+ - Aerial Testing Course: Chapter 2 Playtest (you're in this one) (atc_remix)
 
