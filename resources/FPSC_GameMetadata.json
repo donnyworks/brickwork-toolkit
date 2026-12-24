@@ -5,11 +5,15 @@
 	"GameInternalName":"mpt3",
 	"HasRichPresence":true,
 	"Chapters":{
+		"introanim":""
 	},
 	"BonusChapters":{
+		"devtest2":""
 	},
 	"BackgroundMaps":[
+		"devtest/background_devtest2"
 	],
+	"HasMultiplayer":false,
 	"SupportsChapters":false,
 	"SupportsBonusChapters":false,
 	"use_logo":false,

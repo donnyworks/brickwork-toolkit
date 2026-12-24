@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b3beifojhapxm"]
 
-[ext_resource type="Script" uid="uid://dk4qoid14ntya" path="res://src/bw_interfaces/IMainMenu.gd" id="1_l45xu"]
+[ext_resource type="Script" uid="uid://bd6nhktbprf05" path="res://src/base/brickwork_exclusive/mainmenu.gd" id="1_l45xu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l45xu"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -8,7 +8,7 @@ border_width_left = 256
 border_width_right = 256
 border_blend = true
 
-[node name="Mainmenu" type="Control"]
+[node name="Mainmenu" type="Control" node_paths=PackedStringArray("newsp_button", "loadsp_button", "savesp_button", "disconnect_btn", "startmp_button", "findmp_button", "options_button", "quit_button", "name_label", "version_label", "main_menu", "sensitivity_slider", "fov_slider", "volume_slider", "flags_container", "buttonmap_container", "options_menu", "maxplayers_slider", "map_dropdown", "start_server_button", "start_server_menu", "ip_address_input", "join_server_button", "join_server_menu", "chapter_container", "bonus_chapter_container", "new_game_menu", "cancel_buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l45xu")
+newsp_button = NodePath("PanelContainer/MainMenuPanelBody/newsingleplayergamedlg")
+loadsp_button = NodePath("PanelContainer/MainMenuPanelBody/loadsingleplayergamedlg3")
+savesp_button = NodePath("PanelContainer/MainMenuPanelBody/savesingleplayergamedlg2")
+disconnect_btn = NodePath("PanelContainer/MainMenuPanelBody/disconnect")
+startmp_button = NodePath("PanelContainer/MainMenuPanelBody/newmultiplayergamedlg")
+findmp_button = NodePath("PanelContainer/MainMenuPanelBody/joinmultiplayergamedlg")
+options_button = NodePath("PanelContainer/MainMenuPanelBody/optionsdlg")
+quit_button = NodePath("PanelContainer/MainMenuPanelBody/quitdlg")
+name_label = NodePath("PanelContainer/MainMenuPanelBody/GameName")
+version_label = NodePath("PanelContainer/MainMenuPanelBody/GameVersion")
+main_menu = NodePath("PanelContainer/MainMenuPanelBody")
+sensitivity_slider = NodePath("PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/sensitivity")
+fov_slider = NodePath("PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/fov")
+volume_slider = NodePath("PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/volume")
+flags_container = NodePath("PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/checkboxcontainer")
+buttonmap_container = NodePath("PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer")
+options_menu = NodePath("PanelContainer/OptionsMenuPanelBody")
+maxplayers_slider = NodePath("PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS/ServerOptions/maxplayers")
+map_dropdown = NodePath("PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS/ServerOptions/map")
+start_server_button = NodePath("PanelContainer/NewMultiplayerGame/HBoxContainer/start_server")
+start_server_menu = NodePath("PanelContainer/NewMultiplayerGame")
+ip_address_input = NodePath("PanelContainer/JoinMultiplayerGame/input")
+join_server_button = NodePath("PanelContainer/JoinMultiplayerGame/HBoxContainer/join_server")
+join_server_menu = NodePath("PanelContainer/JoinMultiplayerGame")
+chapter_container = NodePath("PanelContainer/NewGamePanelBody/TabContainer/NEW GAME/NewGameContainer")
+bonus_chapter_container = NodePath("PanelContainer/NewGamePanelBody/TabContainer/BONUS CONTENT/BonusContentContainer")
+new_game_menu = NodePath("PanelContainer/NewGamePanelBody")
+cancel_buttons = [NodePath("PanelContainer/OptionsMenuPanelBody/cancel"), NodePath("PanelContainer/NewGamePanelBody/cancel"), NodePath("PanelContainer/NewMultiplayerGame/HBoxContainer/cancel"), NodePath("PanelContainer/JoinMultiplayerGame/HBoxContainer/cancel")]
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -39,6 +67,10 @@ text = "HISTORY HALL: REDUX"
 layout_mode = 2
 text = "Version 69.420"
 
+[node name="disconnect" type="Button" parent="PanelContainer/MainMenuPanelBody"]
+layout_mode = 2
+text = "DISCONNECT"
+
 [node name="newsingleplayergamedlg" type="Button" parent="PanelContainer/MainMenuPanelBody"]
 visible = false
 layout_mode = 2
@@ -54,7 +86,7 @@ visible = false
 layout_mode = 2
 text = "LOAD GAME"
 
-[node name="newmultiplayergamedlg2" type="Button" parent="PanelContainer/MainMenuPanelBody"]
+[node name="newmultiplayergamedlg" type="Button" parent="PanelContainer/MainMenuPanelBody"]
 layout_mode = 2
 text = "CREATE SERVER"
 
@@ -69,3 +101,349 @@ text = "OPTIONS"
 [node name="quitdlg" type="Button" parent="PanelContainer/MainMenuPanelBody"]
 layout_mode = 2
 text = "QUIT"
+
+[node name="OptionsMenuPanelBody" type="VBoxContainer" parent="PanelContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/OptionsMenuPanelBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="Label" type="Label" parent="PanelContainer/OptionsMenuPanelBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "OPTIONS"
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/OptionsMenuPanelBody"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="KEYBOARD" type="ScrollContainer" parent="PanelContainer/OptionsMenuPanelBody/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="OptionsBindContainer" type="VBoxContainer" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label3" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "MOVEMENT AND INTERACTIONS"
+
+[node name="p_fwd" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Move Forward - %s"
+alignment = 0
+
+[node name="p_bwd" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Move Backward - %s"
+alignment = 0
+
+[node name="p_lft" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Move Left - %s"
+alignment = 0
+
+[node name="p_rht" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Move Right - %s"
+alignment = 0
+
+[node name="p_crouch" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Crouch - %s"
+alignment = 0
+
+[node name="p_run" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Sprint - %s"
+alignment = 0
+
+[node name="p_use" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Use - %s"
+alignment = 0
+
+[node name="Label" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "WEAPONS"
+
+[node name="p_fire" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Primary Fire - %s"
+alignment = 0
+
+[node name="p_alt" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Alternative Fire - %s"
+alignment = 0
+
+[node name="p_reload" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Reload - %s"
+alignment = 0
+
+[node name="Label2" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "MISC"
+
+[node name="p_zoom" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Zoom - %s"
+alignment = 0
+
+[node name="pause" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Pause - %s"
+alignment = 0
+
+[node name="p_quicksave" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Quicksave - %s"
+alignment = 0
+
+[node name="p_quickload" type="Button" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/KEYBOARD/OptionsBindContainer"]
+layout_mode = 2
+text = "Quickload - %s"
+alignment = 0
+
+[node name="MISC" type="ScrollContainer" parent="PanelContainer/OptionsMenuPanelBody/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "GENERAL GAME CONTROLS"
+
+[node name="sens_label" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+text = "SENSITIVITY"
+
+[node name="sensitivity" type="HSlider" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.125
+value = 0.25
+
+[node name="fov_label" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+text = "FIELD OF VIEW"
+
+[node name="fov" type="HSlider" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+min_value = 35.0
+max_value = 180.0
+value = 75.0
+
+[node name="volume_label" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+text = "GAME VOLUME"
+
+[node name="volume" type="HSlider" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Label2" type="Label" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "SPECIFIC STUFF THAT NOBODY WANTS TO USE"
+
+[node name="checkboxcontainer" type="VBoxContainer" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="propvis" type="CheckBox" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/checkboxcontainer"]
+layout_mode = 2
+text = "Show Held Props"
+
+[node name="legacy_buttons" type="CheckBox" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/checkboxcontainer"]
+layout_mode = 2
+text = "Use Legacy Button Model (Chapter 1 Playtest)"
+
+[node name="disable_box_dropper_logic" type="CheckBox" parent="PanelContainer/OptionsMenuPanelBody/TabContainer/MISC/VBoxContainer/checkboxcontainer"]
+layout_mode = 2
+button_pressed = true
+text = "Disable Modern Droppers (Chapter 1 Playtest)"
+
+[node name="cancel" type="Button" parent="PanelContainer/OptionsMenuPanelBody"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "CANCEL"
+
+[node name="Label3" type="Label" parent="PanelContainer/OptionsMenuPanelBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="NewGamePanelBody" type="VBoxContainer" parent="PanelContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/NewGamePanelBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="Label" type="Label" parent="PanelContainer/NewGamePanelBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "NEW GAME"
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/NewGamePanelBody"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="NEW GAME" type="ScrollContainer" parent="PanelContainer/NewGamePanelBody/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="NewGameContainer" type="VBoxContainer" parent="PanelContainer/NewGamePanelBody/TabContainer/NEW GAME"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BONUS CONTENT" type="ScrollContainer" parent="PanelContainer/NewGamePanelBody/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="BonusContentContainer" type="VBoxContainer" parent="PanelContainer/NewGamePanelBody/TabContainer/BONUS CONTENT"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="cancel" type="Button" parent="PanelContainer/NewGamePanelBody"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "CANCEL"
+
+[node name="Label3" type="Label" parent="PanelContainer/NewGamePanelBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="NewMultiplayerGame" type="VBoxContainer" parent="PanelContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/NewMultiplayerGame"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="Label" type="Label" parent="PanelContainer/NewMultiplayerGame"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "CREATE SERVER"
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/NewMultiplayerGame"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="SERVER OPTIONS" type="ScrollContainer" parent="PanelContainer/NewMultiplayerGame/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ServerOptions" type="VBoxContainer" parent="PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS/ServerOptions"]
+layout_mode = 2
+text = "MAXIMUM PLAYERS"
+
+[node name="maxplayers" type="HSlider" parent="PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS/ServerOptions"]
+layout_mode = 2
+min_value = 2.0
+max_value = 64.0
+step = 2.0
+value = 32.0
+tick_count = 32
+ticks_on_borders = true
+
+[node name="Label2" type="Label" parent="PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS/ServerOptions"]
+layout_mode = 2
+text = "STARTING LEVEL"
+
+[node name="map" type="MenuButton" parent="PanelContainer/NewMultiplayerGame/TabContainer/SERVER OPTIONS/ServerOptions"]
+layout_mode = 2
+text = "SELECT LEVEL"
+flat = false
+alignment = 0
+
+[node name="GAMEMODE OPTIONS" type="ScrollContainer" parent="PanelContainer/NewMultiplayerGame/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="GamemodeOptions" type="VBoxContainer" parent="PanelContainer/NewMultiplayerGame/TabContainer/GAMEMODE OPTIONS"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/NewMultiplayerGame"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="start_server" type="Button" parent="PanelContainer/NewMultiplayerGame/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "START SERVER"
+
+[node name="cancel" type="Button" parent="PanelContainer/NewMultiplayerGame/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "CANCEL"
+
+[node name="Label3" type="Label" parent="PanelContainer/NewMultiplayerGame"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+
+[node name="JoinMultiplayerGame" type="VBoxContainer" parent="PanelContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/JoinMultiplayerGame"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36
+
+[node name="Label" type="Label" parent="PanelContainer/JoinMultiplayerGame"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 36
+text = "JOIN SERVER"
+
+[node name="input" type="LineEdit" parent="PanelContainer/JoinMultiplayerGame"]
+layout_mode = 2
+placeholder_text = "IP:PORT"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/JoinMultiplayerGame"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="join_server" type="Button" parent="PanelContainer/JoinMultiplayerGame/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "JOIN SERVER"
+
+[node name="cancel" type="Button" parent="PanelContainer/JoinMultiplayerGame/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "CANCEL"
+
+[node name="Label3" type="Label" parent="PanelContainer/JoinMultiplayerGame"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 36

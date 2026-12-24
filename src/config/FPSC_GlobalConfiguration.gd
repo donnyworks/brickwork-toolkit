@@ -20,7 +20,7 @@ var LatestLoadedSave = "autosave"
 
 signal LevelChanged()
 
-var sensitivity := 1.0
+var sensitivity := 0.25
 
 var source_mount_path = ""
 
@@ -177,12 +177,28 @@ func CMDLine(command:String):
 				if varia is Vector3:
 					setter.set(cmda[0],Vector3(float(cmda[1]),float(cmda[2]),float(cmda[3])))
 
-func AddConCommand(cmd_name,cmd_function,cmd_helpmessage="TODO: Replace this help message",cmd_args=""):
-	registered_commands[cmd_name] = [cmd_function,cmd_helpmessage,cmd_args]
+func AddConCommand(cmd_name,cmd_function,cmd_helpmessage="TODO: Replace this help message",cmd_args="",requires_cheats:=false):
+	registered_commands[cmd_name] = [cmd_function,cmd_helpmessage,cmd_args,requires_cheats]
 
 var mixins = []
 
 var SpecialLaunchMap = ""
+
+func reload_config():
+	if FileAccess.file_exists("user://" + FPSC_LevelManager.metadata.GameInternalName + "/gameconfig.mconf"):
+		var fa = FileAccess.open("user://" + FPSC_LevelManager.metadata.GameInternalName + "/gameconfig.mconf",FileAccess.READ)
+		var multivar = fa.get_var(true)
+		for action in multivar[0]:
+			InputMap.action_erase_events(action)
+			for event in multivar[0][action]:
+				InputMap.action_add_event(action,event)
+		FPSC_LevelManager.sensitivity = multivar[1]
+		FPSC_LevelManager.fov = multivar[2]
+		if len(multivar) > 2:
+			for key in multivar[3]: # K:V in LevelManager
+				FPSC_LevelManager.set(key,multivar[3][key])
+		if len(multivar) > 3:
+			AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"),multivar[4])
 
 func _ready():
 	if MULTIPLAYER_ALLOWED:
@@ -197,20 +213,7 @@ func _ready():
 	)
 	if not DirAccess.dir_exists_absolute("user://" + metadata.GameInternalName):
 		DirAccess.make_dir_absolute("user://" + metadata.GameInternalName)
-	if FileAccess.file_exists("user://" + metadata.GameInternalName + "/gameconfig.mconf"):
-		var fa = FileAccess.open("user://" + metadata.GameInternalName + "/gameconfig.mconf",FileAccess.READ)
-		var multivar = fa.get_var(true)
-		var inputmap = multivar[0]
-		sensitivity = multivar[1]
-		if len(multivar) > 2:
-			fov = multivar[2]
-		if len(multivar) > 3:
-			for key in multivar[3]:
-				set(key,multivar[3][key])
-		for key in inputmap.keys():
-			InputMap.action_erase_events(key)
-			for value in inputmap[key]:
-				InputMap.action_add_event(key,value)
+	reload_config()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	# Parse commands
 	AddConCommand("map",cmd_map,"Changes level.","[Level name]")
@@ -267,6 +270,8 @@ func cmd_creatwep(args):
 		if len(args) < 2:
 			pass
 		else:
+			if not BWTK_Coordinator.sv_cheats == 1:
+				BWTK_Coordinator.SendMessageToClient(BWTK_Coordinator.BMSG_SEND_CONSOLE_MSG,"You do not have sufficient authority to do that.",target)
 			var thing = load(args[1]).instantiate()
 			thing.position = BWTK_Coordinator.get_node("SV_Level").get_node(str(target)).position
 			BWTK_Coordinator.get_node("SV_Level").add_child(thing)

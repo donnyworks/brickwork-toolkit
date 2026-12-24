@@ -46,6 +46,7 @@ func start_client(ip):
 		multiplayer.multiplayer_peer = cl_net
 		is_running = true
 		is_client = true
+		
 
 func start_server():
 	if maxplayers == 1 or sv_listen == 1: is_solo = true
@@ -58,6 +59,7 @@ func start_server():
 		# anyways, all client world handling has been moved to the client message recieve "thread"
 		_sv_client_connected(1)
 		is_running = true
+		suicide = false # (revives)
 		# fun fact: you cannot feasibly send BMSG_CONNECTION_META to the server. there's just no way to really do that like this.
 	if maxplayers > 1:
 		# godot multiplayer boilerplate and whatnot
