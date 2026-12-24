@@ -572,7 +572,10 @@ func _process(delta):
 	if health <= 0:
 		$Camera3D.position.y = -0.2
 		if Input.is_action_just_pressed("ui_accept"):
-			BWTK_Coordinator.SendMessageToServer(BWTK_CoordinatorCore.BMSG_PLAYER_RESPAWN,null)
+			if BWTK_Coordinator.maxplayers > 1 or BWTK_Coordinator.is_client:
+				BWTK_Coordinator.SendMessageToServer(BWTK_CoordinatorCore.BMSG_PLAYER_RESPAWN,null)
+			else:
+				FPSC_LevelManager.ChangeLevel(BWTK_Coordinator.SV_targetMap)
 		return
 	else:
 		$Camera3D.position.y = 0.7
