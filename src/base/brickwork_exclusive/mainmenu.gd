@@ -61,6 +61,7 @@ func on_chapter_selected(map:String):
 		get_tree().change_scene_to_file("res://instances/core/gameboot.tscn")
 
 func _ready():
+	if "-ForceMP" in OS.get_cmdline_args(): FPSC_LevelManager.metadata.HasMultiplayer = true
 	if PostDisconnect:
 		if not BWTK_Coordinator.is_solo:
 			BWTK_Coordinator.SendMessageToServer(BWTK_Coordinator.BMSG_CONNECTION_DROP,"Disconnect from server")

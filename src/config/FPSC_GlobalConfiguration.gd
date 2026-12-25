@@ -16,7 +16,7 @@ var is_loading: bool = false
 
 var LatestLoadedSave = "autosave"
 
-@onready var setters = [FPSC_LocalizationSystem]
+@onready var setters = [FPSC_LocalizationSystem, BWTK_Coordinator]
 
 signal LevelChanged()
 
