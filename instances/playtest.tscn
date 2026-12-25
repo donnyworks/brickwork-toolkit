@@ -1,0 +1,139 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpfqe8t51fb42"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y838a"]
+albedo_color = Color(0.83759415, 0.6710072, 0.4701177, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hx1p2"]
+albedo_color = Color(0.99813837, 0.623714, 1.1551381e-06, 1)
+
+[node name="Playtest" type="Node3D"]
+
+[node name="r_arm" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.96858776, -0.248673, -1.48220645e-08, -0.24867304, -0.96858764, -5.7732315e-08, 0, 2.9802322e-08, -1.0000002, -0.9081304, 0.041158855, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="r_arm"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="r_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="r_arm"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="l_arm" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.980823, 0.19490206, 1.1617066e-08, 0.19490208, -0.98082286, -5.846159e-08, 0, 2.9802322e-08, -1.0000002, 0.899, 0.041, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="l_arm"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="l_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="l_arm"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="l_leg" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.99972343, 0.023524895, 1.402193e-09, 0.02352488, -0.9997233, -5.9588153e-08, 0, 2.9802322e-08, -1.0000002, 0.31272268, -2.2171776, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="l_leg"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="l_leg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="l_leg"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="r_leg" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.99972343, 0.023524895, 1.402193e-09, 0.02352488, -0.9997233, -5.9588153e-08, 0, 2.9802322e-08, -1.0000002, -0.26592284, -2.2171776, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="r_leg"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="r_leg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="r_leg"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="torso" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1.0000001, 0, 1.4716015e-09, -2.384186e-07, -0.99999964, -4.7091238e-08, -9.872021e-08, 7.450561e-09, -0.79006004, -1.7881398e-07, 0.17389444, -6.858914e-08)
+radius = 0.6958008
+height = 1.6068008
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="torso"]
+transform = Transform3D(-4.3711392e-08, -5.960464e-08, 1, 5.960464e-08, 1, 5.960464e-08, -0.99999994, 5.9604638e-08, -4.3711395e-08, 0, -0.8037367, -4.8215412e-08)
+radius = 0.6945439
+radial_segments = 8
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="torso"]
+transform = Transform3D(-4.3711392e-08, -5.960464e-08, 1, 5.9604645e-08, 1, 5.960464e-08, -0.9999998, 5.960463e-08, -4.3711424e-08, 0, 0.79946613, -1.935777e-08)
+radius = 0.6945439
+radial_segments = 8
+material = SubResource("StandardMaterial3D_hx1p2")
+
+[node name="head" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9986343, 0)
+radius = 0.74901414
+material = SubResource("StandardMaterial3D_y838a")
+
+[node name="Label3D" type="Label3D" parent="head"]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.06897056, 0.10242796, 0.77546865)
+double_sided = false
+text = "|"
+font_size = 128
+horizontal_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="head"]
+transform = Transform3D(1.1920929e-07, 1, -1.7682973e-07, -1, 1.1920929e-07, 0, 2.1079748e-14, 1.7682974e-07, 1, -0.35217962, 0.14244246, 0.77546865)
+double_sided = false
+text = ":"
+font_size = 128
+horizontal_alignment = 2
+vertical_alignment = 2

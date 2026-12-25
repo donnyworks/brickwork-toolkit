@@ -2,8 +2,8 @@ extends Node
 class_name BrickAPI
 ## core API of the Coordinator, in its purest form
 
-const B_PROTOCOL_VERSION = 2 # increment this with every public protocol release
-const B_GAME_IDENT = "BWTK"
+const B_PROTOCOL_VERSION = 3 # increment this with every public protocol release
+const B_GAME_IDENT = "RMIX"
 
 const BMSG_CONNECTION_DROP = 0 # sent by: both   | args: reason
 const BMSG_CONNECTION_META = 1 # sent by: server | args: version, ident, list of player IDs, per-game args

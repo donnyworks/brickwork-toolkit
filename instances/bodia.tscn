@@ -1,0 +1,78 @@
+[gd_scene load_steps=2 format=3 uid="uid://bi3hob85tlobn"]
+
+[ext_resource type="PackedScene" uid="uid://dpfqe8t51fb42" path="res://instances/playtest.tscn" id="1_e82f2"]
+
+[node name="Bodia" type="Node3D"]
+
+[node name="Playtest" parent="." instance=ExtResource("1_e82f2")]
+transform = Transform3D(-0.35500002, 0, -3.1035086e-08, 0, 0.35500002, 0, 3.1035086e-08, 0, -0.35500002, 0, 0, 0)
+
+[node name="r_arm" parent="Playtest" index="0"]
+layers = 524288
+
+[node name="CSGCylinder3D2" parent="Playtest/r_arm" index="0"]
+layers = 524288
+
+[node name="CSGSphere3D" parent="Playtest/r_arm" index="1"]
+layers = 524288
+
+[node name="CSGSphere3D2" parent="Playtest/r_arm" index="2"]
+layers = 524288
+
+[node name="l_arm" parent="Playtest" index="1"]
+layers = 524288
+
+[node name="CSGCylinder3D2" parent="Playtest/l_arm" index="0"]
+layers = 524288
+
+[node name="CSGSphere3D" parent="Playtest/l_arm" index="1"]
+layers = 524288
+
+[node name="CSGSphere3D2" parent="Playtest/l_arm" index="2"]
+layers = 524288
+
+[node name="l_leg" parent="Playtest" index="2"]
+layers = 524288
+
+[node name="CSGCylinder3D2" parent="Playtest/l_leg" index="0"]
+layers = 524288
+
+[node name="CSGSphere3D" parent="Playtest/l_leg" index="1"]
+layers = 524288
+
+[node name="CSGSphere3D2" parent="Playtest/l_leg" index="2"]
+layers = 524288
+
+[node name="r_leg" parent="Playtest" index="3"]
+layers = 524288
+
+[node name="CSGCylinder3D2" parent="Playtest/r_leg" index="0"]
+layers = 524288
+
+[node name="CSGSphere3D" parent="Playtest/r_leg" index="1"]
+layers = 524288
+
+[node name="CSGSphere3D2" parent="Playtest/r_leg" index="2"]
+layers = 524288
+
+[node name="torso" parent="Playtest" index="4"]
+layers = 524288
+
+[node name="CSGSphere3D2" parent="Playtest/torso" index="0"]
+layers = 524288
+
+[node name="CSGSphere3D3" parent="Playtest/torso" index="1"]
+layers = 524288
+
+[node name="head" parent="Playtest" index="5"]
+layers = 524288
+
+[node name="Label3D" parent="Playtest/head" index="0"]
+transform = Transform3D(-4.3711385e-08, 1, -7.1054274e-15, -1, -4.3711385e-08, 0, 0, 7.1054274e-15, 1, 0.06897056, -0.04340124, 0.77546865)
+text = "P"
+
+[node name="Label3D2" parent="Playtest/head" index="1"]
+transform = Transform3D(1.1920929e-07, 1, -1.7682974e-07, -1, 1.1920929e-07, 0, 2.1079748e-14, 1.7682974e-07, 1, -0.4122316, -0.014497995, 0.77546847)
+text = "X"
+
+[editable path="Playtest"]

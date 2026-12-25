@@ -1,6 +1,6 @@
 [gd_scene load_steps=79 format=3 uid="uid://tprpui2tvcc4"]
 
-[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="1_6r5op"]
+[ext_resource type="PackedScene" uid="uid://uq1fuewkph5b" path="res://instances/player.tscn" id="1_6r5op"]
 [ext_resource type="Script" uid="uid://rak8vmaeqnag" path="res://src/base/skybox/FPSC_ViewTexture.gd" id="2_7vurj"]
 [ext_resource type="Material" path="res://resources/portals_floor_001a.tres" id="2_aumvx"]
 [ext_resource type="Material" uid="uid://cicgvwnya8yp7" path="res://resources/legacy_gray.tres" id="2_eaanv"]
@@ -319,7 +319,7 @@ size = Vector2i(1356, 632)
 script = ExtResource("2_7vurj")
 
 [node name="Camera3D" type="Camera3D" parent="Skybox/ViewTexture" node_paths=PackedStringArray("CameraOrigin")]
-transform = Transform3D(-0.5792526, -0.4001323, 0.7101817, 0, 0.8712309, 0.49087104, -0.81514627, 0.28433874, -0.50466347, 0.38161397, 38.363907, -0.3829198)
+transform = Transform3D(0.87758124, -0.2298486, 0.420735, 0, 0.8775815, 0.47942498, -0.47942483, -0.420735, 0.77015024, 0.10518388, 38.119858, 0.19253778)
 fov = 70.01
 script = ExtResource("3_v0o45")
 CameraOrigin = NodePath("../../SkyCameraPivot")

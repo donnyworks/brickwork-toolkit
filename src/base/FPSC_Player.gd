@@ -369,6 +369,20 @@ func _process(delta):
 	#print(("CLIENT" if get_parent().name == "C_Level" and name == str(BWTK_Coordinator.GetFunnyID()) else "SIMULATED")," ",$CollisionShape3D.shape.height)
 	isSimulated = true if (get_parent().name != "C_Level") else name != str(BWTK_Coordinator.GetFunnyID())
 	
+	if randi_range(0,500) == 500:
+		$Camera3D/Label3D2.text = ">"
+		await get_tree().create_timer(randf_range(0.1,0.5)).timeout
+		$Camera3D/Label3D2.text = ":"
+	if velocity.length() > 0.4:
+		if currentWeapon == null:
+			$AnimationPlayer.play("walk_nogun")
+		else:
+			$AnimationPlayer.play("walk_withgun")
+	else:
+		if currentWeapon == null:
+			$AnimationPlayer.play("idle_nogun")
+		else:
+			$AnimationPlayer.play("idle_withgun")
 	
 	if $Camera3D/RayCast3D.is_colliding():
 		$Camera3D/RayCast3D/Sprite3D.global_position = $Camera3D/RayCast3D.get_collision_point()
@@ -486,6 +500,10 @@ func _process(delta):
 		for child in get_children():
 			if "visible" in child and not child is VisualInstance3D and not child is Camera3D:
 				child.visible = false
+		$Playtest.visible = true
+		for child in $Playtest.get_children():
+			if child is VisualInstance3D:
+				child.layers = 1
 		return
 	if not is_inside_tree(): return
 	if not LegacyViewMode:
@@ -674,7 +692,8 @@ func FPSC_GetMPState():
 		str(currentWeapon.get_path()) if currentWeapon != null else null,
 		stored_interact,
 		$Camera3D.position,
-		is_inverted]
+		is_inverted,
+		$Camera3D/Label3D2.text]
 
 var AS_SUPPRESS_ERR = false
 
@@ -701,6 +720,7 @@ func FPSC_ApplyMPState(state):
 		stored_interact = false
 	$Camera3D.position = state[9]
 	is_inverted = state[10]
+	$Camera3D/Label3D2.text = state[11]
 
 var noclip = false
 

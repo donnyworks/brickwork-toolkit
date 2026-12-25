@@ -1,4 +1,32 @@
-[gd_scene load_steps=3 format=3 uid="uid://bjj403lwphbjj"]
+[gd_scene load_steps=14 format=3 uid="uid://bjj403lwphbjj"]
+
+[ext_resource type="Texture2D" uid="uid://brh3uqp3qcrov" path="res://textures/atc/tie.png" id="1_ip0oa"]
+
+[sub_resource type="GDScript" id="GDScript_a6lye"]
+resource_name = "psm"
+script/source = "@tool
+extends Node3D
+
+@export var mouth_shape = \"|\"
+@export var eye_shape = \":\"
+@export var mouth_angle = -79.7
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$Label3D2.text = eye_shape
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	$Label3D.rotation_degrees.z = mouth_angle
+	$Label3D.text = mouth_shape
+	if randi_range(0,500) == 500:
+		$Label3D2.text = \">\"
+		await get_tree().create_timer(randf_range(0.1,0.5)).timeout
+		$Label3D2.text = eye_shape
+	else:
+		$Label3D2.text = eye_shape if $Label3D2.text != \">\" else \">\"
+"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xjyo5"]
 albedo_color = Color(0.97982866, 0.4564759, 0, 1)
@@ -6,8 +34,405 @@ albedo_color = Color(0.97982866, 0.4564759, 0, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hqtel"]
 material = SubResource("StandardMaterial3D_xjyo5")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6p6y8"]
+albedo_color = Color(0.83759415, 0.6710072, 0.4701177, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06jfh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yxatx"]
+albedo_color = Color(0.34781694, 0.34781697, 0.3478169, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvfky"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b8by1"]
+albedo_color = Color(1, 0.62288237, 0.39338705, 1)
+
+[sub_resource type="Animation" id="Animation_j3wht"]
+resource_name = "dance"
+length = 4.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("l_leg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.28919777, -1.2174543, -2.9802319e-08)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("l_leg:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -3.1415927, 3.1189034), Vector3(-0.28483775, -3.1415925, 3.1180656), Vector3(0.39507273, -3.1415923, 3.118066), Vector3(0, -3.1415927, 3.1189034), Vector3(0, -3.1415927, 3.1189034)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("r_leg:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.1415927, 3.1189034), Vector3(0.31648058, 3.1415925, 3.1189034), Vector3(-0.5532869, 3.1415923, 3.1189036), Vector3(0, 3.1415927, 3.1189034), Vector3(0, 3.1415927, 3.1189034)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("r_leg:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.28944772, -1.2174543, -2.9802322e-08)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("l_arm:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 2, 2.5, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(2.9230787e-08, 3.1415927, 2.945435), Vector3(1.5707964, 0.19615744, 0), Vector3(2.9230787e-08, 3.1415927, 2.945435), Vector3(1.4116488e-07, 3.1415923, 0.47926736), Vector3(1.4116488e-07, 3.1415923, 0.47926736), Vector3(2.9230787e-08, 3.1415927, 2.945435)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("r_arm:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 2, 2.5, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(2.8866156e-08, -3.1415927, -2.8902826), Vector3(1.5555966, -5.9258527e-06, 0.25130427), Vector3(2.8866156e-08, -3.1415927, -2.8902826), Vector3(-7.56915e-08, 3.1415925, -0.39495036), Vector3(-7.56915e-08, 3.1415923, -0.3949504), Vector3(2.8866156e-08, -3.1415927, -2.8902826)]
+}
+
+[sub_resource type="Animation" id="Animation_o3fcr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("l_leg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.28919777, -1.2174543, -2.9802319e-08)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("l_leg:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.9794075e-08, 3.1415927, 3.1180656)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("r_leg:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.1415927, 3.1189034)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("r_leg:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.28944772, -1.2174543, -2.9802322e-08)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("l_arm:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.9230787e-08, 3.1415927, 2.945435)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("r_arm:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.8866156e-08, -3.1415927, -2.8902826)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e34c7"]
+_data = {
+&"RESET": SubResource("Animation_o3fcr"),
+&"dance": SubResource("Animation_j3wht")
+}
+
+[sub_resource type="GDScript" id="GDScript_lkews"]
+script/source = "extends AnimationPlayer
+"
+
 [node name="Player" type="Node3D" groups=["Non-Portalable"]]
 process_mode = 3
+script = SubResource("GDScript_a6lye")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
 mesh = SubResource("CapsuleMesh_hqtel")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-0.057216734, -0.3148432, 5.8237623e-07, -0.3148432, 0.057216734, 5.096058e-07, -6.055237e-07, -4.8187263e-07, -0.32, -0.0025617182, 0.6586151, -0.23877084)
+double_sided = false
+text = "|"
+font_size = 128
+horizontal_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="."]
+transform = Transform3D(-2.4159327e-08, -0.32, 4.8318654e-08, -0.32, 2.4159327e-08, 0, -3.647957e-15, -4.8318654e-08, -0.32, 0.13986957, 0.6697995, -0.2420426)
+double_sided = false
+text = ":"
+font_size = 128
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Playtest" type="Node3D" parent="."]
+transform = Transform3D(-0.32, 0, -2.7975284e-08, 0, 0.32, 0, 2.7975284e-08, 0, -0.32, 0, 0.034882247, 0)
+
+[node name="r_arm" type="CSGCombiner3D" parent="Playtest"]
+transform = Transform3D(0.9685874, -0.24867296, 8.74228e-08, -0.24867302, -0.96858716, -2.8866163e-08, 9.185484e-08, 6.2197074e-09, -1.0000002, -0.65945745, 1.0097463, 0)
+
+[node name="r_arm" type="CSGCylinder3D" parent="Playtest/r_arm"]
+transform = Transform3D(1, -4.3643995e-15, -2.1316282e-14, -1.4901168e-08, 1, 7.1054274e-15, 2.1316282e-14, 0, 1.0000001, 0, 0.9999999, -5.3290705e-15)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Playtest/r_arm/r_arm"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+layers = 524288
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_06jfh")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Playtest/r_arm/r_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+layers = 524288
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Playtest/r_arm/r_arm"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+layers = 524288
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_06jfh")
+
+[node name="l_arm" type="CSGCombiner3D" parent="Playtest"]
+transform = Transform3D(0.9808228, 0.194902, -8.7422784e-08, 0.1949021, -0.9808223, -2.923079e-08, -9.14434e-08, 1.1631333e-08, -1.0000001, 0.7040979, 1.0218227, 0)
+
+[node name="l_arm" type="CSGCylinder3D" parent="Playtest/l_arm"]
+transform = Transform3D(1, -1.4901163e-08, 7.1054274e-15, -3.6498544e-15, 1, 0, 2.1316282e-14, 2.6645353e-15, 1.0000001, 0, 1, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Playtest/l_arm/l_arm"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+layers = 524288
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_06jfh")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Playtest/l_arm/l_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+layers = 524288
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Playtest/l_arm/l_arm"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+layers = 524288
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_06jfh")
+
+[node name="l_leg" type="CSGCombiner3D" parent="Playtest"]
+transform = Transform3D(0.9997234, 0.023524886, -8.74228e-08, 0.023524892, -0.9997232, -2.9794082e-08, -8.809949e-08, 2.7729216e-08, -1.0000002, 0.28919777, -1.2174543, -2.9802319e-08)
+
+[node name="l_leg" type="CSGCylinder3D" parent="Playtest/l_leg"]
+transform = Transform3D(1.0000001, 1.8626427e-09, -1.4210855e-14, -1.8626503e-09, 1.0000001, 0, 1.4210855e-14, 3.5527137e-15, 1.0000001, 2.9802322e-08, 1.0000004, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Playtest/l_leg/l_leg"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+layers = 524288
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_yxatx")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Playtest/l_leg/l_leg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+layers = 524288
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Playtest/l_leg/l_leg"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+layers = 524288
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_yxatx")
+
+[node name="r_leg" type="CSGCombiner3D" parent="Playtest"]
+transform = Transform3D(0.99974275, 0.022687303, 8.74228e-08, 0.02268731, -0.9997424, 0, 8.740028e-08, 1.983387e-09, -1.0000002, -0.28944772, -1.2174543, -2.9802322e-08)
+
+[node name="r_leg" type="CSGCylinder3D" parent="Playtest/r_leg"]
+transform = Transform3D(1.0000001, 1.8626427e-09, -1.4210855e-14, -1.8626503e-09, 1.0000001, 0, 1.4210855e-14, 3.5527137e-15, 1.0000001, 0, 1.0000002, 0)
+radius = 0.25878906
+height = 1.510498
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Playtest/r_leg/r_leg"]
+transform = Transform3D(0.9999999, 0, 1.8626451e-09, 2.3841858e-07, 0.9999995, 0, 9.872019e-08, 2.2351742e-08, 1, -1.7881393e-07, -0.17389442, 6.340667e-08)
+layers = 524288
+radius = 0.2763672
+height = 1.6068008
+material = SubResource("StandardMaterial3D_yxatx")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Playtest/r_leg/r_leg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.745, 0)
+layers = 524288
+radius = 0.24251015
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Playtest/r_leg/r_leg"]
+transform = Transform3D(0, -5.9604645e-08, 1.0000001, 5.9604645e-08, 1, 5.9604634e-08, -1.0000001, 5.960466e-08, 1.7763561e-15, 0, -0.97823405, -5.1356366e-08)
+layers = 524288
+radius = 0.27483594
+radial_segments = 8
+material = SubResource("StandardMaterial3D_yxatx")
+
+[node name="torso" type="CSGCylinder3D" parent="Playtest"]
+transform = Transform3D(1.0000001, 0, 1.4716015e-09, -2.384186e-07, -0.99999964, -4.7091238e-08, -9.872021e-08, 7.450561e-09, -0.79006004, -1.7881398e-07, 0.17389444, -6.858914e-08)
+radius = 0.6958008
+height = 1.6068008
+material = SubResource("StandardMaterial3D_lvfky")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Playtest/torso"]
+transform = Transform3D(-4.3711392e-08, -5.960464e-08, 1, 5.960464e-08, 1, 5.960464e-08, -0.99999994, 5.9604638e-08, -4.3711395e-08, 0, -0.8037367, -4.8215412e-08)
+layers = 524288
+radius = 0.6945439
+radial_segments = 8
+material = SubResource("StandardMaterial3D_lvfky")
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="Playtest/torso"]
+transform = Transform3D(-4.3711392e-08, -5.960464e-08, 1, 5.9604645e-08, 1, 5.960464e-08, -0.9999998, 5.960463e-08, -4.3711424e-08, 0, 0.79946613, -1.935777e-08)
+layers = 524288
+radius = 0.6945439
+radial_segments = 8
+material = SubResource("StandardMaterial3D_yxatx")
+
+[node name="head" type="CSGCombiner3D" parent="Playtest"]
+transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, 0, 1.4224688, 0)
+
+[node name="head" type="CSGSphere3D" parent="Playtest/head"]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0.57616544, 0)
+radius = 0.74901414
+material = SubResource("StandardMaterial3D_6p6y8")
+
+[node name="Label3D" type="Label3D" parent="Playtest/head/head"]
+transform = Transform3D(-4.3711385e-08, 1, -7.1054274e-15, -1, -4.3711385e-08, 0, 0, 7.1054274e-15, 1, 0.06897056, -0.04340124, 0.77546865)
+visible = false
+double_sided = false
+text = "|"
+font_size = 128
+horizontal_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="Playtest/head/head"]
+transform = Transform3D(1.1920929e-07, 1, -1.7682974e-07, -1, 1.1920929e-07, 0, 2.1079748e-14, 1.7682974e-07, 1, -0.41223153, -0.014497995, 0.78355044)
+visible = false
+double_sided = false
+render_priority = 1
+text = ":"
+font_size = 128
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="head2" type="CSGSphere3D" parent="Playtest/head"]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0.57616544, 0)
+radius = 0.7941049
+material = SubResource("StandardMaterial3D_b8by1")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Playtest/head/head2"]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, -0.08654784, -0.353608, -0.04467774)
+operation = 2
+size = Vector3(2.3635254, 0.9335327, 2.5463867)
+material = SubResource("StandardMaterial3D_b8by1")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Playtest/head/head2"]
+transform = Transform3D(0.9394177, -0.34277448, -5.2962505e-09, 0.34277448, 0.9394177, 2.9966294e-08, -5.296272e-09, -2.996629e-08, 1, -0.11782829, -0.21354973, 0.36657715)
+operation = 2
+size = Vector3(0.86724854, 0.9335327, 1.723877)
+material = SubResource("StandardMaterial3D_b8by1")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Playtest/head/head2"]
+transform = Transform3D(0.5321729, -0.1941792, -0.8240669, 0.34277454, 0.9394179, 1.8720304e-08, 0.77414304, -0.28246918, 0.5664924, 0.012211726, -0.21354973, 0.36657715)
+operation = 2
+size = Vector3(0.86724854, 0.9335327, 1.723877)
+material = SubResource("StandardMaterial3D_b8by1")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Playtest/head/head2"]
+transform = Transform3D(0.91241014, -0.33291999, 0.23805884, 0.3427745, 0.9394177, 2.996629e-08, -0.22363667, 0.08160047, 0.9712507, 0.28098664, -0.21354973, 0.37841055)
+operation = 2
+size = Vector3(0.86724854, 0.9335327, 1.6755371)
+material = SubResource("StandardMaterial3D_b8by1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Playtest"]
+libraries = {
+&"": SubResource("AnimationLibrary_e34c7")
+}
+script = SubResource("GDScript_lkews")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9852112, -0.17134452, 0, 0.17134452, 0.9852112, 0, 0.27158785, -0.19346559)
+pixel_size = 0.0002
+texture = ExtResource("1_ip0oa")
