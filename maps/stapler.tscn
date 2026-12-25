@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkvbfejpishaw"]
+
+[ext_resource type="Material" uid="uid://bra0m5n6usx13" path="res://resources/portals_floor_001a.tres" id="1_mqx5d"]
+[ext_resource type="PackedScene" path="res://.godot/exported/133200997/export-64fc00a264f70232317a0ea2c304feb2-player.scn" id="2_in83l"]
+
+[sub_resource type="Environment" id="Environment_c813f"]
+background_mode = 1
+background_color = Color(0.22352941, 0.6627451, 0.9098039, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k05ee"]
+
+[node name="StaplerGameWorld" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_c813f")
+
+[node name="@CSGBox3D@748" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.5, 10)
+use_collision = true
+size = Vector3(18, 1, 18)
+material = SubResource("StandardMaterial3D_k05ee")
+
+[node name="@CSGBox3D@749" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.5, 10)
+use_collision = true
+size = Vector3(18, 1, 18)
+material = ExtResource("1_mqx5d")
+
+[node name="Player" parent="." instance=ExtResource("2_in83l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.409589, 0, 4.223344)

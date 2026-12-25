@@ -13,6 +13,8 @@ func recitems(n:Node):
 		if item is BWTK_PlayerSpawn: player_spawnpoints.append([item.position, item.rotation])
 		else: recitems(item)
 
+var hooks : Array[IServerHook] = []
+
 var SV_targetMap = "":
 	set(v):
 		if is_running:# and v != SV_targetMap:
@@ -37,6 +39,9 @@ var SV_targetMap = "":
 						pi.position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
 						pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][1]
 					get_node("SV_Level").add_child(pi)
+					for hook in hooks:
+						hook.GivePlayerWeapons(pi,SV_targetMap)
+					
 		else:
 			SV_targetMap = v
 
@@ -101,6 +106,10 @@ func _ready() -> void:
 	for thing in ProjectSettings.get_global_class_list():
 		if thing.base == "FPSC_Weapon" or thing.class == "FPSC_Weapon" or thing.base in WeaponClassRegistry:
 			WeaponClassRegistry[thing.class] = load(thing.path)
+		if thing.base == "IServerHook":
+			var h = IServerHook.new()
+			h.set_script(load(thing.path))
+			hooks.append(h)
 
 func sv_client_disconnected(id):
 	if get_node_or_null("SV_Level") != null:
@@ -138,6 +147,8 @@ func SV_HandlePlayerJoin(player_id):
 		pi.position = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][0]
 		pi.rotation = player_spawnpoints[randi_range(0,len(player_spawnpoints) - 1)][1]
 	get_node("SV_Level").add_child(pi)
+	for hook in hooks:
+		hook.GivePlayerWeapons(pi,SV_targetMap)
 
 func SOLO_OnKicked():
 	if get_node_or_null("C_Level") != null: get_node("C_Level").free() # destroy client level

@@ -1,0 +1,317 @@
+[gd_scene load_steps=20 format=3 uid="uid://deo2sx21l202t"]
+
+[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="1_3tbt5"]
+[ext_resource type="Script" uid="uid://rfwg0hemxvb6" path="res://src/portal/FPSC_TextureApplyFeatureMarker.gd" id="2_4frhw"]
+[ext_resource type="Script" uid="uid://rak8vmaeqnag" path="res://src/base/skybox/FPSC_ViewTexture.gd" id="3_jvqoi"]
+[ext_resource type="Script" uid="uid://ckyi0gdrrolk1" path="res://src/base/skybox/FPSC_SkyboxCamera.gd" id="4_a3xxy"]
+[ext_resource type="PackedScene" uid="uid://cm04rqdktssx2" path="res://instances/stellaoctangula.tscn" id="5_c5dby"]
+[ext_resource type="PackedScene" uid="uid://plpnja5gt1i4" path="res://instances/portal/weapon_portalgun.tscn" id="6_bry6q"]
+[ext_resource type="Script" uid="uid://l3j5m0d3m6rj" path="res://src/base/triggers/FPSC_TriggerCatapult.gd" id="7_6mxwe"]
+[ext_resource type="Script" uid="uid://bfnkssal66ebw" path="res://src/atc/ATC_AutoAntlineMaker.gd" id="8_4frhw"]
+[ext_resource type="PackedScene" uid="uid://bs12wj5sajtbh" path="res://instances/atc_redux/prop_button_floor.tscn" id="9_a3xxy"]
+[ext_resource type="PackedScene" uid="uid://fxh86cghndcl" path="res://instances/atc_redux/door_generic.tscn" id="10_c5dby"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxwue"]
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbaa0"]
+
+[sub_resource type="Shader" id="Shader_wta8l"]
+code = "shader_type spatial;
+render_mode unshaded, depth_draw_opaque, cull_back;
+
+uniform sampler2D TEXTURE;
+
+void fragment() {
+	vec4 vtex = texture(TEXTURE, SCREEN_UV);
+	ALBEDO = vtex.rgb;
+}
+void light() {
+    // By leaving this empty or forcing transmission, 
+    // you can control how it blocks light.
+    // However, for a Skybox, the better approach is usually:
+}"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g12ox"]
+viewport_path = NodePath("Skybox/ViewTexture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_51cni"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_wta8l")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_g12ox")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ah5jf"]
+
+[sub_resource type="Sky" id="Sky_di4mo"]
+sky_material = SubResource("ProceduralSkyMaterial_ah5jf")
+
+[sub_resource type="Environment" id="Environment_di4mo"]
+background_mode = 2
+sky = SubResource("Sky_di4mo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_udncq"]
+size = Vector3(2, 0.072265625, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_3tbt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, -1, 0)
+use_collision = true
+size = Vector3(17, 1, 30)
+material = SubResource("StandardMaterial3D_vxwue")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, -1, -9)
+use_collision = true
+size = Vector3(13, 1, 12)
+material = SubResource("StandardMaterial3D_vxwue")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, -1, 9)
+use_collision = true
+size = Vector3(13, 1, 12)
+material = SubResource("StandardMaterial3D_vxwue")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, -1, 0)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("StandardMaterial3D_vxwue")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -17, 0)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("StandardMaterial3D_vxwue")
+script = ExtResource("2_4frhw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, -10, 0)
+use_collision = true
+size = Vector3(1, 17, 6)
+material = SubResource("StandardMaterial3D_bbaa0")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, -10, -3.5)
+use_collision = true
+size = Vector3(1, 17, 7)
+material = SubResource("StandardMaterial3D_bbaa0")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.5, -10, 0)
+use_collision = true
+size = Vector3(1, 17, 6)
+material = SubResource("StandardMaterial3D_bbaa0")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, -10, 3.5)
+use_collision = true
+size = Vector3(1, 17, 7)
+material = SubResource("StandardMaterial3D_bbaa0")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+use_collision = true
+size = Vector3(1, 3, 30)
+script = ExtResource("2_4frhw")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0.5)
+use_collision = true
+size = Vector3(2, 3, 31)
+script = ExtResource("2_4frhw")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="."]
+transform = Transform3D(0.7071067, -0.70710677, 0, 0.70710677, 0.7071067, 0, 0, 0, 1, -13.730293, 0.7697069, -0.0330925)
+use_collision = true
+size = Vector3(0.3486328, 3, 3)
+script = ExtResource("2_4frhw")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, 0, 15)
+use_collision = true
+size = Vector3(1, 3, 31)
+script = ExtResource("2_4frhw")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.9604645e-08, 0, -16)
+use_collision = true
+size = Vector3(3, 3, 32)
+script = ExtResource("2_4frhw")
+
+[node name="Skysurf" type="Node3D" parent="."]
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0, 4.5, 16)
+layers = 4
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_51cni")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0.5)
+layers = 4
+cast_shadow = 0
+size = Vector3(32, 1, 33)
+material = SubResource("ShaderMaterial_51cni")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.5, 0)
+layers = 4
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_51cni")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 4.5, 0)
+layers = 4
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_51cni")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0, 4.5, -16)
+layers = 4
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_51cni")
+
+[node name="Skybox" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -21, 0)
+use_collision = true
+size = Vector3(30, 1, 30)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -3.377389, -18.5, -2.8297176)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(-0.49999994, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.49999994, 2.622611, -18.5, -3.8297176)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(-0.947088, -0.056569424, -0.31594935, -0.10090793, 0.98691285, 0.12577866, 0.3046994, 0.15100533, -0.9404018, 4.3798647, -19.5, -1.2617877)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(-0.7374214, -0.15905917, 0.6564373, -0.10090793, 0.9869128, 0.12577866, -0.6678526, 0.02651209, -0.743821, 3.3798647, -19.5, 1.7382123)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0.20966664, -0.102489725, 0.9723866, -0.10090794, 0.9869129, 0.12577869, -0.97255206, -0.12449327, 0.19658095, 0.3798647, -19.5, 2.7382123)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0.8359549, 0.015558846, 0.5485774, -0.10090795, 0.986913, 0.1257787, -0.53944147, -0.16050123, 0.82658494, -2.6201353, -19.5, 0.73821235)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -0.72235966, -19.5, -3.8297176)
+use_collision = true
+size = Vector3(2, 2, 3)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, 0.3645543, -18.26026, -3.6807003)
+use_collision = true
+size = Vector3(0.5576782, 2, 0.34375)
+
+[node name="SkyCameraPivot" type="Node3D" parent="Skybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="ViewTexture" type="SubViewport" parent="Skybox"]
+size = Vector2i(1356, 632)
+script = ExtResource("3_jvqoi")
+
+[node name="Camera3D" type="Camera3D" parent="Skybox/ViewTexture" node_paths=PackedStringArray("CameraOrigin")]
+transform = Transform3D(-0.6807018, -0.676574, 0.28087693, 0, 0.38341802, 0.92357445, -0.73256016, 0.62867886, -0.26099348, 0.27064186, 38.15206, 0.2837168)
+fov = 70.01
+script = ExtResource("4_a3xxy")
+CameraOrigin = NodePath("../../SkyCameraPivot")
+
+[node name="octangula" parent="Skybox" instance=ExtResource("5_c5dby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -19.159977, -0.7589184)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_di4mo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." groups=["lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09610009, 3.7592738, 0.3487954)
+shadow_enabled = true
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 1, 0)
+text = "Portals testing area!
+RULES:
+Work safe
+Work smart
+(Your future depends on it)
+And have fun!!!1!!1"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." groups=["lights"]]
+transform = Transform3D(-0.28704903, 0.25928208, 0.92215836, 0.8902825, 0.4275194, 0.15692174, -0.3535535, 0.86602557, -0.35355327, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WeaponPortalgun" parent="." instance=ExtResource("6_bry6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3626709, 0.22647941, -2.1089408)
+
+[node name="FPSC_TriggerCatapult" type="Area3D" parent="." node_paths=PackedStringArray("destination")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+script = ExtResource("7_6mxwe")
+destination = NodePath("../Marker3D")
+metadata/_custom_type_script = "uid://l3j5m0d3m6rj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerCatapult"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.4638672, 0)
+shape = SubResource("BoxShape3D_udncq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="FPSC_TriggerCatapult"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.46240234, 0)
+size = Vector3(2, 0.07519531, 1)
+
+[node name="Marker3D" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 5, 0)
+
+[node name="ATC_AutoAntlineMaker" type="Node3D" parent="." node_paths=PackedStringArray("points", "trigger_on_lit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48945665, 0)
+script = ExtResource("8_4frhw")
+points = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4")]
+trigger_on_lit = NodePath("../DoorGeneric")
+
+[node name="Marker3D" type="Marker3D" parent="ATC_AutoAntlineMaker"]
+
+[node name="PropButtonFloor" parent="ATC_AutoAntlineMaker/Marker3D" instance=ExtResource("9_a3xxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118659824, 0)
+
+[node name="on_press" parent="ATC_AutoAntlineMaker/Marker3D/PropButtonFloor" index="6" node_paths=PackedStringArray("activatables")]
+activatables = [NodePath("../../..")]
+
+[node name="Marker3D2" type="Marker3D" parent="ATC_AutoAntlineMaker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Marker3D3" type="Marker3D" parent="ATC_AutoAntlineMaker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 5)
+
+[node name="Marker3D4" type="Marker3D" parent="ATC_AutoAntlineMaker"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 2, 4.99)
+
+[node name="DoorGeneric" parent="." instance=ExtResource("10_c5dby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6198379, 0.5, 5.0988994)
+
+[editable path="ATC_AutoAntlineMaker/Marker3D/PropButtonFloor"]

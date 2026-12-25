@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://dof5ynxv40mwb"]
+
+[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="1_2gsbj"]
+
+[sub_resource type="GDScript" id="GDScript_ljekf"]
+resource_name = "nexload"
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	FPSC_LevelManager.cmd_print(\"POLL FROM NEXUS SERVER\")
+	if get_tree().root.has_node(\"Bodia\"):
+		get_tree().root.get_node(\"Bodia\").queue_free()
+	$HTTPRequest.request(\"http://playbase.pythonanywhere.com/nexus/download\")
+
+func recurse_killcams(n:Node):
+	for chi in n.get_children():
+		if chi is Camera3D:
+			chi.current = false
+		else:
+			recurse_killcams(chi)
+
+func _on_http_request_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	if response_code == 200: # body is map file.
+		var fa = FileAccess.open(\"user://NEXUS_DOWNLOAD.tscn\",FileAccess.WRITE)
+		fa.store_buffer(body)
+		fa.close()
+		var n = load(\"user://NEXUS_DOWNLOAD.tscn\").instantiate()
+		add_child(n) # tada!
+		recurse_killcams(n)
+	else:
+		FPSC_LevelManager.cmd_print(\"FAILED TO GET FILE FROM NEXUS. ERROR CODE \" + str(response_code))
+		if get_tree().current_scene == self:
+			FPSC_LevelManager.ChangeLevel(\"res://maps/atc_main_menu_ch1.tscn\")
+"
+
+[node name="Nexload" type="Node3D"]
+script = SubResource("GDScript_ljekf")
+
+[node name="Player" parent="." instance=ExtResource("1_2gsbj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_request_completed"]

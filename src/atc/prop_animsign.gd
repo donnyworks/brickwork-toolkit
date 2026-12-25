@@ -22,11 +22,19 @@ func runIntroAnim():
 		await get_tree().create_timer(5).timeout
 		$AnimationPlayer.play("RESET")
 
+var intro_anim_ran = false:
+	set(v):
+		if v != intro_anim_ran:
+			if v:
+				$AnimationPlayer.play("startup")
+		intro_anim_ran = v
+
 func FPSC_GetMPState():
-	return [$AnimationPlayer.current_animation_position,$AnimationPlayer.current_animation]
+	return [intro_anim_ran]
 
 func FPSC_ApplyMPState(args):
-	$AnimationPlayer.current_animation = args[1]
+	intro_anim_ran = args[0]
+	#$AnimationPlayer.current_animation = args[1]
 	#$AnimationPlayer.
 	#$AnimationPlayer.current_animation_position = args[0]
 

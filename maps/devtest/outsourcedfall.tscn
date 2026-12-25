@@ -1,0 +1,880 @@
+[gd_scene load_steps=8 format=3 uid="uid://c153yv3mfed0x"]
+
+[ext_resource type="AudioStream" uid="uid://brepw01vdwpsb" path="res://sound/portal/flashlight1.wav" id="1_qmhfn"]
+[ext_resource type="Texture2D" uid="uid://cuxeoen1h8eyl" path="res://textures/sourcefloor/-0fifties_f03.png" id="2_hsm36"]
+[ext_resource type="AudioStream" uid="uid://bbac7sw4gjudq" path="res://sound/music/levels/sourcevoid/citadel_drone_loop2.wav" id="3_fxye0"]
+
+[sub_resource type="GDScript" id="GDScript_qbwi1"]
+resource_name = "sourcefall"
+script/source = "extends Node3D
+
+
+@onready var player : FPSC_Player = preload(\"res://instances/player.tscn\").instantiate()
+
+var fallChanceOfSpawnin = 120 # 1/120 chance every frame means that there's a 1/60 chance every 2 seconds
+
+var maps = []
+
+var flashlight = SpotLight3D.new()
+
+var shadow_atlas_size = 512
+
+var shader = Shader.new()
+
+var shader_mat = ShaderMaterial.new()
+
+var server = TCPServer.new() # oh boy.
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	server.listen(222) # 222 software reference???
+	shader.code = \"\"\"shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx;
+
+uniform sampler2D albedo_texture : source_color, filter_linear_mipmap_anisotropic;
+uniform float rainbow_intensity : hint_range(0.0, 1.0) = 0.20;
+// Low value = huge Source-style blocky lightmap paths. High value = modern sharp shadows.
+uniform float virtual_lightmap_resolution : hint_range(1.0, 10.0) = 2.5; 
+
+varying vec3 v_world_pos;
+varying vec3 v_normal;
+
+// Pseudo-random noise locked to the virtual lightmap grid cells
+vec3 get_virtual_dxt_noise(vec3 snapped_pos, vec3 normal) {
+	float x_noise = fract(sin(dot(snapped_pos.yz, vec2(12.9898, 78.233))) * 43758.5453);
+	float y_noise = fract(sin(dot(snapped_pos.xz, vec2(93.9898, 67.345))) * 24634.5543);
+	float z_noise = fract(sin(dot(snapped_pos.xy, vec2(43.1232, 12.876))) * 84632.1243);
+	
+	vec3 blend = abs(normal);
+	blend /= (blend.x + blend.y + blend.z);
+	float final_noise = (x_noise * blend.x) + (y_noise * blend.y) + (z_noise * blend.z);
+	
+	return vec3(final_noise * 0.14, final_noise * 0.24, final_noise * 0.18);
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_normal = MODEL_NORMAL_MATRIX * NORMAL;
+}
+
+void fragment() {
+	vec4 tex_color = texture(albedo_texture, UV);
+	ALBEDO = tex_color.rgb;
+}
+
+void light() {
+	// --- STEP 1: CALCULATE BLURRY LOW-RES LIGHTMAP GRID POSITION ---
+	// Instead of hard snapping which causes jaggies, we sample the surrounding
+	// virtual lightmap grid cell positions using smooth world-space offsets
+	vec3 grid_pos = v_world_pos * virtual_lightmap_resolution;
+	vec3 snapped_base = floor(grid_pos) / virtual_lightmap_resolution;
+	
+	// --- STEP 2: NATIVE LIGHT COMPUTATION ---
+	// We calculate Godot's native real-time attenuation math
+	vec3 native_light = LIGHT_COLOR * ATTENUATION * max(dot(NORMAL, LIGHT), 0.0);
+	float native_intensity = dot(native_light, vec3(0.299, 0.587, 0.114));
+	
+	// --- STEP 3: VIRTUALIZE LOW FREQUENCY DATA (BLUR IN DIRECT SHADOWS) ---
+	// To emulate smooth low-res lightmap falloff without stair-step bands,
+	// we use fract() to linearly interpolate across the virtual grid line transitions
+	vec3 frac_part = fract(grid_pos);
+	
+	// Create low-frequency stepped lighting factor using smoothstep approximations
+	// This acts exactly like a 16x16 lightmap texel blend layer
+	float low_res_shadow = smoothstep(0.0, 1.0, native_intensity);
+	vec3 crunched_light = floor(native_light * 16.0) / 16.0;
+	
+	// --- STEP 4: APPLY THE COMPRESSION NOISE TO THE VIRTUAL SHADOWS ---
+	if (native_intensity < 0.30) {
+		float shadow_factor = smoothstep(0.30, 0.0, native_intensity);
+		
+		// Lock noise strictly to the blocky grid cell footprint, matching real DXT layouts
+		vec3 dxt_rainbow = get_virtual_dxt_noise(snapped_base, v_normal);
+		
+		// Inject the artifacts directly into the low-frequency falloff zone
+		crunched_light += (dxt_rainbow * rainbow_intensity * shadow_factor);
+	}
+	
+	DIFFUSE_LIGHT += crunched_light * ALBEDO;
+}
+
+\"\"\"
+	shader_mat.shader = shader
+	InputMap.add_action(\"tabbed\")
+	var ket = InputEventKey.new()
+	ket.keycode = KEY_TAB
+	InputMap.action_add_event(\"tabbed\",ket)
+	InputMap.add_action(\"altered\")
+	var ken = InputEventKey.new()
+	ken.keycode = KEY_BACKSPACE
+	InputMap.action_add_event(\"altered\",ken)
+	for folder in DirAccess.get_directories_at(\"res://maps\"):
+		for file in DirAccess.get_files_at(\"res://maps/\" + folder):
+			if file.split(\".\")[0] != \"sourcefall\" and file.split(\".\")[0] != \"outsourcedfall\" and file.split(\".\")[0] != \"devtest2_minecraft\": maps.append(folder + \"/\" + file.split(\".\")[0])
+	for file in DirAccess.get_files_at(\"res://maps\"):
+		maps.append(file.split(\".\")[0])
+	maps.erase(\"devtest/sourcefall\")
+	print(maps)
+	#get_viewport().positional_shadow_atlas_size = shadow_atlas_size
+	get_viewport().content_scale_size = Vector2i(640,480)
+	get_viewport().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	get_viewport().content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	flashlight.shadow_enabled = true
+	flashlight.light_projector = preload(\"res://textures/portal/flashlight001.bmp\")
+	flashlight.visible = false
+	flashlight.shadow_caster_mask = flashlight.light_cull_mask
+	player.get_node(\"Camera3D\").add_child(flashlight)
+	add_child(player)
+	player.get_node(\"Camera3D\").far = 40
+	player.get_node(\"MeshInstance3D\").set_layer_mask_value(1, false)
+	player.get_node(\"MeshInstance3D\").set_layer_mask_value(2, true)
+	player.srcfall = true
+	player.SRCFALL_THRESH_SPEED = 8
+	FPSC_LevelManager.AddConCommand(\"noclio\",noclio,\"No clio. No levelio. Desoftlock yourself.\")
+
+func noclio(args):
+	if genmap != null:
+		genmap.queue_free()
+
+var mipped_materials = []
+
+func get_mipmap_as_image(texture: Texture2D, level: int) -> Image:
+	var base_img: Image = texture.get_image()
+	
+	if not base_img.has_mipmaps():
+		push_error(\"This texture does not have mipmaps generated.\")
+		return base_img # let's stop returning null.
+		
+	# 1. Calculate the dimensions of the requested mipmap level
+	var mip_width: int = max(1, base_img.get_width() >> level)
+	var mip_height: int = max(1, base_img.get_height() >> level)
+	
+	# 2. Get where this mipmap starts
+	var start_offset: int = base_img.get_mipmap_offset(level)
+	var end_offset: int = 0
+	
+	# 3. Determine where it ends by checking the next level (or the end of the total array)
+	var total_data: PackedByteArray = base_img.get_data()
+	if level + 1 < base_img.get_mipmap_count() + 1:
+		end_offset = base_img.get_mipmap_offset(level + 1)
+	else:
+		end_offset = total_data.size()
+	
+	# 4. Extract just this mipmap's slice of raw bytes
+	var mip_data: PackedByteArray = total_data.slice(start_offset, end_offset)
+	
+	# 5. Build the new independent Image resource
+	var mip_img: Image = Image.create_from_data(mip_width, mip_height, false, base_img.get_format(), mip_data)
+	return mip_img
+
+
+func recursive_destroy(mapdata:Node):
+	for child in mapdata.get_children():
+		if (child is FPSC_SpawninActivatable or
+			child is FPSC_MultiVoicelineActivatable or
+			child is FPSC_VoicelineActivatable or
+			child is FPSC_TriggerStatusActivatable or 
+			child is FPSC_ImpulseDamageActivatable or
+			child is FPSC_SoundSwapActivatable or
+			child is ATC_NewDoor or 
+			child is FPSC_PlayerPropertiesActivatable or
+			#child is FPSC_SoundPlayerActivatable or
+			#child is FPSC_TriggerRelay or
+			child is FPSC_Player or
+			child is FPSC_TriggerChangelevel or 
+			child is WorldEnvironment):
+			child.free()
+		else:
+			#if child is FPSC_TriggerCatapult:
+			#	child.sourcemode = true
+			#	#child.push_force *= 53.0 # turn it into HAMMER UNITS
+			#if child is FPSC_PushActivatable:
+			#	child.sourcemode = true
+			#	#child.push_force *= 53.0
+			recursive_destroy(child)
+
+func recursive_mippify(node,first_pass):
+	print(first_pass)
+	for child in node.get_children():
+		if child is RigidBody3D:
+			for subchild in child.get_children():
+				if subchild is CSGShape3D:
+					subchild.set_layer_mask_value(1,false)
+					subchild.set_layer_mask_value(2,true)
+				for subsubchild in subchild.get_children():
+					if subsubchild is MeshInstance3D:
+						subsubchild.set_layer_mask_value(1,false)
+						subsubchild.set_layer_mask_value(2,true)
+		if child is RigidBody3D and not first_pass: # we reparent the kid.
+			child.reparent(self)
+		if child is Light3D:
+			#child.light_cull_mask = 3 # default cull mask is good enough! plus, portals broke the lighting with this enabled for some ungodly reason
+			child.shadow_caster_mask = 1
+		if child is MeshInstance3D:
+			if child.get_parent() is RigidBody3D or child.get_parent() is CharacterBody3D or child.get_parent().get_parent() is RigidBody3D:
+				child.set_layer_mask_value(1, false)
+				child.set_layer_mask_value(2, true)
+			var m : Mesh = child.mesh
+			for surface in range(m.get_surface_count()):
+				var mat = m.surface_get_material(surface).duplicate()
+				if mat is StandardMaterial3D:
+					#mat.next_pass = shader_mat
+					mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+					mat.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT
+					if mat.albedo_texture != null:
+						mat.albedo_texture = ImageTexture.create_from_image(get_mipmap_as_image(mat.albedo_texture,2))
+						mat.albedo_texture.resource_local_to_scene = true
+				child.set_surface_override_material(surface,mat)
+		if child is Label3D and first_pass: # mip it too.
+			child.font_size = child.font_size / 4
+			child.outline_size = child.outline_size / 4
+			child.pixel_size *= 4
+		#if child is CSGPrimitive3D:
+		#	if child.material == null:
+		#		child.material = shader_mat
+		if \"material\" in child:
+			if child.material is StandardMaterial3D and not child.material in mipped_materials:
+				#child.material.next_pass = shader_mat
+				mipped_materials.append(child.material)
+				if child.material.albedo_texture != null:
+					var itHandleCause = ImageTexture.create_from_image(get_mipmap_as_image(child.material.albedo_texture,2))
+					if itHandleCause != null:
+						child.material.albedo_texture = itHandleCause
+						child.material.albedo_texture.resource_local_to_scene = true
+		if \"texture\" in child:
+			if not child.texture in mipped_materials:
+				if child.texture != null:
+					child.texture = ImageTexture.create_from_image(get_mipmap_as_image(child.texture,2))
+					child.texture.resource_local_to_scene = true
+					if child is Sprite3D and first_pass:
+						child.region_rect = Rect2(child.region_rect.position/4,child.region_rect.size/4)
+						child.pixel_size *= 4
+				mipped_materials.append(child.texture)
+		if child is FPSC_TextureChangeActivatable:
+			if not child.texture_b in mipped_materials:
+				if child.texture_b != null:
+					var itHandleCause = ImageTexture.create_from_image(get_mipmap_as_image(child.texture_b,2))
+					if itHandleCause != null:
+						child.texture_b = itHandleCause
+						child.texture_b.resource_local_to_scene = true
+				mipped_materials.append(child.texture_b)
+		recursive_mippify(child,first_pass)
+
+var genmap = null
+var seencode = false
+
+var state_nocode = [false,false,false,false,false,false,false,false] # U L D L D D R L or U U 
+var state_flashnuke = [false,false,false,false,false,false,false,false,false] # F B F R R L J F [act now] F
+
+func failReset():
+	print(\"ERROR!\")
+	state_nocode[0] = false
+	state_nocode[1] = false
+	state_nocode[2] = false
+	state_nocode[3] = false
+	state_nocode[4] = false
+	state_nocode[5] = false
+	state_nocode[6] = false
+	state_nocode[7] = false
+	state_flashnuke[0] = false
+	state_flashnuke[1] = false
+	state_flashnuke[2] = false
+	state_flashnuke[3] = false
+	state_flashnuke[4] = false
+	state_flashnuke[5] = false
+	state_flashnuke[6] = false
+	state_flashnuke[7] = false
+	state_flashnuke[8] = false
+
+func nocode():
+	if Input.is_action_just_pressed(\"p_c_u\"):
+		print(\"UP\")
+		if not state_nocode[0] or not state_flashnuke[0]:
+			print(\"VXXXXXXX\")
+			state_nocode[0] = true
+			state_flashnuke[0] = true
+		else:
+			failReset()
+	if Input.is_action_just_pressed(\"p_c_reload\"): # U L D L D D R L
+		print(\"DOWN\")
+		if state_nocode[1] and not state_nocode[2]:
+			print(\"VVVXXXXX\")
+			state_nocode[2] = true
+		elif state_nocode[3] and not state_nocode[4]:
+			print(\"VVVVVXXX\")
+			state_nocode[4] = true
+		elif state_nocode[4] and not state_nocode[5]:
+			print(\"VVVVVVXX\")
+			state_nocode[5] = true
+		elif state_flashnuke[7]: pass # ACT NOW
+		else:
+			failReset()
+	if Input.is_action_just_pressed(\"p_c_l\"):
+		print(\"LEFT\")
+		if state_nocode[0] and not state_nocode[1]:
+			print(\"VVXXXXX\")
+			state_nocode[1] = true
+		elif state_nocode[2] and not state_nocode[3]:
+			print(\"VVVVXXX\")
+			state_nocode[3] = true
+		elif state_nocode[6]:
+			print(\"VVVVVVVV\")
+			player.noclip = not player.noclip
+			failReset()
+		elif state_flashnuke[7]: pass # ACT NOW
+		else:
+			failReset()
+	if Input.is_action_just_pressed(\"p_c_flashlight\"):
+		print(\"RIGHT\",state_nocode)
+		if state_nocode[5]:
+			print(\"VVVVVVVX\")
+			state_nocode[6] = true
+		elif state_flashnuke[7]: pass # ACT NOW
+
+var generating = false
+
+var client : StreamPeerTCP = null
+
+\"\"\"class Message:
+	var m_id = 0
+	var m_body = StreamPeerBuffer.new()
+	func send(target_client:StreamPeerTCP):
+		print(\"SENDING MESSAGE ID \",m_id)
+		var src_array = PackedByteArray([m_id])
+		src_array.append_array(m_body.data_array)
+		target_client.put_data(src_array)
+	func recv(target_client:StreamPeerTCP):
+		var src_data = target_client.get_data(target_client.get_available_bytes())[1]
+		m_body.data_array = src_data
+		m_id = m_body.get_u8()\"\"\"
+
+class Message:
+	var m_id = 0
+	var m_body = StreamPeerBuffer.new()
+
+	func send(target_client: StreamPeerTCP):
+		print(\"SENDING MESSAGE ID \", m_id)
+		
+		# Total payload size = ID byte (1) + body data bytes
+		var payload_size = 1 + m_body.data_array.size()
+		
+		var src_array = PackedByteArray()
+		src_array.resize(4) # Reserve 4 bytes for the size header
+		src_array.encode_u32(0, payload_size) # Write the size
+		
+		src_array.append(m_id) # Write the message ID
+		src_array.append_array(m_body.data_array) # Write the body payload
+		
+		target_client.put_data(src_array)
+
+	# Expects a pre-sliced byte payload containing [ID, ...body]
+	func recv_from_payload(payload: PackedByteArray):
+		m_id = payload[0]
+		m_body.data_array = payload.slice(1) # Slice past the ID byte
+		m_body.seek(0) # Reset position to 0 so get_var() reads correctly
+
+	func recv(target_client: StreamPeerTCP) -> bool:
+		# 1. Ensure we have at least 4 bytes available to read the payload size header
+		if target_client.get_available_bytes() < 4:
+			return false # Not enough data arrived yet
+		
+		# Peak or read the 4-byte size header safely
+		var size_bytes = target_client.get_data(4)[1]
+		var payload_size = size_bytes.decode_u32(0)
+		
+		# 2. Wait until the entire message body has arrived in the OS network buffer
+		if target_client.get_available_bytes() < payload_size:
+			# We don't have the whole message yet. 
+			# Push the 4 bytes back or handle waiting (Simplest way: wait until next frame)
+			# To avoid losing these 4 bytes, let's read the rest when ready.
+			# Better yet, run a loop in your main process that checks this.
+			pass
+			
+		# Read exactly payload_size bytes from the network stream
+		var payload = target_client.get_data(payload_size)[1]
+		
+		# Cleanly parse the isolated payload
+		m_id = payload[0] # First byte is the ID
+		
+		# Slice out everything after the ID byte and give it to the body
+		m_body.data_array = payload.slice(1) 
+		m_body.seek(0) # Crucial: Reset stream position to 0 for reading vars
+		return true
+
+func get_mesh_with_unique_objects(mesh_src:Mesh) -> Mesh:
+	var newmesh = mesh_src.duplicate(true)
+	for surf in newmesh.get_surface_count():
+		var mat : Material = newmesh.surface_get_material(surf)
+		if mat == null:
+			continue
+		if mat is ShaderMaterial:
+			continue # Not much I can do
+		if mat is StandardMaterial3D:
+			if mat.albedo_texture != null:
+				if mat.albedo_texture.resource_path != \"\": # means it's not local to scene... not yet, at least.
+					mat.albedo_texture = ImageTexture.create_from_image(get_mipmap_as_image(mat.albedo_texture,2))
+			if mat.normal_texture != null:
+				if mat.normal_texture.resource_path != \"\": # means it's not local to scene... not yet, at least.
+					mat.normal_texture = ImageTexture.create_from_image(get_mipmap_as_image(mat.albedo_texture,2))
+			newmesh.surface_set_material(surf,mat)
+	return newmesh
+
+func recursive_message(node:Node,lights_only=false):
+	for child in node.get_children():
+		if not lights_only and child is CSGShape3D:
+			print(\"SENDING OBJECT\")
+			var msg = Message.new()
+			msg.m_id = 2 # MSG_OBJECT
+			msg.m_body.put_u8(1 if child.visible else 0)
+			msg.m_body.put_u8(1 if child.use_collision else 0)
+			msg.m_body.put_var(child.global_position - genmap.position)
+			msg.m_body.put_var(child.global_rotation)
+			msg.m_body.put_var(get_mesh_with_unique_objects(child.get_meshes()[1]),true) # deep duplication
+			msg.send(client)
+			recursive_message(child,true)
+			#await get_tree().process_frame
+		elif not lights_only and child is MeshInstance3D:
+			print(\"SENDING OBJECT\")
+			var msg = Message.new()
+			msg.m_id = 2 # MSG_OBJECT
+			msg.m_body.put_u8(1 if child.visible else 0)
+			msg.m_body.put_u8(1 if child.get_parent() is RigidBody3D else 0)
+			msg.m_body.put_var(child.global_position - genmap.position)
+			msg.m_body.put_var(child.global_rotation)
+			msg.m_body.put_var(get_mesh_with_unique_objects(child.mesh),true)
+			msg.send(client)
+			recursive_message(child,true)
+			#await get_tree().process_frame
+		elif child is Light3D:
+			print(\"SENDING LIGHT\")
+			var msg = Message.new()
+			msg.m_id = 3 # MSG_LIGHT
+			msg.m_body.put_u8(1 if child.visible else 0)
+			msg.m_body.put_var(child.global_position - genmap.position)
+			msg.m_body.put_var(child.global_rotation)
+			msg.m_body.put_var(child.light_color)
+			msg.m_body.put_var(child.light_energy)
+			msg.send(client)
+			recursive_message(child,lights_only)
+		elif child is Label3D:
+			print(\"SENDING LABEL\")
+			var msg = Message.new()
+			msg.m_id = 4 # MSG_LABEL
+			msg.m_body.put_u8(1 if child.visible else 0)
+			msg.m_body.put_var(child.global_position - genmap.position)
+			msg.m_body.put_var(child.global_rotation)
+			msg.m_body.put_var(child.text)
+			msg.m_body.put_var(child.font_size)
+			msg.m_body.put_var(child.outline_size)
+			msg.m_body.put_var(child.modulate)
+			msg.m_body.put_var(child.outline_modulate)
+			msg.m_body.put_var(child.pixel_size)
+			msg.m_body.put_var(child.render_priority)
+			msg.m_body.put_var(child.outline_render_priority)
+			msg.m_body.put_var(child.billboard)
+			msg.m_body.put_var(child.horizontal_alignment)
+			msg.m_body.put_var(child.vertical_alignment)
+			msg.m_body.put_var(child.font)
+			msg.send(client)
+			recursive_message(child,lights_only)
+		elif child is Sprite3D:
+			print(\"SENDING SPRITE\")
+			var msg = Message.new()
+			msg.m_id = 5 # MSG_SPRITE3D
+			msg.m_body.put_u8(1 if child.visible else 0)
+			msg.m_body.put_var(child.global_position - genmap.position)
+			msg.m_body.put_var(child.global_rotation)
+			msg.m_body.put_var(child.modulate)
+			msg.m_body.put_var(child.billboard)
+			msg.m_body.put_var(child.pixel_size)
+			msg.m_body.put_var(child.render_priority)
+			msg.m_body.put_var(child.region_enabled)
+			msg.m_body.put_var(child.region_rect)
+			msg.m_body.put_var(ImageTexture.create_from_image(child.texture.get_image()),true)
+			msg.send(client)
+			recursive_message(child,lights_only)
+		else:
+			#await get_tree().process_frame
+			recursive_message(child,lights_only)
+			#await group_done
+	if node == genmap:
+		print(\"DONE SENDING.\")
+		done_sending.emit()
+	group_done.emit()
+
+signal done_sending
+
+signal group_done
+
+var receive_buffer := PackedByteArray()
+
+var cl_repr = null
+
+var tex : TextureRect
+
+var cam : Camera3D
+
+var loopover = 0
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if server.is_connection_available():
+		client = server.take_connection()
+		client.set_no_delay(false)
+	if client != null:
+		var available = client.get_available_bytes()
+		if available > 0:
+			var data_chunk = client.get_data(available)
+			if data_chunk[0] == OK:
+				receive_buffer.append_array(data_chunk[1])
+		
+		# 2. Process all complete messages currently stored in our accumulation buffer
+		while receive_buffer.size() >= 4:
+			# Read the expected payload size from the first 4 bytes
+			var payload_size = receive_buffer.decode_u32(0)
+			
+			# Do we have the full message payload yet? (4 bytes header + payload size)
+			if receive_buffer.size() < 4 + payload_size:
+				break # Stop and wait for more data to arrive next frame
+			
+			# Slice out exactly the payload data
+			var full_payload = receive_buffer.slice(4, 4 + payload_size)
+			
+			# Remove the processed message from the front of our accumulation buffer
+			receive_buffer = receive_buffer.slice(4 + payload_size)
+			
+			# Process the message safely
+			var msg = Message.new()
+			msg.recv_from_payload(full_payload)
+			
+			match msg.m_id:
+				6: # MSG_CL_SEND_DATA
+					var pos = msg.m_body.get_var()
+					var rot = msg.m_body.get_var()
+					var c_pos = msg.m_body.get_var()
+					var c_rot = msg.m_body.get_var()
+					if cl_repr == null:
+						cl_repr = preload(\"res://instances/player_scalemarker.tscn\").instantiate()
+						genmap.add_child(cl_repr)
+					cl_repr.position = pos - Vector3(0,2046,0)
+					cl_repr.rotation = rot
+					if cam != null:
+						#print(c_pos )
+						cam.position = Vector3(0,0,0)
+						cam.position = cam.position * Vector3(0,1,0)
+						cam.global_rotation = c_rot
+	if Input.is_action_just_pressed(\"altered\"):
+		if client != null:
+			await RenderingServer.frame_post_draw
+			tex = TextureRect.new()
+			var img = Image.new()
+			img.load_jpg_from_buffer(get_viewport().get_texture().get_image().save_jpg_to_buffer(0.1))
+			tex.texture = ImageTexture.create_from_image(img)
+			add_child(tex)
+			recursive_message(genmap)
+			#await done_sending
+			print(\"SENDING PLAYER MESSAGE\")
+			var msg_begin = Message.new()
+			msg_begin.m_id = 1 # MSG_BEGIN
+			if is_instance_valid(player):
+				player.queue_free()
+				msg_begin.m_body.put_var(player.position - genmap.position)
+				msg_begin.m_body.put_var(player.rotation)
+			else:
+				msg_begin.m_body.put_var(Vector3.ZERO)
+				msg_begin.m_body.put_var(Vector3.ZERO)
+			msg_begin.send(client)
+	if not is_instance_valid(player):
+		if Input.is_action_just_pressed(\"tabbed\"):
+			# we're in souceryfall mode so...
+			if cl_repr != null:
+				tex.visible = false
+				cam = Camera3D.new()
+				cam.position = Vector3(0,-0.7,0)
+				cam.current = true
+				cl_repr.add_child(cam)
+		return # we can no longer ACT.
+	$Label.text = \"MASONRY TOOLKIT SOURCEFALL 1.0\\nPosition: \" + str(player.position) + \"\\nVelocity (m): \" + str(player.velocity)
+	var cabc = randi_range(0,fallChanceOfSpawnin)
+	#player.state_nukecode[6] = false
+	player.state_nukecode[7] = false
+	#player.noclip = false
+	nocode()
+	if Input.is_action_just_pressed(\"p_flashlight\") or Input.is_action_just_pressed(\"p_c_flashlight\"):
+		if player.state_nukecode[6]:
+			if not seencode:
+				OS.alert(\"Yeah, not a chance.\",\"Nice try.\")
+				seencode = true
+				player.state_nukecode[6] = false
+		flashlight.visible = not flashlight.visible
+		$AudioStreamPlayer.play()
+	if cabc == 0 and genmap == null and allogen:
+		print(\"BIG SHOT!\")
+		var rand_map = \"res://maps/\" + maps[randi_range(0,len(maps) - 1)] + \".tscn\"
+		print(\"Up next, it's \" + rand_map)
+		rand_map = load(rand_map).instantiate()
+		# Loaded random map. Now let's do some work.
+		recursive_destroy(rand_map)
+		recursive_mippify(rand_map,true)
+		genmap = rand_map
+		add_child(rand_map)
+		rand_map.position = player.position + Vector3(randi_range(-5,5),randi_range(-40,-15),randi_range(-5,5))
+		await get_tree().process_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
+		recursive_mippify(rand_map,false)
+	if player.position.y < -1024 and loopover < 5:
+		if genmap != null:
+			genmap.position.y = genmap.position.y - player.position.y
+		player.position.y = 0
+		loopover += 1
+	if genmap == null:
+		return
+	if Input.is_action_just_pressed(\"tabbed\"):
+		var ps = PackedScene.new()
+		get_tree().paused = true
+		generating = true
+		genmap.propagate_call(\"set_process\", [false])
+		genmap.propagate_call(\"set_physics_process\", [false])
+		await get_tree().process_frame
+		var ngenmap = genmap#.duplicate()
+		var script = GDScript.new()
+		script.source_code = \"\"\"
+extends Node3D
+
+# Sourcefall: Minified
+
+var flashlight := SpotLight3D.new()
+
+var player : FPSC_Player = null
+
+
+var mipped_materials = []
+
+func get_mipmap_as_image(texture: Texture2D, level: int) -> Image:
+	var base_img: Image = texture.get_image()
+	
+	if not base_img.has_mipmaps():
+		push_error(\"This texture does not have mipmaps generated.\")
+		return null
+		
+	# 1. Calculate the dimensions of the requested mipmap level
+	var mip_width: int = max(1, base_img.get_width() >> level)
+	var mip_height: int = max(1, base_img.get_height() >> level)
+	
+	# 2. Get where this mipmap starts
+	var start_offset: int = base_img.get_mipmap_offset(level)
+	var end_offset: int = 0
+	
+	# 3. Determine where it ends by checking the next level (or the end of the total array)
+	var total_data: PackedByteArray = base_img.get_data()
+	if level + 1 < base_img.get_mipmap_count() + 1:
+		end_offset = base_img.get_mipmap_offset(level + 1)
+	else:
+		end_offset = total_data.size()
+	
+	# 4. Extract just this mipmap's slice of raw bytes
+	var mip_data: PackedByteArray = total_data.slice(start_offset, end_offset)
+	
+	# 5. Build the new independent Image resource
+	var mip_img: Image = Image.create_from_data(mip_width, mip_height, false, base_img.get_format(), mip_data)
+	return mip_img
+
+var seencode = false # used in flashnuke easter egg
+
+func _ready():
+	recursive_mippify(self,true)
+	await get_tree().process_frame
+	recursive_mippify(self,false)
+	# we still need to add the void flashlight
+	get_viewport().content_scale_size = Vector2i(640,480)
+	get_viewport().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	get_viewport().content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	flashlight.shadow_enabled = true
+	flashlight.light_projector = preload(\"res://textures/portal/flashlight001.bmp\")
+	flashlight.visible = false
+	var asp = AudioStreamPlayer.new()
+	asp.stream = preload(\"res://sound/portal/flashlight1.wav\")
+	asp.name = \"AudioStreamPlayer\" # just to be safe
+	add_child(asp)
+	player = get_node(\"Player\")
+	player.get_node(\"Camera3D\").add_child(flashlight)
+	player.get_node(\"Camera3D\").far = 40
+	player.srcfall = true
+
+func _process(delta):
+	if Input.is_action_just_pressed(\"p_flashlight\") or Input.is_action_just_pressed(\"p_c_flashlight\"):
+		if player.state_nukecode[6]:
+			if not seencode:
+				OS.alert(\"Yeah, not a chance.\",\"Nice try.\")
+				seencode = true
+		flashlight.visible = not flashlight.visible
+		$AudioStreamPlayer.play()
+
+func recursive_mippify(node,first_pass):
+	print(first_pass)
+	for child in node.get_children():
+		if child is RigidBody3D and not first_pass: # we reparent the kid.
+			child.reparent(self)
+		if child is MeshInstance3D:
+			var m : Mesh = child.mesh
+			for surface in range(m.get_surface_count()):
+				var mat = m.surface_get_material(surface).duplicate()
+				if mat is StandardMaterial3D:
+					if mat.albedo_texture != null:
+						mat.albedo_texture = ImageTexture.create_from_image(get_mipmap_as_image(mat.albedo_texture,2))
+						mat.albedo_texture.resource_local_to_scene = true
+				child.set_surface_override_material(surface,mat)
+		if child is Label3D and first_pass: # mip it too.
+			child.font_size = child.font_size / 4
+			child.outline_size = child.outline_size / 4
+			child.pixel_size *= 4
+		if \"material\" in child:
+			if child.material is StandardMaterial3D and not child.material in mipped_materials:
+				mipped_materials.append(child.material)
+				if child.material.albedo_texture != null:
+					var itHandleCause = ImageTexture.create_from_image(get_mipmap_as_image(child.material.albedo_texture,2))
+					if itHandleCause != null:
+						child.material.albedo_texture = itHandleCause
+						child.material.albedo_texture.resource_local_to_scene = true
+		if \"texture\" in child:
+			if not child.texture in mipped_materials:
+				if child.texture != null:
+					var itHandleCause = ImageTexture.create_from_image(get_mipmap_as_image(child.texture,2))
+					if itHandleCause != null:
+						child.texture = itHandleCause
+						child.texture.resource_local_to_scene = true
+						if child is Sprite3D and first_pass:
+							child.region_rect = Rect2(child.region_rect.position/4,child.region_rect.size/4)
+							child.pixel_size *= 4
+				mipped_materials.append(child.texture)
+		if child is FPSC_TextureChangeActivatable:
+			if not child.texture_b in mipped_materials:
+				if child.texture_b != null:
+					var itHandleCause = ImageTexture.create_from_image(get_mipmap_as_image(child.texture_b,2))
+					if itHandleCause != null:
+						child.texture_b = itHandleCause
+						child.texture_b.resource_local_to_scene = true
+				mipped_materials.append(child.texture_b)
+		recursive_mippify(child,first_pass)\"\"\"
+		script.reload()
+		await get_tree().process_frame
+		var np = player.duplicate()
+		await get_tree().process_frame
+		var we = $WorldEnvironment.duplicate()
+		get_tree().paused = false
+		var op = ngenmap.position
+		np.position = np.position - genmap.position
+		#np.get_node(\"TextureRect\").texture.viewport_path = NodePath(\"/root/GENMAP_SRCFALL/Player/ViewmodelRenderer\") # this won't exist pre-runtime, but will afterwards.
+		var rbs = []
+		for child in get_children():
+			if child is RigidBody3D:
+				rbs.append(child.duplicate())
+		for rb in rbs:
+			rb.position = rb.position - genmap.position # that's right, we're going back to a website!
+			ngenmap.add_child(rb)
+		ngenmap.add_child(we)
+		ngenmap.add_child(np)
+		ngenmap.name = \"GENMAP_SRCFALL\"
+		ngenmap.set_script(script)
+		ngenmap.owner = self
+		ngenmap.position = Vector3.ZERO
+		await get_tree().process_frame
+		FPSC_LevelManager.set_owner_recursive(ngenmap,ngenmap)
+		await get_tree().process_frame
+		#np.owner = ngenmap # this keeps np's children seperate.
+		await get_tree().process_frame
+		ps.pack(ngenmap)
+		print(\"OKAY!\")
+		await get_tree().process_frame
+		print(\"ONE...\")
+		await get_tree().process_frame
+		print(\"TWO...\")
+		await get_tree().process_frame
+		print(\"THREE...\")
+		await get_tree().process_frame
+		print(\"FOUR...\")
+		genmap.propagate_call(\"set_process\", [true])
+		genmap.propagate_call(\"set_physics_process\", [true])
+		await get_tree().process_frame
+		ResourceSaver.save(ps,\"user://\" + FPSC_LevelManager.metadata.GameInternalName + \"/maps/genmap.tscn\", ResourceSaver.FLAG_NONE)
+		await get_tree().process_frame
+		print(\"FIVE...\")
+		ngenmap.position = op
+		ngenmap.remove_child(we)
+		ngenmap.remove_child(np)
+		ngenmap.set_script(null)
+		await get_tree().process_frame
+		print(\"SIX...\")
+		for rb in rbs:
+			await get_tree().process_frame
+			ngenmap.remove_child(rb)
+		generating = false
+	if genmap.position.y > player.position.y + 50 and not generating:
+		genmap.queue_free()
+		genmap = null
+		return
+
+var allogen = true
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body == player:
+		if genmap != null:
+			genmap.queue_free()
+		genmap = null
+		allogen = false
+		$CSGBox3D/Area3D/AudioStreamPlayer.play()
+"
+
+[sub_resource type="Environment" id="Environment_e2d4k"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.22091639, 0.22091639, 0.2716998, 1)
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_depth_end = 40.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fxye0"]
+albedo_texture = ExtResource("2_hsm36")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hsm36"]
+size = Vector3(10000, 17, 10000)
+
+[node name="Sourcefall" type="Node3D"]
+script = SubResource("GDScript_qbwi1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e2d4k")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+visible = false
+shadow_enabled = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_qmhfn")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2048, 0)
+use_collision = true
+size = Vector3(10000, 1, 10000)
+material = SubResource("StandardMaterial3D_fxye0")
+
+[node name="Area3D" type="Area3D" parent="CSGBox3D"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CSGBox3D/Area3D"]
+stream = ExtResource("3_fxye0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+shape = SubResource("BoxShape3D_hsm36")
+
+[connection signal="body_entered" from="CSGBox3D/Area3D" to="." method="_on_area_3d_body_entered"]

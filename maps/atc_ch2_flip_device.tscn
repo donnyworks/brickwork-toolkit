@@ -1,0 +1,1896 @@
+[gd_scene load_steps=42 format=3 uid="uid://m47jkrkvr2e2"]
+
+[ext_resource type="Script" uid="uid://whqnccb8m4hc" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoiceline.gd" id="1_nvtx5"]
+[ext_resource type="PackedScene" uid="uid://uq1fuewkph5b" path="res://instances/player.tscn" id="1_plye6"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/door_generic.tscn" id="2_5eyeb"]
+[ext_resource type="AudioStream" uid="uid://delej3xr80qr1" path="res://sound/vo/announcer/Chamber9/Chamber9.PreIntro.wav" id="2_bbinb"]
+[ext_resource type="AudioStream" uid="uid://cyeyoehtx8nln" path="res://sound/vo/announcer/Chamber9/Chamber9.Intro.wav" id="3_77sbs"]
+[ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="3_laywf"]
+[ext_resource type="PackedScene" uid="uid://s1lts3tqlxm8" path="res://instances/atc_redux/chamber_tallyhall.tscn" id="3_sb6nb"]
+[ext_resource type="AudioStream" uid="uid://cd2eqxer062db" path="res://sound/vo/announcer/Chamber9/Chamber9.GetFlipDevice.wav" id="4_sj2by"]
+[ext_resource type="PackedScene" uid="uid://ddxdvs6n34n0w" path="res://instances/atc_redux/chamber_exithall.tscn" id="7_807tf"]
+[ext_resource type="Script" uid="uid://cl24feu0pgy8f" path="res://src/base/FPSC_MultiStreamPlayerWrangler.gd" id="7_bbinb"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/doorframe_generic.tscn" id="8_77sbs"]
+[ext_resource type="Material" path="res://resources/noportals_floor_001a.tres" id="8_laywf"]
+[ext_resource type="Material" path="res://resources/noportals_ceiling_001a.tres" id="9_712px"]
+[ext_resource type="Material" path="res://resources/noportals_floor_001b.tres" id="9_ne6t4"]
+[ext_resource type="Script" uid="uid://b70bv7so81x5e" path="res://src/atc/ATC_ForceDoorCloseActivatable.gd" id="9_wf5w3"]
+[ext_resource type="Material" path="res://resources/noportals_wall_001a.tres" id="10_2gh6h"]
+[ext_resource type="PackedScene" uid="uid://cgrpqaj8ykkdk" path="res://instances/atc_redux/lightbox_atc.tscn" id="10_y5iy3"]
+[ext_resource type="Script" uid="uid://c8qe6f7ec08oo" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="11_wom3i"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/doorframe_punchout.tscn" id="11_y5iy3"]
+[ext_resource type="PackedScene" uid="uid://bg1n6jlpv4nct" path="res://maps/atc_ch2_two_buttons_one_flip.tscn" id="12_xhum3"]
+[ext_resource type="Material" uid="uid://c13eurlyj6vjc" path="res://materials/hh_glass.tres" id="13_y5iy3"]
+[ext_resource type="Material" path="res://resources/noportals_wall_001c.tres" id="14_kfqru"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/lightbox_atc_deactivated.tscn" id="15_ybtwb"]
+[ext_resource type="Script" uid="uid://cd37fw45rkj5r" path="res://src/base/activatables/world/doers/FPSC_ActivatablePlayAnimation.gd" id="17_67r7p"]
+[ext_resource type="PackedScene" uid="uid://c560yko5e3a34" path="res://instances/atc_redux/gravity_flip_device.tscn" id="18_67r7p"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/animsign.tscn" id="24_hpv0p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5q54r"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="Environment" id="Environment_nvtx5"]
+background_mode = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_807tf"]
+size = Vector3(5, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4nvls"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wf5w3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2t0y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kbhtp"]
+
+[sub_resource type="Animation" id="Animation_17nuf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCylinder3D5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGCylinder3D5:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CSGCylinder3D5/CSGCylinder3D9:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.5707964)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CSGCylinder3D3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5, 0.007, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CSGCylinder3D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.5, 0.007, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ga8du"]
+resource_name = "pedestal_lower"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CSGCylinder3D5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -1.9225067, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGCylinder3D5:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CSGCylinder3D5/CSGCylinder3D9:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-3.1415927, 0, 1.5707964), Vector3(-1.5707964, 0, 1.5707964), Vector3(0, 0, 1.5707964)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CSGCylinder3D3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.2333333, 2.2333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.5, 0.007, 0), Vector3(0.5, 0.007, 0), Vector3(0, 0.007, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CSGCylinder3D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.2333333, 2.2333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.5, 0.007, 0), Vector3(-0.5, 0.007, 0), Vector3(0, 0.007, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qpk4i"]
+_data = {
+&"RESET": SubResource("Animation_17nuf"),
+&"pedestal_lower": SubResource("Animation_ga8du")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gju63"]
+
+[sub_resource type="Animation" id="Animation_77sbs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.6080085, 0.7622266, -9.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGBox3D50:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(7, 6.5, -9)]
+}
+
+[sub_resource type="Animation" id="Animation_807tf"]
+resource_name = "liftaway"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.6080085, 0.7622266, -9.5), Vector3(6.3919916, 26.762226, -9.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CSGBox3D50:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 2.6),
+"transitions": PackedFloat32Array(1, 0.34151012, 1),
+"update": 0,
+"values": [Vector3(7, 6.5, -9), Vector3(7, 6.5, -9), Vector3(0, 6.5, -9)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sj2by"]
+_data = {
+&"RESET": SubResource("Animation_77sbs"),
+&"liftaway": SubResource("Animation_807tf")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf5w3"]
+size = Vector3(0.48, 0.44, 0.685)
+
+[node name="AtcCh2FlipDevice" type="Node3D"]
+
+[node name="FPSC_VoicelineActivatable" type="Node" parent="." node_paths=PackedStringArray("voiceline_player", "execute_after_playing")]
+script = ExtResource("1_nvtx5")
+voiceline_player = NodePath("../FPSC_MultiStreamPlayerWrangler")
+character_voiceline = ExtResource("2_bbinb")
+localized_caption = "Announcer.Chamber9.PreIntro"
+execute_after_playing = NodePath("../DoorGeneric")
+metadata/_custom_type_script = "uid://whqnccb8m4hc"
+
+[node name="FPSC_VoicelineActivatable2" type="Node" parent="." node_paths=PackedStringArray("voiceline_player")]
+script = ExtResource("1_nvtx5")
+voiceline_player = NodePath("../FPSC_MultiStreamPlayerWrangler")
+character_voiceline = ExtResource("3_77sbs")
+localized_caption = "Announcer.Chamber9.Intro"
+metadata/_custom_type_script = "uid://whqnccb8m4hc"
+
+[node name="FPSC_VoicelineActivatable3" type="Node" parent="." node_paths=PackedStringArray("voiceline_player")]
+script = ExtResource("1_nvtx5")
+voiceline_player = NodePath("../FPSC_MultiStreamPlayerWrangler")
+character_voiceline = ExtResource("4_sj2by")
+localized_caption = "Announcer.Chamber9.GetFlipDevice"
+metadata/_custom_type_script = "uid://whqnccb8m4hc"
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 5.5)
+script = ExtResource("3_laywf")
+activated = [NodePath("../FPSC_VoicelineActivatable")]
+trigger_once = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
+shape = SubResource("BoxShape3D_5q54r")
+
+[node name="Player" parent="." instance=ExtResource("1_plye6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 5.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_nvtx5")
+
+[node name="DoorGeneric" parent="." instance=ExtResource("2_5eyeb")]
+
+[node name="chamber_exithall" parent="DoorGeneric" instance=ExtResource("3_sb6nb")]
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="DoorGeneric" node_paths=PackedStringArray("activated")]
+script = ExtResource("3_laywf")
+activated = [NodePath("../../FPSC_VoicelineActivatable2"), NodePath("../ATC_ActivatableForceCloseNewDoor"), NodePath("../../Animsign")]
+trigger_once = true
+interact_with = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorGeneric/FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("BoxShape3D_807tf")
+
+[node name="ATC_ActivatableForceCloseNewDoor" type="Node" parent="DoorGeneric" node_paths=PackedStringArray("target_door")]
+script = ExtResource("9_wf5w3")
+target_door = NodePath("..")
+metadata/_custom_type_script = "uid://b70bv7so81x5e"
+
+[node name="DoorGeneric2" parent="." instance=ExtResource("2_5eyeb")]
+transform = Transform3D(1, -8.742278e-08, 8.742278e-08, -8.742278e-08, -1, 0, 8.742278e-08, -7.642742e-15, -1, 0, 4, -18)
+
+[node name="chamber_exithall" parent="DoorGeneric2" instance=ExtResource("7_807tf")]
+
+[node name="FPSC_TriggerRelay3" type="Area3D" parent="DoorGeneric2/chamber_exithall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 32, 0)
+script = ExtResource("11_wom3i")
+other_level = ExtResource("12_xhum3")
+transfer_playerstate = true
+interact_with = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorGeneric2/chamber_exithall/FPSC_TriggerRelay3"]
+shape = SubResource("BoxShape3D_4nvls")
+
+[node name="DoorframeGeneric" parent="DoorGeneric2" instance=ExtResource("8_77sbs")]
+
+[node name="FPSC_MultiStreamPlayerWrangler" type="Node" parent="."]
+script = ExtResource("7_bbinb")
+metadata/_custom_type_script = "uid://cl24feu0pgy8f"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 1)
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 1)
+
+[node name="AudioStreamPlayer3D5" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5, -1)
+
+[node name="AudioStreamPlayer3D6" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, -1)
+
+[node name="AudioStreamPlayer3D7" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5, -17)
+
+[node name="AudioStreamPlayer3D8" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, -17)
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 7)
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 7)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.5, -2.9999998)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.5, -9)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGBox3D6" groups=["Non-Portalable"]]
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGBox3D6" groups=["Non-Portalable"]]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGBox3D6" groups=["Non-Portalable"]]
+transform = Transform3D(0.96592593, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.96592593, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGBox3D6" groups=["Non-Portalable"]]
+transform = Transform3D(0.5000001, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5000001, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGBox3D6" groups=["Non-Portalable"]]
+transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGBox3D6" groups=["Non-Portalable"]]
+transform = Transform3D(-0.258819, 0, 0.96592575, 0, 1, 0, -0.96592575, 0, -0.258819, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(0.48296288, 0.25881904, 0.83651626, -0.1294095, 0.9659258, -0.22414386, -0.8660254, 0, 0.49999997, -1, -15.946973, -12)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGBox3D39" groups=["Non-Portalable"]]
+transform = Transform3D(1.0000002, 0, 0, 3.825109e-08, 1, 3.7252903e-09, 1.7881393e-07, 0, 1, -1.9073486e-06, 0.30709743, -7.1525574e-07)
+operation = 2
+use_collision = true
+radius = 0.6254883
+height = 1.1751556
+material = SubResource("StandardMaterial3D_wf5w3")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGBox3D39" groups=["Non-Portalable"]]
+operation = 1
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGBox3D39/CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 0, 0)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGBox3D39/CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.96592593, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.96592593, 0, 0, 0)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGBox3D39/CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.5000001, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5000001, 0, 0, 0)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGBox3D39/CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, 0, 0, 0)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGBox3D39/CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(-0.258819, 0, 0.96592575, 0, 1, 0, -0.96592575, 0, -0.258819, 0, 0, 0)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("8_laywf")
+
+[node name="PrefabNewPortalgunPedestal" type="Node3D" parent="CSGBox3D39"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53131866, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030517578, 0)
+operation = 2
+radius = 0.44482422
+height = 1.9389648
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017028809, 0)
+use_collision = true
+radius = 0.6254883
+height = 0.034057617
+material = ExtResource("8_laywf")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030517578, 0)
+operation = 2
+height = 1.9389648
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal" groups=["Non-Portalable"]]
+use_collision = true
+radius = 0.42626953
+height = 0.034057617
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="PickupRadius2" type="Area3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5" node_paths=PackedStringArray("activated")]
+transform = Transform3D(-8.940697e-08, 7.450581e-09, -0.83500004, 1.8011779e-08, 0.83500004, -9.513414e-09, 0.83500004, -1.4901161e-08, -5.9604645e-08, 0, 1.5008831, 0)
+script = ExtResource("3_laywf")
+activated = [NodePath("../../FPSC_AnimationActivatable")]
+interact_with = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5/PickupRadius2"]
+shape = SubResource("BoxShape3D_kbhtp")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7285811, 0)
+radius = 0.11621094
+height = 1.4240417
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5"]
+transform = Transform3D(2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 0, 0, 1, 0, 1.4963689, 0)
+radius = 0.1508789
+height = 0.482
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5/CSGCylinder3D7"]
+operation = 2
+radius = 0.13232422
+height = 0.482
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5/CSGCylinder3D7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2434082, 0.018371582, 0)
+operation = 2
+size = Vector3(0.5131836, 0.58288574, 1)
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5"]
+transform = Transform3D(-4.3711385e-08, 0.9999999, 0, -0.9999999, -4.3711385e-08, 0, 0, 0, 1, 0, 1.4963689, 0)
+radius = 0.1508789
+height = 0.482
+material = ExtResource("13_y5iy3")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5/CSGCylinder3D9"]
+operation = 2
+radius = 0.13232422
+height = 0.482
+material = ExtResource("13_y5iy3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5/CSGCylinder3D9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2434082, 0.0041503897, 0)
+operation = 2
+size = Vector3(0.5131836, 0.41357422, 1)
+material = ExtResource("13_y5iy3")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5/CSGCylinder3D9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2711122, 0.012664779, 0)
+operation = 2
+size = Vector3(0.5131836, 0.7503052, 1)
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D5"]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 1.5005347, 0)
+operation = 2
+radius = 0.13232422
+height = 0.482
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.007, 0)
+use_collision = true
+height = 0.015625
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+operation = 2
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.007, 0)
+use_collision = true
+height = 0.015625
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D39/PrefabNewPortalgunPedestal/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+operation = 1
+material = SubResource("StandardMaterial3D_t2t0y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CSGBox3D39/PrefabNewPortalgunPedestal"]
+root_node = NodePath(".")
+libraries = {
+&"": SubResource("AnimationLibrary_qpk4i")
+}
+
+[node name="FPSC_AnimationActivatable" type="Node" parent="CSGBox3D39/PrefabNewPortalgunPedestal" node_paths=PackedStringArray("player")]
+script = ExtResource("17_67r7p")
+player = NodePath("../AnimationPlayer")
+animation = "pedestal_lower"
+metadata/_custom_type_script = "uid://cd37fw45rkj5r"
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.5, -15)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(0.05173552, -0.09420788, 0.9942074, -0.47856766, 0.87144786, 0.10747878, -0.8765252, -0.48135597, -3.8314134e-08, 6, -2.161786, -8)
+use_collision = true
+size = Vector3(2, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.5, -1.5, -8)
+use_collision = true
+size = Vector3(2, 1, 16)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -6, -2.5, -8.000001)
+use_collision = true
+size = Vector3(2, 1, 6)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -7.999999, -1.5, -8.000001)
+use_collision = true
+size = Vector3(4, 1, 2)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -7.999999, -0.5, -8.000001)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 8.000001, -1.5, -8.000001)
+use_collision = true
+size = Vector3(4, 1, 2)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 8.000001, -0.5, -8.000001)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -18, -1.5, -7.9999995)
+use_collision = true
+size = Vector3(2, 1, 16)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9999986, 0.5, -9)
+use_collision = true
+size = Vector3(18, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.536743e-07, 0.5, -15)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.4999995, -17.5, -9)
+use_collision = true
+size = Vector3(18, 1, 18)
+material = ExtResource("9_ne6t4")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.0000005, 0.5, -9)
+use_collision = true
+size = Vector3(18, 1, 7)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGBox3D9" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -3.4995)
+operation = 2
+use_collision = true
+size = Vector3(18, 2, 0.001)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5005004, 0, -9)
+use_collision = true
+size = Vector3(18, 2, 0.001)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5005004, 0, -12)
+use_collision = true
+size = Vector3(18, 2, 0.001)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4994996, 0, -9)
+use_collision = true
+size = Vector3(18, 2, 0.001)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5.5, -9)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 6)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 0, 0, -0.5)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 6)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.86602545, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, 0.86602545, 0.25, 0, -0.06698727)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.5, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.5, 0.25, 0, -0.06698727)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGBox3D10" groups=["Non-Portalable"]]
+transform = Transform3D(0.25881904, 0, 0.96592593, 0, 1, 0, -0.96592593, 0, 0.25881904, 0.25, 0, -0.06698727)
+operation = 2
+use_collision = true
+size = Vector3(2, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5.5, -15)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5000001, 5.5, -19)
+use_collision = true
+size = Vector3(2, 1, 8)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGBox3D51" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.9802322e-08)
+operation = 2
+use_collision = true
+size = Vector3(1, 1, 8)
+material = ExtResource("8_laywf")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9999995, 5.5, -9)
+use_collision = true
+size = Vector3(18, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.0000005, 5.5, -9)
+use_collision = true
+size = Vector3(18, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D22" parent="." instance=ExtResource("10_y5iy3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 4.81527, -2.9999998)
+
+[node name="CSGBox3D23" parent="." instance=ExtResource("10_y5iy3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 4.81527, -2.9999998)
+
+[node name="CSGBox3D24" parent="." instance=ExtResource("10_y5iy3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 4.81527, -2.9999998)
+
+[node name="CSGBox3D25" parent="." instance=ExtResource("10_y5iy3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 4.81527, -15)
+
+[node name="CSGBox3D26" parent="." instance=ExtResource("10_y5iy3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 4.81527, -15)
+
+[node name="CSGBox3D27" parent="." instance=ExtResource("10_y5iy3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 4.81527, -15)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5.5, -2.9999998)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 6.5, -9)
+use_collision = true
+size = Vector3(6, 1, 7)
+material = ExtResource("9_712px")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5.5, -9)
+use_collision = true
+size = Vector3(6, 0.1, 7)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -0.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4978542, -0.0035429, -2.51405)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D56" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.5000005)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D58" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23906231, 0, -0.04999998)
+operation = 2
+use_collision = true
+size = Vector3(3.421875, 1, 4)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.49999997)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 1.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D55" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -3.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -3.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 3.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -0.49999994)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGBox3D17" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.5, -9)
+use_collision = true
+size = Vector3(6, 0.1, 7)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -0.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D56" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.5000005)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D58" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23906231, 0, -0.14545894)
+operation = 2
+use_collision = true
+size = Vector3(3.421875, 1, 4.190918)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.49999997)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 1.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D55" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -3.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -3.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 3.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -0.49999994)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGBox3D19" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 1, -4.371139e-08, 4.371139e-08, 4.371139e-08, 1, 1.9106855e-15, 0, 3.9699473, -10.516685)
+use_collision = true
+size = Vector3(6, 0.1, 7)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -0.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D56" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.5000005)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D58" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23906231, 0, -0.04999998)
+operation = 1
+use_collision = true
+size = Vector3(3.421875, 1, 4)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.49999997)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 1.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D55" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -3.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -3.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1.4999999)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.50000006)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.5000001)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 3.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.4999998)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -0.49999994)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.5000002)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="CSGBox3D18" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.4999995)
+operation = 2
+use_collision = true
+size = Vector3(0.9, 1, 0.9)
+material = SubResource("StandardMaterial3D_gju63")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+use_collision = true
+size = Vector3(6, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="DoorframeGeneric" parent="CSGBox3D" instance=ExtResource("11_y5iy3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 0)
+use_collision = true
+size = Vector3(8, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.5, 0)
+use_collision = true
+size = Vector3(22, 17, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.5, -18)
+use_collision = true
+size = Vector3(22, 17, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.348977e-08, 0.10057009, -0.99492997, 4.396058e-09, 0.99492997, 0.10057009, 1, 0, -4.371139e-08, 11.307403, -9.5, -10)
+visible = false
+use_collision = true
+size = Vector3(22, 17, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.357472e-08, 0.079015866, -0.9968734, 3.4538936e-09, 0.9968734, 0.079015866, 1, 0, -4.371139e-08, -11.640305, -9.5, -10)
+visible = false
+use_collision = true
+size = Vector3(22, 17, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, 0)
+use_collision = true
+size = Vector3(8, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10, 2, -9)
+use_collision = true
+size = Vector3(18, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10, -14, -9)
+use_collision = true
+size = Vector3(18, 6, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D22" parent="CSGBox3D31" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.66)
+
+[node name="CSGBox3D23" parent="CSGBox3D31" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 7, 0, -0.66)
+
+[node name="CSGBox3D24" parent="CSGBox3D31" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7, 0, -0.66)
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, -14, -9)
+use_collision = true
+size = Vector3(18, 6, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D22" parent="CSGBox3D35" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0.66)
+
+[node name="CSGBox3D23" parent="CSGBox3D35" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, -7, 0, 0.66)
+
+[node name="CSGBox3D24" parent="CSGBox3D35" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 7, 0, 0.66)
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(3.7855166e-08, -0.49999994, 0.8660254, -2.1855692e-08, -0.8660254, -0.49999994, 1, -2.1175824e-22, -4.3711385e-08, 9, -8.435287, -9)
+use_collision = true
+size = Vector3(18, 6, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D22" parent="CSGBox3D36" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.66)
+
+[node name="CSGBox3D23" parent="CSGBox3D36" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 7, 0, -0.66)
+
+[node name="CSGBox3D24" parent="CSGBox3D36" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7, 0, -0.66)
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10, -3, -9)
+use_collision = true
+size = Vector3(18, 4, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D22" parent="CSGBox3D33" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.66)
+
+[node name="CSGBox3D23" parent="CSGBox3D33" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 7, 0, -0.66)
+
+[node name="CSGBox3D24" parent="CSGBox3D33" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7, 0, -0.66)
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0.5, 0.8660254, -2.1855694e-08, 0.8660254, -0.5, -3.7855173e-08, 7, -5.2412815, -8.350693)
+use_collision = true
+size = Vector3(16.500488, 4, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D22" parent="CSGBox3D34" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0.66)
+
+[node name="CSGBox3D23" parent="CSGBox3D34" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 7, 0, 0.66)
+
+[node name="CSGBox3D24" parent="CSGBox3D34" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, -7, 0, 0.66)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-0.22414389, 0.5, -0.83651626, 0.12940954, 0.8660254, 0.4829629, 0.9659258, 0, -0.25881907, -7, -10, -9)
+use_collision = true
+size = Vector3(18, 6, 1)
+material = ExtResource("14_kfqru")
+
+[node name="CSGBox3D22" parent="CSGBox3D32" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.66)
+
+[node name="CSGBox3D23" parent="CSGBox3D32" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 7, 0, -0.66)
+
+[node name="CSGBox3D24" parent="CSGBox3D32" instance=ExtResource("15_ybtwb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7, 0, -0.66)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 2, -9)
+use_collision = true
+size = Vector3(18, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -18)
+use_collision = true
+size = Vector3(6, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="DoorframeGeneric" parent="CSGBox3D14" instance=ExtResource("11_y5iy3")]
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, -18)
+use_collision = true
+size = Vector3(8, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, -18)
+use_collision = true
+size = Vector3(8, 6, 1)
+material = ExtResource("10_2gh6h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CSGCylinder3D3")
+libraries = {
+&"": SubResource("AnimationLibrary_sj2by")
+}
+
+[node name="FPSC_AnimationActivatable" type="Node" parent="AnimationPlayer" node_paths=PackedStringArray("player")]
+script = ExtResource("17_67r7p")
+player = NodePath("..")
+animation = "liftaway"
+metadata/_custom_type_script = "uid://cd37fw45rkj5r"
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(0.9778103, -0.20796978, 0.025213394, -0.2090004, -0.97666746, 0.049392328, 0.014352992, -0.053565994, -0.9984612, -0.6080085, 0.7622266, -9.5)
+use_collision = true
+radius = 1.0
+height = 33.3125
+material = ExtResource("13_y5iy3")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D3"]
+operation = 2
+use_collision = true
+radius = 0.9
+height = 33.3125
+material = ExtResource("13_y5iy3")
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -5.9604645e-08, 1, 0, -1, -5.9604645e-08, 0, 13, -9)
+light_energy = 8.2
+shadow_enabled = true
+spot_range = 74.0
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -9, -9)
+size = Vector3(22, 20, 20)
+box_projection = true
+interior = true
+enable_shadows = true
+ambient_color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+
+[node name="GravityFlipDevice" parent="." instance=ExtResource("18_67r7p")]
+transform = Transform3D(0.88737756, 0.3097992, 0.34144604, -0.30814216, 0.9494089, -0.06058851, -0.3429421, -0.05144897, 0.9379464, 0.4678707, -15.785935, -11.134243)
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="GravityFlipDevice" node_paths=PackedStringArray("activated")]
+script = ExtResource("3_laywf")
+activated = [NodePath("../../AnimationPlayer/FPSC_AnimationActivatable"), NodePath("../../DoorGeneric2"), NodePath("../../FPSC_VoicelineActivatable3")]
+FireOnExitAtAll = false
+trigger_once = true
+interact_with = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GravityFlipDevice/FPSC_TriggerRelay"]
+shape = SubResource("BoxShape3D_wf5w3")
+
+[node name="Animsign" parent="." instance=ExtResource("24_hpv0p")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.5067472, 1.1580315, -0.58064425)
+animsign_number = "03"
+animsign_max = "25"
+course = "TESTING COURSE G"
+hazard_list = "Gravity Inversion Device"

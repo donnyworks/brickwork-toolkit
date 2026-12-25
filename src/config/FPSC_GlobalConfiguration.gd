@@ -273,10 +273,11 @@ func cmd_creatwep(args):
 		else:
 			target = args[2]
 		if len(args) < 2:
-			pass
+			return
 		else:
 			if not BWTK_Coordinator.sv_cheats == 1:
 				BWTK_Coordinator.SendMessageToClient(BWTK_Coordinator.BMSG_SEND_CONSOLE_MSG,"You do not have sufficient authority to do that.",target)
+				return
 			var thing = load(args[1]).instantiate()
 			thing.position = BWTK_Coordinator.get_node("SV_Level").get_node(str(target)).position
 			BWTK_Coordinator.get_node("SV_Level").add_child(thing)

@@ -1,0 +1,458 @@
+[gd_scene load_steps=7 format=3 uid="uid://u3npj75ikwqq"]
+
+[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="1_1j6xr"]
+[ext_resource type="PackedScene" uid="uid://cv1ftk2wf4uy" path="res://instances/atc_redux/catwalk/catwalk_straightseg.tscn" id="1_aqtxg"]
+[ext_resource type="PackedScene" uid="uid://d10wlu0y5f7ik" path="res://instances/atc_redux/catwalk/catwalk_bendseg.tscn" id="2_1j6xr"]
+[ext_resource type="PackedScene" uid="uid://dwp7cfwx5p4nn" path="res://instances/atc_redux/catwalk/catwalk_pathcap.tscn" id="3_uvmmt"]
+[ext_resource type="PackedScene" uid="uid://h0dwcu7bvpcd" path="res://instances/atc_redux/catwalk/catwalk_stairs.tscn" id="4_uvmmt"]
+[ext_resource type="Material" uid="uid://btr3b4hyemngo" path="res://materials/catwalk_metal.tres" id="6_phtdb"]
+
+[node name="StyletestBts" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_1j6xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CatwalkStraightseg" parent="." instance=ExtResource("1_aqtxg")]
+
+[node name="CatwalkStraightseg3" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -2)
+
+[node name="CatwalkStraightseg24" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 3, -2)
+
+[node name="CatwalkStraightseg28" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 4, 3, -2)
+
+[node name="CatwalkStraightseg33" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-2.1855695e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855695e-07, 4, 3, -10)
+
+[node name="CatwalkStraightseg37" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-0.99999994, 0, -2.9802322e-07, 0, 1, 0, 2.9802322e-07, 0, -0.99999994, -4, 5, -10)
+
+[node name="CatwalkStraightseg41" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(3.4173456e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 3.4173456e-07, -4, 6, -2)
+
+[node name="CatwalkStraightseg14" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+
+[node name="CatwalkStraightseg73" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 26)
+
+[node name="CatwalkStraightseg83" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, -3, 18)
+
+[node name="CatwalkStraightseg89" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, -4, -3, 6)
+
+[node name="CatwalkStraightseg75" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 26)
+
+[node name="CatwalkStraightseg79" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 18)
+
+[node name="CatwalkStraightseg15" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0, 16)
+
+[node name="CatwalkStraightseg2" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="CatwalkStraightseg8" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="CatwalkStraightseg10" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="CatwalkStraightseg11" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="CatwalkStraightseg12" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
+[node name="CatwalkStraightseg21" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
+
+[node name="CatwalkStraightseg22" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 4)
+
+[node name="CatwalkStraightseg30" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 2)
+
+[node name="CatwalkStraightseg63" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, -0.8660254, 0, 0.8660254, 0.49999997, 0, 8.55, 4.75)
+
+[node name="CatwalkStraightseg64" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 7, 9)
+
+[node name="CatwalkStraightseg65" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 10)
+
+[node name="CatwalkStraightseg66" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 12)
+
+[node name="CatwalkStraightseg67" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 14)
+
+[node name="CatwalkStraightseg68" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 16)
+
+[node name="CatwalkStraightseg69" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 18)
+
+[node name="CatwalkStraightseg70" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 20)
+
+[node name="CatwalkStraightseg71" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 22)
+
+[node name="CatwalkStraightseg72" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
+
+[node name="CatwalkStraightseg80" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, -1, 18)
+
+[node name="CatwalkStraightseg81" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -2, 18)
+
+[node name="CatwalkStraightseg105" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -8, 12)
+
+[node name="CatwalkStraightseg106" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -7, 14)
+
+[node name="CatwalkStraightseg107" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -6, 16)
+
+[node name="CatwalkStraightseg109" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -5, 20)
+
+[node name="CatwalkStraightseg110" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -4, 22)
+
+[node name="CatwalkStraightseg115" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, -3, 38)
+
+[node name="CatwalkStraightseg119" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2, 36)
+
+[node name="CatwalkStraightseg120" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -1, 34)
+
+[node name="CatwalkStraightseg121" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 32)
+
+[node name="CatwalkStraightseg124" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 30)
+
+[node name="CatwalkStraightseg125" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 28)
+
+[node name="CatwalkStraightseg126" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, 26)
+
+[node name="CatwalkStraightseg127" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 24)
+
+[node name="CatwalkStraightseg128" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5, 22)
+
+[node name="CatwalkStraightseg129" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6, 20)
+
+[node name="CatwalkStraightseg130" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7, 18)
+
+[node name="CatwalkStraightseg131" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, 16)
+
+[node name="CatwalkStraightseg133" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 9, 14)
+
+[node name="CatwalkStraightseg134" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 10, 14)
+
+[node name="CatwalkStraightseg135" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 11, 14)
+
+[node name="CatwalkStraightseg137" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 11, 12)
+
+[node name="CatwalkStraightseg138" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 10, 10)
+
+[node name="CatwalkStraightseg139" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 9, 8)
+
+[node name="CatwalkStraightseg140" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 8, 6)
+
+[node name="CatwalkStraightseg141" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 7, 4)
+
+[node name="CatwalkStraightseg82" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, -3, 18)
+
+[node name="CatwalkStraightseg17" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="CatwalkStraightseg23" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3, 0)
+
+[node name="CatwalkStraightseg25" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 3, -2)
+
+[node name="CatwalkStraightseg26" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3, -2)
+
+[node name="CatwalkStraightseg42" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 6, -2)
+
+[node name="CatwalkStraightseg43" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 6, -2)
+
+[node name="CatwalkStraightseg143" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 7, 2)
+
+[node name="CatwalkStraightseg144" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 7, 2)
+
+[node name="CatwalkStraightseg145" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 7, 2)
+
+[node name="CatwalkStraightseg146" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 7, 2)
+
+[node name="CatwalkStraightseg" parent="CatwalkStraightseg146" instance=ExtResource("3_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="CatwalkStraightseg57" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(3.4173456e-07, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 3.4173456e-07, -4, 10, -2)
+
+[node name="CatwalkStraightseg59" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-2.5431177e-07, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -2.5431177e-07, 0, 10, -2)
+
+[node name="CatwalkStraightseg58" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 10, -2)
+
+[node name="CatwalkStraightseg60" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 10, 0)
+
+[node name="CatwalkStraightseg61" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 10, 2)
+
+[node name="CatwalkStraightseg62" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 10, 4)
+
+[node name="CatwalkStraightseg44" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 6, -2)
+
+[node name="CatwalkStraightseg27" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 3, -2)
+
+[node name="CatwalkStraightseg29" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, 4, 3, -4)
+
+[node name="CatwalkStraightseg31" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, 4, 3, -6)
+
+[node name="CatwalkStraightseg32" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, 4, 3, -8)
+
+[node name="CatwalkStraightseg45" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 4, 6, -2)
+
+[node name="CatwalkStraightseg46" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-2.1855695e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855695e-07, 4, 6, -10)
+
+[node name="CatwalkStraightseg47" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, 4, 6, -4)
+
+[node name="CatwalkStraightseg48" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, 4, 6, -6)
+
+[node name="CatwalkStraightseg49" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, 4, 6, -8)
+
+[node name="CatwalkStraightseg38" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, -4, 5, -8)
+
+[node name="CatwalkStraightseg39" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, -4, 5, -6)
+
+[node name="CatwalkStraightseg35" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1.6093648e-07, 0, 1, 0, 1, 0, -1, 0, -1.6093648e-07, 0, 3, -10)
+
+[node name="CatwalkStraightseg36" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1.6093648e-07, 0, 1, 0, 1, 0, -1, 0, -1.6093648e-07, -2, 4, -10)
+
+[node name="CatwalkStraightseg55" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1.6093648e-07, 0, 1, 0, 1, 0, -1, 0, -1.6093648e-07, -2, 7, -10)
+
+[node name="CatwalkStraightseg40" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -2.0464788e-07, 0, 1, 0, 2.0464788e-07, 0, -1, -4, 5, -4)
+
+[node name="CatwalkStraightseg52" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -2.0464788e-07, 0, 1, 0, 2.0464788e-07, 0, -1, -4, 8, -6)
+
+[node name="CatwalkStraightseg56" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, -2.0464788e-07, 0, 1, 0, 2.0464788e-07, 0, -1, -4, 9, -4)
+
+[node name="CatwalkStraightseg34" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(7.351371e-08, 0, -1, 0, 1, 0, 1, 0, 7.351371e-08, 2, 3, -10)
+
+[node name="CatwalkStraightseg50" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-0.99999994, 0, -2.9802322e-07, 0, 1, 0, 2.9802322e-07, 0, -0.99999994, -4, 8, -10)
+
+[node name="CatwalkStraightseg51" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -1, -4, 8, -8)
+
+[node name="CatwalkStraightseg53" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1.6093648e-07, 0, 1, 0, 1, 0, -1, 0, -1.6093648e-07, 0, 6, -10)
+
+[node name="CatwalkStraightseg54" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(7.351371e-08, 0, -1, 0, 1, 0, 1, 0, 7.351371e-08, 2, 6, -10)
+
+[node name="CatwalkStraightseg18" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 12)
+
+[node name="CatwalkStraightseg20" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 10)
+
+[node name="CatwalkStraightseg19" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 14)
+
+[node name="CatwalkStraightseg84" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -3, 16)
+
+[node name="CatwalkStraightseg85" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -3, 14)
+
+[node name="CatwalkStraightseg86" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -3, 12)
+
+[node name="CatwalkStraightseg87" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -3, 10)
+
+[node name="CatwalkStraightseg88" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -3, 8)
+
+[node name="CatwalkStraightseg90" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1.9106855e-15, 1, -4.371139e-08, 4.371139e-08, -4.371139e-08, -1, -1, 0, -4.371139e-08, -3, -4, 6)
+
+[node name="CatwalkStraightseg91" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, 3, -4, 6)
+
+[node name="CatwalkStraightseg92" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, -3, 6)
+
+[node name="CatwalkStraightseg95" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, -4, 4)
+
+[node name="CatwalkStraightseg97" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, -5, 2)
+
+[node name="CatwalkStraightseg98" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, -6, 2)
+
+[node name="CatwalkStraightseg99" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, -7, 2)
+
+[node name="CatwalkStraightseg101" parent="." instance=ExtResource("4_uvmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 4)
+
+[node name="CatwalkStraightseg94" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -3, 6)
+
+[node name="CatwalkStraightseg114" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0, -3, 38)
+
+[node name="CatwalkStraightseg116" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, 4, -2, 38)
+
+[node name="CatwalkStraightseg132" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, 4, 9, 14)
+
+[node name="CatwalkStraightseg136" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(8.7422784e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 8.7422784e-08, -4, 12, 14)
+
+[node name="CatwalkStraightseg142" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-1.0000001, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, -1.0000001, -4, 7, 2)
+
+[node name="CatwalkStraightseg96" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, 8, -4, 2)
+
+[node name="CatwalkStraightseg100" parent="." instance=ExtResource("2_1j6xr")]
+transform = Transform3D(-1, 0, -1.3909066e-08, 0, 1, 0, 1.3909066e-08, 0, -1, 0, -7, 2)
+
+[node name="CatwalkStraightseg93" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, -3, 6)
+
+[node name="CatwalkStraightseg102" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0, 0, 0, 1, -0.89, -9, 6)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CatwalkStraightseg102"]
+transform = Transform3D(1, -1.7758364e-09, 1.0133829e-08, -1.7758364e-09, 0.9404128, 0.34003487, -1.0133829e-08, -0.34003487, 0.9404128, 0.52062225, 0.88634, 0)
+size = Vector3(0.5, 0.5, 0.5)
+material = ExtResource("6_phtdb")
+
+[node name="CatwalkStraightseg103" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 8)
+
+[node name="CatwalkStraightseg104" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 10)
+
+[node name="CatwalkStraightseg108" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 18)
+
+[node name="CatwalkStraightseg111" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 24)
+
+[node name="CatwalkStraightseg112" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 26)
+
+[node name="CatwalkStraightseg113" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 28)
+
+[node name="CatwalkStraightseg117" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 30)
+
+[node name="CatwalkStraightseg118" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 32)
+
+[node name="CatwalkStraightseg122" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 34)
+
+[node name="CatwalkStraightseg123" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 36)
+
+[node name="CatwalkStraightseg16" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 16)
+
+[node name="CatwalkStraightseg74" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 26)
+
+[node name="CatwalkStraightseg76" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 24)
+
+[node name="CatwalkStraightseg77" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 22)
+
+[node name="CatwalkStraightseg78" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 20)
+
+[node name="CatwalkStraightseg9" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1, 7)
+
+[node name="CatwalkStraightseg7" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, -0.51205355, 3.9061952)
+
+[node name="CatwalkStraightseg4" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 2, 0, -2)
+
+[node name="CatwalkStraightseg5" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 4, 0, -2)
+
+[node name="CatwalkStraightseg13" parent="." instance=ExtResource("3_uvmmt")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 8, 0, -2)
+
+[node name="CatwalkStraightseg6" parent="." instance=ExtResource("1_aqtxg")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 6, 0, -2)

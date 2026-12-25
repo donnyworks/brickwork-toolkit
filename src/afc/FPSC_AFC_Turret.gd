@@ -3,11 +3,13 @@ extends RigidBody3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	queue_free()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	return
 	var player_found = false
 	$ShapeCast3D.force_shapecast_update()
 	for i in range($ShapeCast3D.get_collision_count()):

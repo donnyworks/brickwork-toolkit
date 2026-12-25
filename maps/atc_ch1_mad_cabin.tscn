@@ -1,0 +1,1779 @@
+[gd_scene load_steps=103 format=3 uid="uid://228qekwqvhkg"]
+
+[ext_resource type="Texture2D" uid="uid://dvt56pplj6tyx" path="res://textures/hud/nofired_surface.png" id="2_1tdwt"]
+[ext_resource type="AudioStream" uid="uid://cnxr3d8mlbayp" path="res://sound/player/death.wav" id="6_1k2gh"]
+[ext_resource type="Script" uid="uid://rak8vmaeqnag" path="res://src/base/skybox/FPSC_ViewTexture.gd" id="8_cbp1j"]
+[ext_resource type="Material" uid="uid://cicgvwnya8yp7" path="res://resources/legacy_gray.tres" id="10_uu3gl"]
+[ext_resource type="Script" uid="uid://ckyi0gdrrolk1" path="res://src/base/skybox/FPSC_SkyboxCamera.gd" id="11_e102f"]
+[ext_resource type="PackedScene" uid="uid://cm04rqdktssx2" path="res://instances/stellaoctangula.tscn" id="12_tbkj0"]
+[ext_resource type="Script" uid="uid://bxrwaxtx06m0r" path="res://src/base/activatables/world/doers/FPSC_ActivatableTeleportNode3D.gd" id="13_5m000"]
+[ext_resource type="Script" uid="uid://l3j5m0d3m6rj" path="res://src/base/triggers/FPSC_TriggerCatapult.gd" id="13_fttoj"]
+[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="14_8pphu"]
+[ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="15_jkjr5"]
+[ext_resource type="Script" uid="uid://cfqhdd8f1sq3h" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableSpriteTextureModifier.gd" id="16_q8nh1"]
+[ext_resource type="Texture2D" uid="uid://c5blavtcsjokf" path="res://textures/hud/nofired_nosurface_onecolor.png" id="17_7fmev"]
+[ext_resource type="AudioStream" uid="uid://d2bb5kq8lldrc" path="res://sound/sfx-historyhall/156507__primeval_polypod__door_open_close.wav" id="17_8a67r"]
+[ext_resource type="AudioStream" uid="uid://b54hxc0j2l2tq" path="res://sound/sfx-historyhall/156509__primeval_polypod__pneumatic_door.wav" id="18_26rbh"]
+[ext_resource type="Script" uid="uid://d25myaapjjml7" path="res://src/base/activatables/player/FPSC_ActivatableModifyPlayerSpeed.gd" id="18_bskth"]
+[ext_resource type="Script" uid="uid://cgae4dmf6xfos" path="res://src/base/activatables/logic/FPSC_ActivatableRelay.gd" id="19_50tcn"]
+[ext_resource type="PackedScene" uid="uid://dqpwvm8yucyhg" path="res://instances/atc_redux/doorframe_generic.tscn" id="20_j5pan"]
+[ext_resource type="PackedScene" uid="uid://fxh86cghndcl" path="res://instances/atc_redux/door_generic.tscn" id="21_yqe22"]
+[ext_resource type="PackedScene" uid="uid://b8qn3k737kmjr" path="res://instances/historyhall/lightbox.tscn" id="22_txlt1"]
+[ext_resource type="Material" uid="uid://jkitusgn1256" path="res://resources/portals_wall_001a.tres" id="23_i3ro1"]
+[ext_resource type="PackedScene" uid="uid://bgm0wme3fi7r5" path="res://instances/atc_redux/doorframe_punchout.tscn" id="24_52byw"]
+[ext_resource type="PackedScene" uid="uid://b782fk7gfdpt" path="res://instances/atc_redux/animsign.tscn" id="25_34xyn"]
+[ext_resource type="AudioStream" uid="uid://bubark0oh2cj1" path="res://sound/vo/autoannouncer/madcabin/MadCabin.Intro.wav" id="25_m386q"]
+[ext_resource type="Script" uid="uid://b70bv7so81x5e" path="res://src/atc/ATC_ForceDoorCloseActivatable.gd" id="26_ucybc"]
+[ext_resource type="Script" uid="uid://whqnccb8m4hc" path="res://src/base/activatables/audio/FPSC_ActivatablePlayVoiceline.gd" id="29_52p1p"]
+[ext_resource type="AudioStream" uid="uid://caacrso51c3t6" path="res://sound/vo/announcer/devtest2.portalgun.wav" id="30_v84g1"]
+[ext_resource type="Script" uid="uid://cl24feu0pgy8f" path="res://src/base/FPSC_MultiStreamPlayerWrangler.gd" id="31_f573e"]
+[ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="33_uxhir"]
+[ext_resource type="Material" uid="uid://y4xumrrl63nx" path="res://resources/noportals_floor_001a.tres" id="34_lbiue"]
+[ext_resource type="Material" uid="uid://bra0m5n6usx13" path="res://resources/portals_floor_001a.tres" id="35_bmji4"]
+[ext_resource type="Material" uid="uid://cm3ft2iqsidq" path="res://resources/noportals_ceiling_001a.tres" id="36_v77mv"]
+[ext_resource type="Material" uid="uid://frojdnuus8gv" path="res://resources/portals_ceiling_001a.tres" id="37_ho154"]
+[ext_resource type="Material" uid="uid://wegbxiyv0e2b" path="res://resources/noportals_wall_001a.tres" id="38_82nve"]
+[ext_resource type="Script" uid="uid://dd5j3m0ylh3c5" path="res://src/base/activatables/world/doers/FPSC_ActivatableChangeVisibilityRegions.gd" id="39_t4y2d"]
+[ext_resource type="PackedScene" uid="uid://wnassxy1uddl" path="res://instances/atc_redux/lightbox_atc.tscn" id="40_j5bdw"]
+[ext_resource type="Script" uid="uid://bks6dpsmk0aep" path="res://src/base/activatables/world/doers/FPSC_ActivatableUnfreezePhysicsBody.gd" id="40_k1ul0"]
+[ext_resource type="PackedScene" uid="uid://dgapj2nltlm7d" path="res://instances/atc_redux/lightbox_atc_deactivated.tscn" id="41_jeytj"]
+[ext_resource type="Script" uid="uid://tqson2e0626t" path="res://src/base/conditionals/FPSC_BodyNameBeginsWithCaseCondition.gd" id="41_li8jl"]
+[ext_resource type="PackedScene" uid="uid://dqgw7j3kgnru5" path="res://instances/atc_redux/glasspanel_1x2.tscn" id="42_tued7"]
+[ext_resource type="Texture2D" uid="uid://b1rf2roi0kg3h" path="res://textures/atc/noportals_wall_001a.png" id="43_a1tvt"]
+[ext_resource type="Script" uid="uid://b4c6tlpkvw6tk" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableDoorForceStateChange.gd" id="44_4yshb"]
+[ext_resource type="PackedScene" uid="uid://dlpmd02hlsqik" path="res://instances/atc_redux/angriestcabin.tscn" id="44_jeytj"]
+[ext_resource type="PackedScene" uid="uid://cw5wd3ol5htbf" path="res://instances/atc_redux/prefab_box.tscn" id="45_xfgnh"]
+[ext_resource type="Script" uid="uid://cmfhvuspob06n" path="res://src/base/activatables/world/doers/FPSC_ActivatableCreateFromInstance.gd" id="46_0de7i"]
+[ext_resource type="Script" uid="uid://wx07wnk25blo" path="res://src/base/activatables/world/doers/FPSC_ActivatablePush.gd" id="47_u51xj"]
+[ext_resource type="PackedScene" uid="uid://bs12wj5sajtbh" path="res://instances/atc_redux/prop_button_floor.tscn" id="48_3r713"]
+[ext_resource type="Texture2D" uid="uid://d7l7ukkyywfk" path="res://textures/afc/sign_incomplete.png" id="49_w3phs"]
+[ext_resource type="Texture2D" uid="uid://b0e6bipfjqrfm" path="res://textures/afc/sign_complete.png" id="50_4sx63"]
+[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="50_ptaqy"]
+[ext_resource type="Script" uid="uid://bibdote7bt40k" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableToggleLightModulationColor.gd" id="51_2dacx"]
+[ext_resource type="PackedScene" uid="uid://b2n3wvnsn8kc8" path="res://instances/atc_redux/chamber_tallyhall.tscn" id="52_7trv8"]
+[ext_resource type="Texture2D" uid="uid://m4dbkv17xmm1" path="res://textures/afc/indicator_light.png" id="52_jd1n1"]
+[ext_resource type="Script" uid="uid://bqnrdvouphbtn" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableToggleModulationColor.gd" id="53_3ip7w"]
+[ext_resource type="Script" uid="uid://ciukayi2bbyxm" path="res://src/portal/weapons/FPSC_Portalgun.gd" id="54_5m000"]
+[ext_resource type="PackedScene" uid="uid://b6lemoo8ic8o2" path="res://instances/portal/PortalInstance.tscn" id="54_tvfks"]
+[ext_resource type="PackedScene" path="res://instances/portal/weapon_portalgun_damaged.tscn" id="55_4tn3r"]
+
+[sub_resource type="Shader" id="Shader_wta8l"]
+code = "shader_type spatial;
+render_mode unshaded, depth_draw_opaque, cull_back;
+
+uniform sampler2D TEXTURE;
+
+void fragment() {
+	vec4 vtex = texture(TEXTURE, SCREEN_UV);
+	ALBEDO = vtex.rgb;
+}
+void light() {
+    // By leaving this empty or forcing transmission, 
+    // you can control how it blocks light.
+    // However, for a Skybox, the better approach is usually:
+}"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1jy7q"]
+viewport_path = NodePath("Skybox/ViewTexture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ay20"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_wta8l")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_1jy7q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61otx"]
+albedo_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ah5jf"]
+
+[sub_resource type="Sky" id="Sky_di4mo"]
+sky_material = SubResource("ProceduralSkyMaterial_ah5jf")
+
+[sub_resource type="Environment" id="Environment_di4mo"]
+background_mode = 1
+sky = SubResource("Sky_di4mo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_51cni"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uosoa"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ykl15"]
+albedo_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4njpr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jw64"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_33lnw"]
+albedo_color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xia72"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l25e6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjows"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s56tp"]
+size = Vector3(5, 4, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ks40w"]
+size = Vector3(5, 4, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4sw38"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iqxbn"]
+size = Vector3(0.18164063, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffl44"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xe86"]
+size = Vector3(0.40863037, 2.1347046, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xe86"]
+albedo_texture = ExtResource("43_a1tvt")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_offset = Vector3(0, 0.5, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7kcxk"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffl44"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="Shader" id="Shader_ptaqy"]
+code = "shader_type spatial;
+render_mode unshaded;
+
+uniform sampler2D TEXTURE : source_color, filter_linear_mipmap;
+
+void fragment() {
+	vec4 vtex = texture(TEXTURE, SCREEN_UV);
+	
+	ALBEDO = vtex.rgb;
+}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_m386q"]
+viewport_path = NodePath("Portal1Texture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8a67r"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ptaqy")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_m386q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eaanv"]
+albedo_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mgso6"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="Shader" id="Shader_30d18"]
+code = "shader_type spatial;
+render_mode unshaded;
+
+uniform sampler2D TEXTURE : source_color, filter_linear_mipmap;
+
+void fragment() {
+	vec4 vtex = texture(TEXTURE, SCREEN_UV);
+	
+	ALBEDO = vtex.rgb;
+}
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rhjfd"]
+viewport_path = NodePath("Portal1Texture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jymnc"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_30d18")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_rhjfd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jeytj"]
+size = Vector3(0.4086914, 0.3326416, 1.3391571)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jeytj"]
+viewport_path = NodePath("Portal1Texture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5m000"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ptaqy")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_jeytj")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_40ngb"]
+viewport_path = NodePath("Portal1Texture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j5bdw"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ptaqy")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_40ngb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hvud1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kbhtp"]
+albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ahmrn"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_a6lye"]
+resource_name = "psm"
+script/source = "@tool
+extends Node3D
+
+@export var mouth_shape = \"|\"
+@export var eye_shape = \":\"
+@export var mouth_angle = -79.7
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$Label3D2.text = eye_shape
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$Label3D.rotation_degrees.z = mouth_angle
+	$Label3D.text = mouth_shape
+	if randi_range(0,500) == 500:
+		$Label3D2.text = \">\"
+		await get_tree().create_timer(randf_range(0.1,0.5)).timeout
+		$Label3D2.text = eye_shape
+	else:
+		$Label3D2.text = eye_shape if $Label3D2.text != \">\" else \">\"
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xjyo5"]
+albedo_color = Color(0.26870364, 0.6795965, 0.86049503, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hqtel"]
+material = SubResource("StandardMaterial3D_xjyo5")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1i1ht"]
+viewport_path = NodePath("Portal1Texture")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qmehg"]
+resource_local_to_scene = true
+render_priority = 0
+shader = SubResource("Shader_ptaqy")
+shader_parameter/TEXTURE = SubResource("ViewportTexture_1i1ht")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(30, 1, 30)
+material = ExtResource("10_uu3gl")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0.5, 0.5)
+use_collision = true
+size = Vector3(2, 2, 31)
+material = ExtResource("10_uu3gl")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, 0.5)
+use_collision = true
+size = Vector3(2, 2, 31)
+material = ExtResource("10_uu3gl")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.49999997, 0.5, 15.5)
+use_collision = true
+size = Vector3(2, 2, 31)
+material = ExtResource("10_uu3gl")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.774895e-08, 0.5, -15.5)
+use_collision = true
+size = Vector3(2, 2, 32)
+material = ExtResource("10_uu3gl")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGBox3D18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.7748976e-08)
+operation = 2
+use_collision = true
+size = Vector3(2, 2, 4)
+material = ExtResource("10_uu3gl")
+
+[node name="Skysurf" type="Node3D" parent="."]
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0, 4.5, 16)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_8ay20")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0.5)
+cast_shadow = 0
+size = Vector3(32, 1, 33)
+material = SubResource("ShaderMaterial_8ay20")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.5, 0)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_8ay20")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 4.5, 0)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_8ay20")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Skysurf"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0, 4.5, -16)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6, 32)
+material = SubResource("ShaderMaterial_8ay20")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Skysurf/CSGBox3D9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+cast_shadow = 0
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 4)
+material = SubResource("ShaderMaterial_8ay20")
+
+[node name="Skybox" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -21, 0)
+use_collision = true
+size = Vector3(30, 1, 30)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -3.377389, -18.5, -2.8297176)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(-0.49999994, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.49999994, 2.622611, -18.5, -3.8297176)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(-0.947088, -0.056569424, -0.31594935, -0.10090793, 0.98691285, 0.12577866, 0.3046994, 0.15100533, -0.9404018, 4.3798647, -19.5, -1.2617877)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(-0.7374214, -0.15905917, 0.6564373, -0.10090793, 0.9869128, 0.12577866, -0.6678526, 0.02651209, -0.743821, 3.3798647, -19.5, 1.7382123)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0.20966664, -0.102489725, 0.9723866, -0.10090794, 0.9869129, 0.12577869, -0.97255206, -0.12449327, 0.19658095, 0.3798647, -19.5, 2.7382123)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0.8359549, 0.015558846, 0.5485774, -0.10090795, 0.986913, 0.1257787, -0.53944147, -0.16050123, 0.82658494, -2.6201353, -19.5, 0.73821235)
+use_collision = true
+size = Vector3(2, 4, 3.6899414)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -0.72235966, -19.5, -3.8297176)
+use_collision = true
+size = Vector3(2, 2, 3)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Skybox"]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, 0.3645543, -18.26026, -3.6807003)
+use_collision = true
+size = Vector3(0.5576782, 2, 0.34375)
+material = SubResource("StandardMaterial3D_61otx")
+
+[node name="SkyCameraPivot" type="Node3D" parent="Skybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="ViewTexture" type="SubViewport" parent="Skybox"]
+size = Vector2i(1240, 601)
+script = ExtResource("8_cbp1j")
+
+[node name="Camera3D" type="Camera3D" parent="Skybox/ViewTexture" node_paths=PackedStringArray("CameraOrigin")]
+transform = Transform3D(0.9278487, -0.1394353, 0.3459074, 0, 0.9274808, 0.37386775, -0.3729531, -0.34689313, 0.8605632, 0.048821986, 38.12783, -2.1469097)
+fov = 70.01
+script = ExtResource("11_e102f")
+CameraOrigin = NodePath("../../SkyCameraPivot")
+
+[node name="octangula" parent="Skybox" instance=ExtResource("12_tbkj0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -19.159977, -0.7589184)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_di4mo")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." groups=["lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09610009, 3.7592738, 0.3487954)
+shadow_enabled = true
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1, 1, 0)
+text = "Physics testing area!
+RULES:
+Work safe
+Work smart
+(Your future depends on it)
+And have fun!!!1!!1"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." groups=["lights"]]
+transform = Transform3D(-0.70710677, -1.4594538e-07, 0.70710677, 0.6123725, 0.49999997, 0.6123726, -0.35355347, 0.86602545, -0.35355327, 0, 0, 0)
+shadow_enabled = true
+
+[node name="RigidBox" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="RigidBox"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBox"]
+shape = SubResource("BoxShape3D_51cni")
+
+[node name="FPSC_TriggerCatapult" type="Area3D" parent="." node_paths=PackedStringArray("destination")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+script = ExtResource("13_fttoj")
+destination = NodePath("../Marker3D")
+metadata/_custom_type_script = "uid://l3j5m0d3m6rj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerCatapult"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+shape = SubResource("BoxShape3D_uosoa")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="FPSC_TriggerCatapult"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+size = Vector3(2, 1, 1)
+material = SubResource("StandardMaterial3D_ykl15")
+
+[node name="Marker3D" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="Marker3D" node_paths=PackedStringArray("activated")]
+script = ExtResource("14_8pphu")
+activated = [NodePath("FPSC_SoundPlayerActivatable"), NodePath("FPSC_TextureChangeActivatable")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="Marker3D/FPSC_TriggerRelay" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("15_jkjr5")
+stream_player = NodePath("../../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="FPSC_TextureChangeActivatable" type="Node" parent="Marker3D/FPSC_TriggerRelay" node_paths=PackedStringArray("sprite")]
+script = ExtResource("16_q8nh1")
+sprite = NodePath("../../Sprite3D")
+texture_b = ExtResource("2_1tdwt")
+metadata/_custom_type_script = "uid://cfqhdd8f1sq3h"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Marker3D/FPSC_TriggerRelay"]
+shape = SubResource("BoxShape3D_4njpr")
+
+[node name="Sprite3D" type="Sprite3D" parent="Marker3D"]
+billboard = 1
+texture = ExtResource("17_7fmev")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Marker3D"]
+
+[node name="FPSC_PlayerPropertiesActivatable" type="Node" parent="."]
+script = ExtResource("18_bskth")
+chapter_title = "Devtest2.title"
+chapter_subtext = "Devtest2.subtext"
+metadata/_custom_type_script = "uid://d25myaapjjml7"
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="." node_paths=PackedStringArray("activated")]
+script = ExtResource("14_8pphu")
+activated = [NodePath("../FPSC_PlayerPropertiesActivatable")]
+trigger_once = true
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
+shape = SubResource("BoxShape3D_7jw64")
+
+[node name="postportal_geom" type="Node3D" parent="."]
+
+[node name="FPSC_RelayActivatable" type="Node" parent="postportal_geom" node_paths=PackedStringArray("activatables")]
+script = ExtResource("19_50tcn")
+activatables = [NodePath("../FPSC_VoicelineActivatable"), NodePath("../def_brush/steal_wires/FPSC_DoorActivatable"), NodePath("FPSC_TeleportActivatable")]
+metadata/_custom_type_script = "uid://cgae4dmf6xfos"
+
+[node name="FPSC_TeleportActivatable" type="Node" parent="postportal_geom/FPSC_RelayActivatable" node_paths=PackedStringArray("destination", "target")]
+script = ExtResource("13_5m000")
+destination = NodePath("../../Marker3D")
+target = NodePath("../../../RigidBody3D")
+metadata/_custom_type_script = "uid://bxrwaxtx06m0r"
+
+[node name="door_ch0_entry" parent="postportal_geom" instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.482, -31.5)
+
+[node name="DoorGeneric" parent="postportal_geom/door_ch0_entry" instance=ExtResource("21_yqe22")]
+
+[node name="CSGBox3D24" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3077044, -33)
+
+[node name="CSGBox3D25" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3077044, -36)
+
+[node name="CSGBox3D26" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3077044, -39)
+
+[node name="CSGBox3D27" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 5.3077044, -33)
+
+[node name="CSGBox3D28" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 5.3077044, -36)
+
+[node name="CSGBox3D29" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 5.3077044, -39)
+
+[node name="CSGBox3D30" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 5.3077044, -33)
+
+[node name="CSGBox3D31" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 5.3077044, -36)
+
+[node name="CSGBox3D32" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 5.3077044, -39)
+
+[node name="CSGBox3D33" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3.3077044, -54)
+
+[node name="CSGBox3D34" parent="postportal_geom" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3.3077044, -51)
+
+[node name="door_ch0_p1" parent="postportal_geom" instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48199987, -40.5)
+
+[node name="DoorGeneric" parent="postportal_geom/door_ch0_p1" instance=ExtResource("21_yqe22")]
+
+[node name="door_ch0_solve" parent="postportal_geom" instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48199987, -49.5)
+
+[node name="DoorGeneric" parent="postportal_geom/door_ch0_solve" instance=ExtResource("21_yqe22")]
+
+[node name="door_ch0_chamberlock" parent="postportal_geom" instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48624086, 0.48199987, -57.5)
+size = Vector3(9.657227, 6, 1)
+
+[node name="DoorGeneric" type="Node3D" parent="postportal_geom/door_ch0_chamberlock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004387021, -5.9604645e-08, 0.0008430481)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric" groups=["Non-Portalable"]]
+transform = Transform3D(0.93301636, 1.5728842e-08, 0.359834, 0.359834, -4.078344e-08, -0.93301636, 0, 1, -4.371139e-08, -0.7096333, 0, 0)
+use_collision = true
+radius = 1.75
+height = 0.25
+sides = 24
+material = SubResource("StandardMaterial3D_33lnw")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/CSGCylinder3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.742278e-08, 2.5)
+operation = 2
+size = Vector3(7, 3, 1)
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/CSGCylinder3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 0, -0.5)
+operation = 2
+size = Vector3(2, 4, 1)
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/CSGCylinder3D"]
+operation = 2
+radius = 0.35
+sides = 24
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+use_collision = true
+radius = 1.75
+height = 0.25
+sides = 24
+material = SubResource("StandardMaterial3D_l25e6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.742278e-08, 2.5)
+operation = 2
+size = Vector3(7, 3, 1)
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/CSGCylinder3D2"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 0, -0.5)
+operation = 2
+size = Vector3(2, 4, 1)
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/CSGCylinder3D2"]
+operation = 2
+radius = 0.35
+sides = 24
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="spinroot" type="Node3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric"]
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/spinroot" groups=["Non-Portalable"]]
+transform = Transform3D(0.9999763, 0.0018191162, 0.0066249967, 0.0066301823, -0.0028014956, -0.999974, -0.001800498, 0.99999404, -0.0028134973, -0.79840577, -0.027890384, 0.0015563965)
+use_collision = true
+radius = 0.35
+height = 0.15
+sides = 24
+material = SubResource("StandardMaterial3D_l25e6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/spinroot/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1, 0, -0.5)
+operation = 2
+size = Vector3(2, 2, 1)
+material = SubResource("StandardMaterial3D_hjows")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/spinroot" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.0015545785)
+use_collision = true
+radius = 0.35
+height = 0.15
+sides = 24
+material = SubResource("StandardMaterial3D_33lnw")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric/spinroot/CSGCylinder3D4"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 0, -0.5)
+operation = 2
+size = Vector3(2, 2, 1)
+material = SubResource("StandardMaterial3D_xia72")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric"]
+stream = ExtResource("17_8a67r")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="postportal_geom/door_ch0_chamberlock/DoorGeneric"]
+stream = ExtResource("18_26rbh")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="postportal_geom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -40.5)
+use_collision = true
+size = Vector3(10, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="DoorframeGeneric" parent="postportal_geom/CSGBox3D15" instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0180001, 0)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="postportal_geom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -49.5)
+use_collision = true
+size = Vector3(10, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="DoorframeGeneric" parent="postportal_geom/CSGBox3D16" instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0180001, 0)
+
+[node name="Animsign" parent="postportal_geom" instance=ExtResource("25_34xyn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.982724, 2.5, -33.5)
+animsign_number = "0G"
+animsign_max = "1"
+course = "GEOMETRY"
+hazard_list = "GEOMETRY
+GEOMETRY
+GEOMETRY
+GEOMETRY"
+
+[node name="open_chamber_door" type="Area3D" parent="postportal_geom" node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31433848, 0.58786756, -30.52658)
+script = ExtResource("14_8pphu")
+activated = [NodePath("../door_ch0_entry/DoorGeneric")]
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/open_chamber_door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.49999994, 0)
+shape = SubResource("BoxShape3D_s56tp")
+
+[node name="start_sign_dt2" type="Area3D" parent="postportal_geom" node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31433848, 0.58786756, -33.52658)
+script = ExtResource("14_8pphu")
+activated = [NodePath("../Animsign"), NodePath("FPSC_UnfreezeActivatable")]
+trigger_once = true
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/start_sign_dt2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.49999994, 0)
+shape = SubResource("BoxShape3D_s56tp")
+
+[node name="FPSC_UnfreezeActivatable" type="Node" parent="postportal_geom/start_sign_dt2" node_paths=PackedStringArray("prop")]
+script = ExtResource("40_k1ul0")
+prop = NodePath("../../../RigidBody3D")
+metadata/_custom_type_script = "uid://bks6dpsmk0aep"
+
+[node name="close_main_room_door_dt2" type="Area3D" parent="postportal_geom" node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31433848, 0.58786756, -42.52658)
+script = ExtResource("14_8pphu")
+activated = [NodePath("../door_ch0_p1/DoorGeneric"), NodePath("../FPSC_VoicelineActivatable2")]
+trigger_once = true
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/close_main_room_door_dt2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.49999994, 1)
+shape = SubResource("BoxShape3D_ks40w")
+
+[node name="close_test_chamber_door_dt2" type="Area3D" parent="postportal_geom" node_paths=PackedStringArray("activated")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31433848, 0.58786756, -51.52658)
+script = ExtResource("14_8pphu")
+activated = [NodePath("ATC_ActivatableForceCloseNewDoor")]
+interact_with = 1
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/close_test_chamber_door_dt2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.49999994, 1)
+shape = SubResource("BoxShape3D_ks40w")
+
+[node name="ATC_ActivatableForceCloseNewDoor" type="Node" parent="postportal_geom/close_test_chamber_door_dt2" node_paths=PackedStringArray("target_door")]
+script = ExtResource("26_ucybc")
+target_door = NodePath("../../door_ch0_solve/DoorGeneric")
+metadata/_custom_type_script = "uid://b70bv7so81x5e"
+
+[node name="FPSC_VoicelineActivatable" type="Node" parent="postportal_geom" node_paths=PackedStringArray("voiceline_player", "execute_after_playing")]
+script = ExtResource("29_52p1p")
+voiceline_player = NodePath("../FPSC_MultiStreamPlayerWrangler")
+character_voiceline = ExtResource("30_v84g1")
+localized_caption = "Announcer.Devtest2.Portalgun"
+execute_once = true
+execute_after_playing = NodePath("../door_ch0_p1/DoorGeneric")
+metadata/_custom_type_script = "uid://whqnccb8m4hc"
+
+[node name="FPSC_MultiStreamPlayerWrangler" type="Node" parent="postportal_geom" node_paths=PackedStringArray("players")]
+script = ExtResource("31_f573e")
+players = [NodePath("AudioStreamPlayer3D"), NodePath("AudioStreamPlayer3D2"), NodePath("AudioStreamPlayer3D3"), NodePath("AudioStreamPlayer3D4")]
+metadata/_custom_type_script = "uid://cl24feu0pgy8f"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.485798, 4, -33)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.514202, 4, -33)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.485798, 4, -39)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.514202, 4, -39)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="FPSC_VoicelineActivatable2" type="Node" parent="postportal_geom" node_paths=PackedStringArray("voiceline_player", "execute_after_playing")]
+script = ExtResource("29_52p1p")
+voiceline_player = NodePath("../FPSC_MultiStreamPlayerWrangler2")
+character_voiceline = ExtResource("25_m386q")
+localized_caption = "MadCabin.Intro"
+execute_once = true
+execute_after_playing = NodePath("../def_brush/dispenser_proto/deploy_box")
+metadata/_custom_type_script = "uid://whqnccb8m4hc"
+
+[node name="FPSC_MultiStreamPlayerWrangler2" type="Node" parent="postportal_geom" node_paths=PackedStringArray("players")]
+script = ExtResource("31_f573e")
+players = [NodePath("AudioStreamPlayer3D"), NodePath("AudioStreamPlayer3D2"), NodePath("AudioStreamPlayer3D3"), NodePath("AudioStreamPlayer3D4")]
+metadata/_custom_type_script = "uid://cl24feu0pgy8f"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.485798, 5, -42)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.514202, 5, -42)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.485798, 5, -48)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="postportal_geom/FPSC_MultiStreamPlayerWrangler2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.514202, 5, -48)
+stream = ExtResource("30_v84g1")
+volume_db = -12.427
+
+[node name="def_brush" type="Node3D" parent="postportal_geom"]
+
+[node name="steal_wires" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08669579, 9.705355, -37.05565)
+size = Vector3(1, 8, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="postportal_geom/def_brush/steal_wires"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, -0.35330608, -6, 0)
+size = Vector3(0.07330322, 5, 0.063964844)
+material = SubResource("StandardMaterial3D_4sw38")
+
+[node name="FPSC_DoorActivatable" type="Node" parent="postportal_geom/def_brush/steal_wires" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("33_uxhir")
+object_as_door = NodePath("..")
+time = 4.0
+stay_open = true
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -36)
+use_collision = true
+size = Vector3(10, 1, 8)
+material = ExtResource("35_bmji4")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="postportal_geom/def_brush" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -45)
+use_collision = true
+size = Vector3(10, 1, 10)
+material = ExtResource("34_lbiue")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -36.5)
+use_collision = true
+size = Vector3(10, 1, 9)
+material = ExtResource("37_ho154")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -45.5)
+use_collision = true
+size = Vector3(10, 1, 9)
+material = ExtResource("37_ho154")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, -31.5)
+use_collision = true
+size = Vector3(8, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="DoorframeGeneric4" parent="postportal_geom/def_brush/CSGBox3D8" instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -2.0180001, 0)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, -31.5)
+use_collision = true
+size = Vector3(2, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.5, -36.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="FPSC_VisibilityChangeActivatable" type="Node" parent="postportal_geom/def_brush" node_paths=PackedStringArray("node_a", "node_b")]
+script = ExtResource("39_t4y2d")
+node_a = NodePath("../CSGBox3D14")
+node_b = NodePath("../CSGBox3D18")
+metadata/_custom_type_script = "uid://dd5j3m0ylh3c5"
+
+[node name="FPSC_UnfreezeActivatable" type="Node" parent="postportal_geom/def_brush/FPSC_VisibilityChangeActivatable" node_paths=PackedStringArray("prop")]
+script = ExtResource("40_k1ul0")
+prop = NodePath("../../CSGBox3D18/RigidBody3D")
+metadata/_custom_type_script = "uid://bks6dpsmk0aep"
+
+[node name="FPSC_UnfreezeActivatable2" type="Node" parent="postportal_geom/def_brush/FPSC_VisibilityChangeActivatable" node_paths=PackedStringArray("prop")]
+script = ExtResource("40_k1ul0")
+prop = NodePath("../../CSGBox3D18/RigidBody3D2")
+metadata/_custom_type_script = "uid://bks6dpsmk0aep"
+
+[node name="FPSC_UnfreezeActivatable3" type="Node" parent="postportal_geom/def_brush/FPSC_VisibilityChangeActivatable" node_paths=PackedStringArray("prop")]
+script = ExtResource("40_k1ul0")
+prop = NodePath("../../CSGBox3D18/RigidBody3D3")
+metadata/_custom_type_script = "uid://bks6dpsmk0aep"
+
+[node name="FPSC_UnfreezeActivatable4" type="Node" parent="postportal_geom/def_brush/FPSC_VisibilityChangeActivatable" node_paths=PackedStringArray("prop")]
+script = ExtResource("40_k1ul0")
+prop = NodePath("../../CSGBox3D18/RigidBody3D4")
+metadata/_custom_type_script = "uid://bks6dpsmk0aep"
+
+[node name="FPSC_BodyNameBeginsWithCaseCondition" type="Node" parent="postportal_geom/def_brush"]
+script = ExtResource("41_li8jl")
+ideal_name_beginning = "box"
+metadata/_custom_type_script = "uid://tqson2e0626t"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, -47.5)
+stream = ExtResource("6_1k2gh")
+
+[node name="FPSC_SoundPlayerActivatable" type="Node" parent="postportal_geom/def_brush/AudioStreamPlayer3D" node_paths=PackedStringArray("stream_player")]
+script = ExtResource("15_jkjr5")
+stream_player = NodePath("..")
+metadata/_custom_type_script = "uid://dlktdrvwevbt1"
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="postportal_geom/def_brush" node_paths=PackedStringArray("activated", "logicalCondition")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.022934, 2.5, -47.5)
+script = ExtResource("14_8pphu")
+activated = [NodePath("../FPSC_VisibilityChangeActivatable"), NodePath("../FPSC_VisibilityChangeActivatable/FPSC_UnfreezeActivatable"), NodePath("../FPSC_VisibilityChangeActivatable/FPSC_UnfreezeActivatable2"), NodePath("../FPSC_VisibilityChangeActivatable/FPSC_UnfreezeActivatable3"), NodePath("../FPSC_VisibilityChangeActivatable/FPSC_UnfreezeActivatable4"), NodePath("../AudioStreamPlayer3D/FPSC_SoundPlayerActivatable")]
+logicalCondition = NodePath("../FPSC_BodyNameBeginsWithCaseCondition")
+trigger_once = true
+interact_with = 4
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/def_brush/FPSC_TriggerRelay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4091797, 0.05564475, -0.064250946)
+shape = SubResource("BoxShape3D_iqxbn")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.5, -45.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D14"]
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="glass_unbroken_1x2" parent="postportal_geom/def_brush/CSGBox3D14/CSGBox3D17" instance=ExtResource("42_tued7")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.3, 0, 0)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.5, -45.5)
+visible = false
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18"]
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="glass_unbroken_1x2" parent="postportal_geom/def_brush/CSGBox3D18/CSGBox3D17" instance=ExtResource("42_tued7")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.3, 0, 0)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18"]
+transform = Transform3D(0.9659258, 0.25, -0.0669873, -0.25881907, 0.9330128, -0.25000003, 0, 0.25881907, 0.96592593, 0.4906807, 0, -2)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="postportal_geom/def_brush/CSGBox3D18" groups=["Non-Pickup", "Non-Portalable"]]
+transform = Transform3D(0.9659258, 0.25, -0.0669873, -0.25881907, 0.9330128, -0.25000003, 0, 0.25881907, 0.96592593, 0.4906807, 0, -2)
+freeze = true
+linear_velocity = Vector3(10, 0, 0)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D"]
+transform = Transform3D(1, -1.4901161e-08, 0, 1.4901161e-08, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D/CSGBox3D22"]
+transform = Transform3D(0.9659259, -0.25881904, 1.1307286e-08, 0.25000006, 0.93301266, 0.25881913, -0.066987306, -0.24999999, 0.96592605, 0.5064812, 0.13108635, -0.035118103)
+operation = 2
+use_collision = true
+size = Vector3(1, 4, 3)
+material = ExtResource("23_i3ro1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D"]
+transform = Transform3D(1, -2.3841858e-07, 1.4901161e-07, 1.0368856e-07, 1.0000008, 2.3841858e-07, 2.1268472e-07, 2.9802322e-08, 1.000003, -0.29568577, -0.104587555, 0)
+shape = SubResource("BoxShape3D_3xe86")
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="postportal_geom/def_brush/CSGBox3D18" groups=["Non-Pickup", "Non-Portalable"]]
+transform = Transform3D(0.96592575, 0.24999996, -0.06698729, -0.24103263, 0.9631846, 0.11907481, 0.09428987, -0.098871365, 0.9906232, 0.4906807, 0, -2.6145973)
+freeze = true
+linear_velocity = Vector3(10, 0, 0)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D2"]
+transform = Transform3D(1, -1.4901161e-08, 0, 1.4901161e-08, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D2/CSGBox3D22"]
+transform = Transform3D(0.9659259, -0.25881904, 1.1307286e-08, 0.25000006, 0.93301266, 0.25881913, -0.066987306, -0.24999999, 0.96592605, 0.5064812, 0.13108635, -0.035118103)
+operation = 2
+use_collision = true
+size = Vector3(1, 4, 3)
+material = ExtResource("23_i3ro1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D2"]
+transform = Transform3D(1, -2.3841858e-07, 1.4901161e-07, 1.0368856e-07, 1.0000008, 2.3841858e-07, 2.1268472e-07, 2.9802322e-08, 1.000003, -0.29568577, -0.104587555, 0)
+shape = SubResource("BoxShape3D_3xe86")
+
+[node name="RigidBody3D3" type="RigidBody3D" parent="postportal_geom/def_brush/CSGBox3D18" groups=["Non-Pickup", "Non-Portalable"]]
+transform = Transform3D(0.9659257, 0.24999994, -0.06698729, -0.2579624, 0.9088839, -0.32769752, -0.021040661, 0.33381158, 0.94240516, 0.4906807, -0.8000257, -1.7597809)
+freeze = true
+linear_velocity = Vector3(10, 0, 0)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D3"]
+transform = Transform3D(1, -1.4901161e-08, 0, 1.4901161e-08, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D3/CSGBox3D22"]
+transform = Transform3D(0.9659259, -0.25881904, 1.1307286e-08, 0.25000006, 0.93301266, 0.25881913, -0.066987306, -0.24999999, 0.96592605, 0.5064812, 0.13108635, -0.035118103)
+operation = 2
+use_collision = true
+size = Vector3(1, 4, 3)
+material = ExtResource("23_i3ro1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D3"]
+transform = Transform3D(1, -2.3841858e-07, 1.4901161e-07, 1.0368856e-07, 1.0000008, 2.3841858e-07, 2.1268472e-07, 2.9802322e-08, 1.000003, -0.29568577, -0.104587555, 0)
+shape = SubResource("BoxShape3D_3xe86")
+
+[node name="RigidBody3D4" type="RigidBody3D" parent="postportal_geom/def_brush/CSGBox3D18" groups=["Non-Pickup", "Non-Portalable"]]
+transform = Transform3D(0.96592563, 0.2499999, -0.06698728, -0.23282665, 0.95235753, 0.19699448, 0.11304448, -0.17468572, 0.97811353, 0.4906807, -0.8000257, -2.8283234)
+freeze = true
+linear_velocity = Vector3(10, 0, 0)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D4"]
+transform = Transform3D(1, -1.4901161e-08, 0, 1.4901161e-08, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D4/CSGBox3D22"]
+transform = Transform3D(0.9659259, -0.25881904, 1.1307286e-08, 0.25000006, 0.93301266, 0.25881913, -0.066987306, -0.24999999, 0.96592605, 0.5064812, 0.13108635, -0.035118103)
+operation = 2
+use_collision = true
+size = Vector3(1, 4, 3)
+material = ExtResource("23_i3ro1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/def_brush/CSGBox3D18/RigidBody3D4"]
+transform = Transform3D(1, -2.3841858e-07, 1.4901161e-07, 1.0368856e-07, 1.0000008, 2.3841858e-07, 2.1268472e-07, 2.9802322e-08, 1.000003, -0.29568577, -0.104587555, 0)
+shape = SubResource("BoxShape3D_3xe86")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18"]
+transform = Transform3D(0.9659258, 0.24999999, -0.06698729, -0.23703991, 0.9584215, 0.15887196, 0.10392006, -0.13757983, 0.9850243, 0.4906807, 0, -2.5527306)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18"]
+transform = Transform3D(0.96592575, 0.24999997, -0.06698728, -0.25818288, 0.912584, -0.31706786, -0.018135399, 0.32355893, 0.9460344, 0.4906807, -0.79995537, -1.7536087)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D18"]
+transform = Transform3D(0.9659257, 0.24999997, -0.06698728, -0.23347966, 0.9533566, 0.19130659, 0.111689426, -0.16914776, 0.97924185, 0.4906807, -0.79995537, -2.7978973)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.5, -45.5)
+use_collision = true
+size = Vector3(2, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+operation = 2
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_ffl44")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="postportal_geom/def_brush/CSGBox3D17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34358406, 0.62838674, -0.031440735)
+shadow_enabled = true
+omni_range = 19.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="postportal_geom/def_brush/CSGBox3D17"]
+transform = Transform3D(0.5986736, 0.18350634, -0.7796893, 0.21935026, 0.8986333, 0.37992582, 0.77037364, -0.39847654, 0.4977358, 1.1763196, 0.3312881, 0.42236328)
+light_energy = 2.485
+shadow_enabled = true
+spot_range = 16.0
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -45.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="postportal_geom/def_brush/CSGBox3D15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 2)
+material = ExtResource("23_i3ro1")
+
+[node name="dispenser_proto" type="Node3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.5, -46.974476)
+
+[node name="door_left_dispenser" type="CSGBox3D" parent="postportal_geom/def_brush/dispenser_proto" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 0.8701236, -0.49283367, 0, 0.49283367, 0.8701236, -1.5, 0.12590504, -0.91252136)
+use_collision = true
+size = Vector3(0.135, 2, 1)
+material = SubResource("StandardMaterial3D_3xe86")
+
+[node name="FPSC_DoorActivatable" type="Node" parent="postportal_geom/def_brush/dispenser_proto/door_left_dispenser" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("33_uxhir")
+object_as_door = NodePath("..")
+time = 0.5
+move_direction = 5
+stay_open = true
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="FPSC_DoorStateActivatable" type="Node" parent="postportal_geom/def_brush/dispenser_proto/door_left_dispenser" node_paths=PackedStringArray("target_door")]
+script = ExtResource("44_4yshb")
+target_door = NodePath("../FPSC_DoorActivatable")
+target_state = 1
+delay = 1.75
+metadata/_custom_type_script = "uid://b4c6tlpkvw6tk"
+
+[node name="door_right_dispenser" type="CSGBox3D" parent="postportal_geom/def_brush/dispenser_proto" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.5)
+use_collision = true
+size = Vector3(0.135, 2, 1)
+material = SubResource("StandardMaterial3D_3xe86")
+
+[node name="FPSC_DoorActivatable2" type="Node" parent="postportal_geom/def_brush/dispenser_proto/door_right_dispenser" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("33_uxhir")
+object_as_door = NodePath("..")
+time = 0.5
+move_direction = 6
+stay_open = true
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="FPSC_DoorStateActivatable" type="Node" parent="postportal_geom/def_brush/dispenser_proto/door_right_dispenser" node_paths=PackedStringArray("target_door")]
+script = ExtResource("44_4yshb")
+target_door = NodePath("../FPSC_DoorActivatable2")
+target_state = 1
+delay = 1.75
+metadata/_custom_type_script = "uid://b4c6tlpkvw6tk"
+
+[node name="dispenser_visual_interior" type="CSGBox3D" parent="postportal_geom/def_brush/dispenser_proto" groups=["Non-Portalable"]]
+flip_faces = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_7kcxk")
+
+[node name="dispenser_box_spawnpoint" type="Marker3D" parent="postportal_geom/def_brush/dispenser_proto/dispenser_visual_interior"]
+
+[node name="dispenser_physical_interior" type="CSGBox3D" parent="postportal_geom/def_brush/dispenser_proto" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+use_collision = true
+size = Vector3(3, 4, 4)
+material = SubResource("StandardMaterial3D_7kcxk")
+
+[node name="dispenser_physical_interior2" type="CSGBox3D" parent="postportal_geom/def_brush/dispenser_proto/dispenser_physical_interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+operation = 2
+use_collision = true
+size = Vector3(3, 2, 2)
+material = SubResource("StandardMaterial3D_7kcxk")
+
+[node name="box" parent="postportal_geom/def_brush/dispenser_proto" instance=ExtResource("45_xfgnh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4002986, 2.5, 0.057712555)
+visible = false
+
+[node name="OUT" type="Marker3D" parent="postportal_geom/def_brush/dispenser_proto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="FPSC_InstanceActivatable" type="Node" parent="postportal_geom/def_brush/dispenser_proto" node_paths=PackedStringArray("instance", "instantiation_position")]
+script = ExtResource("46_0de7i")
+instance = NodePath("../box")
+instantiation_position = NodePath("../dispenser_visual_interior/dispenser_box_spawnpoint")
+preserve_original = false
+destroy_preexisting = true
+metadata/_custom_type_script = "uid://cmfhvuspob06n"
+
+[node name="FPSC_PushActivatable" type="Node" parent="postportal_geom/def_brush/dispenser_proto" node_paths=PackedStringArray("push_towards")]
+script = ExtResource("47_u51xj")
+push_towards = NodePath("../OUT")
+push_force = 100.0
+delay = 0.1
+metadata/_custom_type_script = "uid://wx07wnk25blo"
+
+[node name="FPSC_TriggerRelay" type="Area3D" parent="postportal_geom/def_brush/dispenser_proto" node_paths=PackedStringArray("activated")]
+script = ExtResource("14_8pphu")
+activated = [NodePath("../FPSC_PushActivatable")]
+UseActivationDelay = true
+interact_with = 4
+metadata/_custom_type_script = "uid://co0pdj3pf8nga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="postportal_geom/def_brush/dispenser_proto/FPSC_TriggerRelay"]
+shape = SubResource("BoxShape3D_ffl44")
+
+[node name="deploy_box" type="Node" parent="postportal_geom/def_brush/dispenser_proto"]
+script = ExtResource("19_50tcn")
+use_delay_on_enter = true
+metadata/_custom_type_script = "uid://cgae4dmf6xfos"
+
+[node name="CSGBox3D22" parent="postportal_geom/def_brush/dispenser_proto" instance=ExtResource("40_j5bdw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3185644, 0.8802309, -13.907043)
+
+[node name="CSGBox3D23" parent="postportal_geom/def_brush/dispenser_proto" instance=ExtResource("40_j5bdw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9006815, 0.8802309, -13.907043)
+
+[node name="CSGBox3D24" parent="postportal_geom/def_brush/dispenser_proto" instance=ExtResource("40_j5bdw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.309695, 0.8802309, -13.907043)
+
+[node name="CSGBox3D25" parent="postportal_geom/def_brush/dispenser_proto" instance=ExtResource("41_jeytj")]
+transform = Transform3D(1, 0, 0, 0, -0.20965266, 0.97777593, 0, -0.97777593, -0.20965266, -10.931856, -1.9546201, -17.586605)
+
+[node name="CSGBox3D26" parent="postportal_geom/def_brush/dispenser_proto" instance=ExtResource("40_j5bdw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9686513, 2.8100758, 0.91181946)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="postportal_geom/def_brush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -36.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="postportal_geom/def_brush" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -54)
+use_collision = true
+size = Vector3(6, 1, 8)
+material = ExtResource("34_lbiue")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="postportal_geom/def_brush" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -54)
+use_collision = true
+size = Vector3(6, 1, 8)
+material = ExtResource("36_v77mv")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="postportal_geom/def_brush" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -53.5)
+use_collision = true
+size = Vector3(1, 6, 7)
+material = ExtResource("38_82nve")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="postportal_geom/def_brush" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.5, -53.5)
+use_collision = true
+size = Vector3(1, 6, 7)
+material = ExtResource("38_82nve")
+
+[node name="Angriestcabin" parent="postportal_geom/def_brush" instance=ExtResource("44_jeytj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.162535, 0, -37.000797)
+
+[node name="MTK_Portal4" parent="postportal_geom/def_brush/Angriestcabin" instance=ExtResource("54_tvfks")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -62.4422, 8.415581, -31.003551)
+size = Vector3(0.001, 1.5, 1.6)
+material = SubResource("ShaderMaterial_8a67r")
+portal_pair_linkage_id = 2
+portal_color = false
+visual = true
+
+[node name="CSGBox3D95" parent="postportal_geom/def_brush/Angriestcabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, -62.356834, 10.421743, -32.21546)
+
+[node name="door_antlines_handler" type="Node" parent="postportal_geom" node_paths=PackedStringArray("activatables")]
+script = ExtResource("19_50tcn")
+activatables = [NodePath("../Sprite3D/FPSC_TextureChangeActivatable"), NodePath("../Sprite3D2/FPSC_SpriteColorActivatable"), NodePath("../Sprite3D3/FPSC_SpriteColorActivatable"), NodePath("../Sprite3D/OmniLight3D/FPSC_LightColorActivatable")]
+use_delay_on_enter = true
+use_delay_on_exit = true
+metadata/_custom_type_script = "uid://cgae4dmf6xfos"
+
+[node name="PropButtonFloor" parent="postportal_geom" instance=ExtResource("48_3r713")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.3974811, -45.99903)
+
+[node name="on_press" parent="postportal_geom/PropButtonFloor" index="6" node_paths=PackedStringArray("activatables")]
+activatables = [NodePath("../../door_antlines_handler"), NodePath("../../door_ch0_solve/DoorGeneric")]
+
+[node name="Sprite3D" type="Sprite3D" parent="postportal_geom"]
+transform = Transform3D(0.79207665, -0.61042166, 0, 0.61042166, 0.79207665, 0, 0, 0, 1, -2.1285553, 1.3325453, -48.99903)
+pixel_size = 0.0125
+render_priority = 1
+texture = ExtResource("49_w3phs")
+
+[node name="FPSC_TextureChangeActivatable" type="Node" parent="postportal_geom/Sprite3D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("16_q8nh1")
+sprite = NodePath("..")
+texture_b = ExtResource("50_4sx63")
+switch_back_on_exit = true
+delay = 0.15
+metadata/_custom_type_script = "uid://cfqhdd8f1sq3h"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="postportal_geom/Sprite3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.51488876)
+light_color = Color(1, 0.5019608, 0, 1)
+shadow_enabled = true
+omni_range = 8.459264
+
+[node name="FPSC_LightColorActivatable" type="Node" parent="postportal_geom/Sprite3D/OmniLight3D" node_paths=PackedStringArray("light")]
+script = ExtResource("51_2dacx")
+light = NodePath("..")
+off_color = Color(1, 0.5019608, 0, 1)
+on_color = Color(0, 1, 1, 1)
+delay = 0.15
+metadata/_custom_type_script = "uid://bibdote7bt40k"
+
+[node name="Sprite3D2" type="Sprite3D" parent="postportal_geom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5721699, -48.99903)
+modulate = Color(1, 0.5019608, 0.007843138, 1)
+pixel_size = 0.003
+texture = ExtResource("52_jd1n1")
+region_enabled = true
+region_rect = Rect2(0, -640, 64, 704)
+
+[node name="FPSC_SpriteColorActivatable" type="Node" parent="postportal_geom/Sprite3D2" node_paths=PackedStringArray("sprite")]
+script = ExtResource("53_3ip7w")
+sprite = NodePath("..")
+off_color = Color(1, 0.5019608, 0, 1)
+on_color = Color(0, 1, 1, 1)
+delay = 0.1
+metadata/_custom_type_script = "uid://bqnrdvouphbtn"
+
+[node name="Sprite3D3" type="Sprite3D" parent="postportal_geom"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2, -0.48319802, -47.965027)
+modulate = Color(1, 0.5019608, 0.007843138, 1)
+pixel_size = 0.003
+texture = ExtResource("52_jd1n1")
+region_enabled = true
+region_rect = Rect2(0, -640, 64, 1088)
+
+[node name="FPSC_SpriteColorActivatable" type="Node" parent="postportal_geom/Sprite3D3" node_paths=PackedStringArray("sprite")]
+script = ExtResource("53_3ip7w")
+sprite = NodePath("..")
+off_color = Color(1, 0.5019608, 0, 1)
+on_color = Color(0, 1, 1, 1)
+delay = 0.05
+metadata/_custom_type_script = "uid://bqnrdvouphbtn"
+
+[node name="Marker3D" type="Marker3D" parent="postportal_geom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 517, 0, 0)
+
+[node name="transition_to_ch0" parent="." instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.482, -15)
+material = SubResource("StandardMaterial3D_eaanv")
+
+[node name="DoorGeneric" parent="transition_to_ch0" instance=ExtResource("21_yqe22")]
+
+[node name="coverup_box_1" parent="." instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.482, -16)
+
+[node name="DoorframeGeneric5" type="CSGBox3D" parent="coverup_box_1" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.99708843)
+operation = 2
+use_collision = true
+size = Vector3(4, 6, 1)
+material = SubResource("StandardMaterial3D_mgso6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="coverup_box_1/DoorframeGeneric5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -2.1855698e-08)
+operation = 2
+size = Vector3(7, 3, 2)
+
+[node name="coverup_box_2" parent="." instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.482, -17)
+
+[node name="DoorframeGeneric5" type="CSGBox3D" parent="coverup_box_2" groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.99708843)
+operation = 2
+use_collision = true
+size = Vector3(4, 6, 1)
+material = SubResource("StandardMaterial3D_mgso6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="coverup_box_2/DoorframeGeneric5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -2.1855698e-08)
+operation = 2
+size = Vector3(7, 3, 2)
+
+[node name="MTK_Portal2" parent="." instance=ExtResource("54_tvfks")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.982, -15)
+size = Vector3(0.001, 3, 3)
+material = SubResource("ShaderMaterial_jymnc")
+portal_pair_linkage_id = 21
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(-0.03359648, 0.50048363, -0.865094, 0.019421963, 0.86574614, 0.5001067, 0.99924684, 1.1102232e-16, -0.038806386, -0.1103296, 0.97855854, -37.053177)
+freeze = true
+
+[node name="WeaponPortalgun" parent="RigidBody3D" node_paths=PackedStringArray("pickup_activatable") instance=ExtResource("55_4tn3r")]
+transform = Transform3D(1, 1.1093868e-16, 0, 1.8626451e-09, 1, 2.9802322e-08, 0, -4.3083744e-18, 0.99999994, 0, 0, 0)
+pickup_activatable = NodePath("../../postportal_geom/FPSC_RelayActivatable")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(1, 4.115821e-14, 1.1175871e-08, 9.313226e-09, 1, 4.172325e-07, -3.7252903e-09, -1.5984053e-15, 0.9999992, -0.049720764, 0.038249373, -0.15816975)
+shape = SubResource("BoxShape3D_jeytj")
+
+[node name="Player" parent="." instance=ExtResource("50_ptaqy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01562145, -30.24482, -26.025385)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." groups=["Non-Portalable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11602783, -1, -61.993362)
+use_collision = true
+size = Vector3(11.621704, 1, 8)
+material = ExtResource("34_lbiue")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07788086, 4.021155, -62.061665)
+use_collision = true
+size = Vector3(11.658691, 1, 8.259766)
+material = ExtResource("37_ho154")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28518915, 2.5, -65.48397)
+use_collision = true
+size = Vector3(12.072998, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.037201803, 0, 0.99930775, 0, 1, 0, -0.99930775, 0, -0.037201803, -4.9740133, 2.5, -59.51555)
+use_collision = true
+size = Vector3(12.072998, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGBox3D20"]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 1.5536156, -1.3934307, 0.105304)
+operation = 2
+use_collision = true
+size = Vector3(1.4688416, 1.2470703, 1.5200806)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="."]
+transform = Transform3D(0.027014382, 0, -0.99963504, 0, 1, 0, 0.99963504, 0, 0.027014382, 4.984087, 2.5, -61.86983)
+use_collision = true
+size = Vector3(8.977417, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGBox3D21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5805893, -1.3934307, 0.06908083)
+operation = 2
+use_collision = true
+size = Vector3(1.4688416, 1.2470703, 1.5200806)
+material = ExtResource("23_i3ro1")
+
+[node name="MTK_Portal" parent="." instance=ExtResource("54_tvfks")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.905246, 1.1147382, -61.237263)
+size = Vector3(0.001, 1.5, 1.6)
+material = SubResource("ShaderMaterial_5m000")
+portal_pair_linkage_id = 1
+portal_color = false
+visual = true
+
+[node name="MTK_Portal3" parent="." instance=ExtResource("54_tvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.059442, 1.3863758, -38.624466)
+size = Vector3(0.001, 1.5, 1.6)
+material = SubResource("ShaderMaterial_j5bdw")
+portal_pair_linkage_id = 1
+portal_color = false
+visual = true
+
+[node name="Angrycabin" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.05688, 0, -37.686623)
+
+[node name="door_ch0_entry" parent="Angrycabin" instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.482, 3.5)
+
+[node name="DoorGeneric" parent="Angrycabin/door_ch0_entry" instance=ExtResource("21_yqe22")]
+ignore_contact_list = true
+
+[node name="WeaponPortalgun" type="Node3D" parent="Angrycabin"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, -0.00688231, 1.1614096, -2.0716095)
+script = ExtResource("54_5m000")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0042797886, 0.33013916)
+size = Vector3(0.2, 0.25144044, 0.33972168)
+material = SubResource("StandardMaterial3D_hvud1")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00895815, -0.30647984)
+size = Vector3(0.2, 0.19870606, 0.33972168)
+material = SubResource("StandardMaterial3D_hvud1")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005151361, 0.016193867, 0.019539773)
+size = Vector3(0.115673825, 0.09514771, 0.33972168)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun"]
+transform = Transform3D(0.83950925, 0.46820745, -0.2756919, -0.444835, 0.8836186, 0.14608227, 0.31200328, 0, 0.950081, 0.09738372, -0.05316875, -0.52319676)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun/CSGBox3D4"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun"]
+transform = Transform3D(-0.8334236, 0.48010096, 0.2736934, -0.4561348, -0.8772131, 0.14979306, 0.31200328, 0, 0.950081, -0.079983965, -0.05316875, -0.52319676)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun/CSGBox3D5"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun"]
+transform = Transform3D(0.018056763, -0.9998194, -0.0059297425, 0.9499095, 0.019005507, -0.311947, 0.31200328, 1.3071494e-08, 0.950081, 0.0015253574, 0.07370319, -0.52319676)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Angrycabin/WeaponPortalgun/CSGBox3D6"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D24" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3077044, 2)
+
+[node name="CSGBox3D25" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3077044, -1)
+
+[node name="CSGBox3D26" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3077044, -4)
+
+[node name="CSGBox3D27" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 5.3077044, 2)
+
+[node name="CSGBox3D28" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 5.3077044, -1)
+
+[node name="CSGBox3D29" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 5.3077044, -4)
+
+[node name="CSGBox3D30" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 5.3077044, 2)
+
+[node name="CSGBox3D31" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 5.3077044, -1)
+
+[node name="CSGBox3D32" parent="Angrycabin" instance=ExtResource("22_txlt1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 5.3077044, -4)
+
+[node name="door_ch0_p1" parent="Angrycabin" instance=ExtResource("20_j5pan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48199987, -5.5)
+
+[node name="DoorGeneric" parent="Angrycabin/door_ch0_p1" instance=ExtResource("21_yqe22")]
+ignore_contact_list = true
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5.5)
+use_collision = true
+size = Vector3(10, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="DoorframeGeneric" parent="Angrycabin/CSGBox3D15" instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0180001, 0)
+
+[node name="Animsign" parent="Angrycabin" instance=ExtResource("25_34xyn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.982724, 2.5, 1.5)
+animsign_max = "??"
+course = "DEVELOPER TEST 2"
+hazard_list = "Portals
+Portal guns
+Doors"
+
+[node name="steal_wires" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08669579, 9.705355, -2.0556488)
+size = Vector3(1, 8, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Angrycabin/steal_wires"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, -0.19630957, -6, 0)
+size = Vector3(0.07330322, 5, 0.063964844)
+material = SubResource("StandardMaterial3D_ahmrn")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Angrycabin/steal_wires"]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 0.32736063, -6, 0)
+size = Vector3(0.07330322, 5, 0.063964844)
+material = SubResource("StandardMaterial3D_ahmrn")
+
+[node name="FPSC_DoorActivatable" type="Node" parent="Angrycabin/steal_wires" node_paths=PackedStringArray("object_as_door")]
+script = ExtResource("33_uxhir")
+object_as_door = NodePath("..")
+time = 4.0
+stay_open = true
+metadata/_custom_type_script = "uid://cwyc54ot6v2lb"
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -1)
+use_collision = true
+size = Vector3(10, 1, 8)
+material = ExtResource("35_bmji4")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 4)
+use_collision = true
+size = Vector3(10, 1, 2)
+material = ExtResource("34_lbiue")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -6)
+use_collision = true
+size = Vector3(10, 1, 2)
+material = ExtResource("34_lbiue")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -1.5)
+use_collision = true
+size = Vector3(10, 1, 9)
+material = ExtResource("37_ho154")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3.5)
+use_collision = true
+size = Vector3(10, 6, 1)
+material = ExtResource("23_i3ro1")
+
+[node name="DoorframeGeneric4" parent="Angrycabin/CSGBox3D8" instance=ExtResource("24_52byw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0180001, 0)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.5, -1.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Angrycabin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -1.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = ExtResource("23_i3ro1")
+
+[node name="chamber_exithall" parent="." instance=ExtResource("52_7trv8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.5, -31.5)
+
+[node name="Player2" type="Node3D" parent="." groups=["Non-Portalable"]]
+process_mode = 3
+transform = Transform3D(0.018381007, -0.9917221, -0.12708068, 0.051397443, -0.12599713, 0.9906986, -0.9985091, -0.024741622, 0.04865601, 5.70238, 2.0295558, -47.283325)
+script = SubResource("GDScript_a6lye")
+mouth_shape = ""
+eye_shape = ""
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player2"]
+mesh = SubResource("CapsuleMesh_hqtel")
+
+[node name="Label3D" type="Label3D" parent="Player2"]
+transform = Transform3D(-0.1788023, -0.98388505, 1.8199258e-06, -0.98388505, 0.1788023, -1.599539e-08, -3.096693e-07, -1.7934578e-06, -1, -0.10064553, 0.22526243, -0.49994034)
+double_sided = false
+font_size = 128
+
+[node name="Label3D2" type="Label3D" parent="Player2"]
+transform = Transform3D(-1.1920929e-07, -1, 8.940696e-08, -1, 1.1920929e-07, 0, -1.0658141e-14, -8.940697e-08, -1, 0.35837966, 0.52870584, -0.49994034)
+double_sided = false
+font_size = 128
+vertical_alignment = 2
+
+[node name="MTK_Portal4" parent="." instance=ExtResource("54_tvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6453466, 1.1147382, -61.134037)
+size = Vector3(0.001, 1.5, 1.6)
+material = SubResource("ShaderMaterial_qmehg")
+portal_pair_linkage_id = 2
+portal_color = false
+visual = true
+
+[node name="arm 2" type="Node3D" parent="."]
+transform = Transform3D(0.008713123, -0.78506833, 0.6193479, 0.011043423, 0.61940914, 0.78499067, -0.99990106, 0, 0.01406683, 4.947422, 1.552769, -46.782547)
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="arm 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0042797886, 0.33013916)
+size = Vector3(0.2, 0.25144044, 0.33972168)
+material = SubResource("StandardMaterial3D_hvud1")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="arm 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0051498413, 0.01619339, -0.0053932667)
+size = Vector3(0.115673825, 0.09514771, 0.3895874)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="arm 2"]
+transform = Transform3D(0.7978255, 0.5414627, -0.26512724, -0.20841013, 0.6603483, 0.72146106, 0.56572056, -0.5203445, 0.63968915, 0.0731163, -0.27637815, -0.41902256)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="arm 2/CSGBox3D4"]
+transform = Transform3D(-0.3994161, 0.79326427, 0.45956331, -0.7932643, -0.550335, 0.26050517, 0.45956331, -0.26050523, 0.849081, -0.1489029, -0.083042145, 0.048898697)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="arm 2/CSGBox3D4/CSGBox3D6"]
+transform = Transform3D(-0.35098976, 0.8246042, 0.44366026, -0.82460433, -0.49668625, 0.2707972, 0.44366044, -0.2707971, 0.85430366, -0.12580109, -0.072156906, 0.04131317)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="arm 2/CSGBox3D4/CSGBox3D6/CSGBox3D6"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="arm 2/CSGBox3D4/CSGBox3D6"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="arm 2/CSGBox3D4"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="arm 2/CSGBox3D4"]
+transform = Transform3D(0.83950925, -0.44483498, 0.31200328, 0.46820745, 0.8836186, -6.426126e-08, -0.27569187, 0.14608225, 0.9500811, -0.04177475, 0.009302139, 0.24182224)
+size = Vector3(0.2, 0.19870606, 0.33972168)
+material = SubResource("StandardMaterial3D_hvud1")
+
+[node name="arm 1" type="Node3D" parent="."]
+transform = Transform3D(0.008713123, -0.78506833, 0.6193479, 0.011043423, 0.61940914, 0.78499067, -0.99990106, 0, 0.01406683, 4.8722925, 1.552769, -47.752117)
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="arm 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0042797886, 0.33013916)
+size = Vector3(0.2, 0.25144044, 0.33972168)
+material = SubResource("StandardMaterial3D_hvud1")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="arm 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0051498413, 0.01619339, -0.0053932667)
+size = Vector3(0.115673825, 0.09514771, 0.3895874)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="arm 1"]
+transform = Transform3D(-0.81293136, -0.503063, 0.29337698, 0.5813207, -0.67091, 0.46037614, -0.034768358, 0.54480046, 0.83784515, -0.11626816, -0.14305305, -0.5215602)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="arm 1/CSGBox3D4"]
+transform = Transform3D(-0.3994161, 0.79326427, 0.45956331, -0.7932643, -0.550335, 0.26050517, 0.45956331, -0.26050523, 0.849081, -0.1489029, -0.083042145, 0.048898697)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="arm 1/CSGBox3D4/CSGBox3D6"]
+transform = Transform3D(-0.35098976, 0.8246042, 0.44366026, -0.82460433, -0.49668625, 0.2707972, 0.44366044, -0.2707971, 0.85430366, -0.12580109, -0.072156906, 0.04131317)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="arm 1/CSGBox3D4/CSGBox3D6/CSGBox3D6"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="arm 1/CSGBox3D4/CSGBox3D6"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="arm 1/CSGBox3D4"]
+transform = Transform3D(0.85273135, 0, 0.5223497, 0, 1, 0, -0.5223497, 0, 0.85273135, -0.050343215, 0, -0.20423007)
+size = Vector3(0.016943358, 0.032925416, 0.20550537)
+material = SubResource("StandardMaterial3D_kbhtp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="arm 1/CSGBox3D4"]
+transform = Transform3D(0.83950925, -0.44483498, 0.31200328, 0.46820745, 0.8836186, -6.426126e-08, -0.27569187, 0.14608225, 0.9500811, -0.04177475, 0.009302139, 0.24182224)
+size = Vector3(0.2, 0.19870606, 0.33972168)
+material = SubResource("StandardMaterial3D_hvud1")
+
+[editable path="postportal_geom/PropButtonFloor"]

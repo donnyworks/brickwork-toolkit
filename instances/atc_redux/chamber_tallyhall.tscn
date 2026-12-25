@@ -1,21 +1,21 @@
-[gd_scene load_steps=27 format=3 uid="uid://b2n3wvnsn8kc8"]
+[gd_scene load_steps=27 format=3 uid="uid://s1lts3tqlxm8"]
 
-[ext_resource type="PackedScene" uid="uid://bgm0wme3fi7r5" path="res://instances/atc_redux/doorframe_punchout.tscn" id="1_5521p"]
-[ext_resource type="Material" uid="uid://cm3ft2iqsidq" path="res://resources/noportals_ceiling_001a.tres" id="2_gfrnd"]
-[ext_resource type="Material" uid="uid://wegbxiyv0e2b" path="res://resources/noportals_wall_001a.tres" id="3_vdgff"]
-[ext_resource type="Material" uid="uid://dhbcpw6j56pmx" path="res://resources/noportals_wall_001c.tres" id="4_x6oyu"]
-[ext_resource type="Material" uid="uid://temunuaanr43" path="res://resources/noportals_ceiling_001b.tres" id="5_xyiyr"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/doorframe_punchout.tscn" id="1_5521p"]
+[ext_resource type="Material" path="res://resources/noportals_ceiling_001a.tres" id="2_gfrnd"]
+[ext_resource type="Material" path="res://resources/noportals_wall_001a.tres" id="3_vdgff"]
+[ext_resource type="Material" path="res://resources/noportals_wall_001c.tres" id="4_x6oyu"]
+[ext_resource type="Material" path="res://resources/noportals_ceiling_001b.tres" id="5_xyiyr"]
 [ext_resource type="PackedScene" uid="uid://b8qn3k737kmjr" path="res://instances/historyhall/lightbox.tscn" id="6_yohj5"]
-[ext_resource type="Material" uid="uid://y4xumrrl63nx" path="res://resources/noportals_floor_001a.tres" id="7_mbiiw"]
+[ext_resource type="Material" path="res://resources/noportals_floor_001a.tres" id="7_mbiiw"]
 [ext_resource type="Material" uid="uid://c13eurlyj6vjc" path="res://materials/hh_glass.tres" id="8_uat6o"]
-[ext_resource type="Script" uid="uid://co0pdj3pf8nga" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="9_lwou3"]
+[ext_resource type="Script" uid="uid://e0733jh4xgvd" path="res://src/base/triggers/FPSC_TriggerRelay.gd" id="9_lwou3"]
 [ext_resource type="Texture2D" uid="uid://b1rf2roi0kg3h" path="res://textures/atc/noportals_wall_001a.png" id="10_gfrnd"]
 [ext_resource type="Script" uid="uid://wx07wnk25blo" path="res://src/base/activatables/world/doers/FPSC_ActivatablePush.gd" id="11_5bagx"]
 [ext_resource type="Script" uid="uid://cwyc54ot6v2lb" path="res://src/base/activatables/world/modifiers/FPSC_ActivatableCSGAsDoor.gd" id="11_vdgff"]
 [ext_resource type="Script" uid="uid://dlktdrvwevbt1" path="res://src/base/activatables/audio/FPSC_ActivatableSoundOnActivation.gd" id="12_x6oyu"]
 [ext_resource type="AudioStream" uid="uid://b54hxc0j2l2tq" path="res://sound/sfx-historyhall/156509__primeval_polypod__pneumatic_door.wav" id="13_xyiyr"]
-[ext_resource type="PackedScene" uid="uid://dqpwvm8yucyhg" path="res://instances/atc_redux/doorframe_generic.tscn" id="15_yohj5"]
-[ext_resource type="Script" uid="uid://sl4hinpkxef0" path="res://src/base/FPSC_DevNote.gd" id="16_mbiiw"]
+[ext_resource type="PackedScene" path="res://instances/atc_redux/doorframe_generic.tscn" id="15_yohj5"]
+[ext_resource type="Script" uid="uid://dha5hsl1ed174" path="res://src/base/FPSC_DevNote.gd" id="16_mbiiw"]
 [ext_resource type="Script" uid="uid://bawuhbedcdsgq" path="res://src/atc/ATC_AmbienceArea.gd" id="17_kgovk"]
 [ext_resource type="AudioStream" uid="uid://fatrqs20xhui" path="res://sound/atc-sfx/amb_wind1.wav" id="18_l4ojd"]
 [ext_resource type="AudioStream" uid="uid://ddea47748njoi" path="res://sound/atc-sfx/amb_wind2.wav" id="19_5qya4"]
@@ -30,7 +30,7 @@ uv1_offset = Vector3(0, 0.5, 0.25)
 uv1_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kgovk"]
-size = Vector3(2, 2, 2)
+size = Vector3(2, 2.8204346, 2)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_kgovk"]
 height = 31.0
@@ -283,14 +283,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -2, 0)
 script = ExtResource("9_lwou3")
 activated = [NodePath("../door_left_dispenser/FPSC_DoorActivatable"), NodePath("../door_right_dispenser/FPSC_DoorActivatable2"), NodePath("FPSC_SoundPlayerActivatable"), NodePath("FPSC_SoundPlayerActivatable2")]
 UseActivationDelay = true
-FireOnExitAtAll = false
-FireOnExitAfterDelay = true
-DelayAmount = 0.5
 interact_with = 1
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5897827, 0)
 shape = SubResource("BoxShape3D_kgovk")
 
 [node name="FPSC_SoundPlayerActivatable" type="Node" parent="FPSC_TriggerRelay2" node_paths=PackedStringArray("stream_player")]
@@ -314,7 +310,6 @@ stream = ExtResource("13_xyiyr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -32, 0)
 script = ExtResource("9_lwou3")
 activated = [NodePath("FPSC_PushActivatable")]
-metadata/_custom_type_script = "uid://co0pdj3pf8nga"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerRelay"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.75, 0)
@@ -339,7 +334,6 @@ is because when you want
 the door to close is something
 the prefab shouldn't choose"
 script = ExtResource("16_mbiiw")
-metadata/_custom_type_script = "uid://sl4hinpkxef0"
 
 [node name="ATC_AmbienceArea" type="Area3D" parent="."]
 script = ExtResource("17_kgovk")

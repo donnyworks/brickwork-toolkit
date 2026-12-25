@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://3fblmsypywvk"]
+[gd_scene load_steps=8 format=3 uid="uid://c560yko5e3a34"]
 
 [ext_resource type="Script" uid="uid://cdaobbs4yi313" path="res://src/atc/ATC_WeaponFlipDevice.gd" id="1_gkt8c"]
 [ext_resource type="Material" uid="uid://cicgvwnya8yp7" path="res://resources/legacy_gray.tres" id="2_bygy1"]

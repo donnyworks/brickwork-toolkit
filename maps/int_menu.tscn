@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://5gkc6tploymv"]
+
+[ext_resource type="Texture2D" uid="uid://cuxeoen1h8eyl" path="res://textures/sourcefloor/-0fifties_f03.png" id="1_buh3a"]
+[ext_resource type="PackedScene" uid="uid://cc4iwacm6rskv" path="res://instances/player.tscn" id="2_wv7a0"]
+[ext_resource type="Script" uid="uid://cn3f2saw8lsmn" path="res://src/base/triggers/FPSC_TriggerChangelevel.gd" id="3_sem6f"]
+[ext_resource type="PackedScene" uid="uid://cj67fnjmyjod2" path="res://maps/atc_main_menu_ch1.tscn" id="4_ylxoo"]
+
+[sub_resource type="Environment" id="Environment_sem6f"]
+background_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ylxoo"]
+albedo_texture = ExtResource("1_buh3a")
+uv1_triplanar = true
+
+[sub_resource type="GDScript" id="GDScript_buh3a"]
+resource_name = "int_camera"
+script/source = "extends Camera3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if FPSC_LevelManager.entrance_number != -34939:
+		current = true
+		fov = FPSC_LevelManager.fov
+		var um = preload(\"res://instances/uman.tscn\").instantiate()
+		get_parent().add_child.call_deferred(um) # wild jiggling
+		FPSC_LevelManager.cmd_print(\"NEXUS ERROR: NO ACTIVE SESSION IN PROGRESS\")
+	else:
+		current = false
+		for child in get_tree().root.get_children():
+			if child is Camera3D: # we came from being uman'd
+				child.current = false
+				child.queue_free()
+		get_parent().get_node(\"Player\").get_node(\"Camera3D\").current = true
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_pvbkf"]
+
+[node name="IntMenu" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sem6f")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -26.132414, 0)
+use_collision = true
+size = Vector3(50, 50, 50)
+material = SubResource("StandardMaterial3D_ylxoo")
+
+[node name="Camera3D2" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+script = SubResource("GDScript_buh3a")
+
+[node name="Player" parent="." instance=ExtResource("2_wv7a0")]
+entrance_number = -34939
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3, 0)
+light_color = Color(1, 0, 0, 1)
+spot_range = 8.0
+
+[node name="FPSC_TriggerChangelevel" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -60, 0)
+script = ExtResource("3_sem6f")
+other_level = ExtResource("4_ylxoo")
+entrance_number = 1
+metadata/_custom_type_script = "uid://cn3f2saw8lsmn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FPSC_TriggerChangelevel"]
+shape = SubResource("WorldBoundaryShape3D_pvbkf")

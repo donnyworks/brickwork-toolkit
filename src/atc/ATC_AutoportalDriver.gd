@@ -7,7 +7,14 @@ extends FPSC_Activatable
 var portal_open = false
 
 func _ready() -> void:
+	super()
 	portal_open = start_portal_open
+
+func FPSC_GetMPState():
+	return [portal_open]
+
+func FPSC_ApplyMPState(state):
+	portal_open = state[0]
 
 func on_enter(_body:Node3D):
 	portal_open = true

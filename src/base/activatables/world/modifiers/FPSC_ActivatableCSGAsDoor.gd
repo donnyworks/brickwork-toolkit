@@ -34,6 +34,7 @@ func FPSC_ApplyMPState(args):
 
 
 func _ready():
+	super()
 	if object_as_door == null:
 		queue_free()
 		return

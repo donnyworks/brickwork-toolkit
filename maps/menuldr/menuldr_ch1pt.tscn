@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddb8fx5gur61a"]
+
+[sub_resource type="GDScript" id="GDScript_rs26f"]
+resource_name = "menuldr_chapter1"
+script/source = "extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	# Load CH1PT translation keys and inject them into the Chapter 2 Playtest translation
+	var ch1pt = JSON.parse_string(FileAccess.get_file_as_string(\"res://resources/FPSC_lang_ch1pt.json\"))
+	for key in ch1pt:
+		FPSC_LocalizationSystem.FPSC_LocalizationDB[key] = ch1pt[key] # override
+	FPSC_BuildFeatures.BuildFeatures.FORCE_MATERIALS = false
+	if not ProjectSettings.load_resource_pack(\"res://afc_ch1pt_assets.pck\",false):
+		assert(false,\"Cannot proceed, CH1Playtest assets failed.\")
+	else:
+		print(\"Hey everyone. Cave Johnson here. Good news is, we loaded the assets. Bad news is, we still have to load the map.\\nSo, wish us the best of luck on that one, and just to be safe, we're gonna wait a few frames.\")
+	await get_tree().create_timer(0.01).timeout
+	FPSC_LevelManager.ChangeLevel(\"res://maps/afc_ch1_intro.tscn\")
+"
+
+[node name="MenuldrCh1Pt" type="Node"]
+script = SubResource("GDScript_rs26f")

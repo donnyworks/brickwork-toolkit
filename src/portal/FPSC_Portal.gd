@@ -66,7 +66,7 @@ func _process(delta):
 		$A2.visible = true
 		for node in get_tree().get_nodes_in_group("Portals"):
 			if node is FPSC_Portal:
-				if node.portal_pair_linkage_id == portal_pair_linkage_id and node != self and not node.linked:
+				if node.portal_pair_linkage_id == portal_pair_linkage_id and node != self and not node.linked and node.visible:
 					node.other_portal = self
 					portal_color = not node.portal_color
 					linked = true
@@ -125,7 +125,8 @@ func FPSC_GetMPState():
 	marked_collider.get_path() if marked_collider != null else null,
 	marked_other_collider.get_path() if marked_other_collider != null else null,
 	other_portal.get_by_id() if other_portal != null else null,
-	portal_pair_linkage_id]
+	portal_pair_linkage_id,
+	visible]
 
 func FPSC_ApplyMPState(state):
 	position = state[0]
@@ -140,6 +141,7 @@ func FPSC_ApplyMPState(state):
 	#	if GetPortalFromID(state[4]) != null:
 	#		other_portal = GetPortalFromID(state[4])
 	portal_pair_linkage_id = state[5] + 128
+	visible = state[6]
 	
 
 static var SV_PortalIndex = []

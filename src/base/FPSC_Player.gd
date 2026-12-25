@@ -155,6 +155,8 @@ func _togglefps():
 
 static var cl_localPlayer : FPSC_Player = null ## CLIENT SIDE OWNER EXCLUSIVE!
 
+var canPause = true
+
 func _ready():
 	if entrance_number != FPSC_LevelManager.entrance_number:
 		queue_free()
@@ -163,6 +165,7 @@ func _ready():
 		queue_free()
 		return
 	if not name.is_valid_int():
+		print("Attempted to spawn player invalidly.")
 		queue_free()
 		BWTK_Coordinator.player_spawnpoints.append([global_position,global_rotation])
 		return
@@ -177,6 +180,11 @@ func _ready():
 	FPSC_ConsoleInstance.stale_mode = Input.MOUSE_MODE_CAPTURED
 	$MapSelectionLabel.visible = FPSC_BuildFeatures.BuildFeatures.FEATURE_MAPSELECTOR
 	isSimulated = true if (get_parent().name != "C_Level") else name != str(BWTK_Coordinator.GetFunnyID())
+	# sorry atc_ch2_two_buttons_one_flip, we can't preserve this kinda state anymore
+	$Camera3D.position.y = 0.7
+	is_inverted = false
+	$Camera3D.rotation.z = 0
+	
 	$CollisionShape3D.shape = $CollisionShape3D.shape.duplicate()
 	var wpn = FPSC_TestWeapon.new()
 	wpn.OwnerPlayer = self
@@ -222,6 +230,9 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	force_grounded = false
+	$Camera3D.position.y = 0.7
+	is_inverted = false
+	$Camera3D.rotation.z = 0
 
 var allow_open_on_use = false
 
@@ -354,6 +365,8 @@ func _exit_tree() -> void:
 
 var stored_interact = false
 
+var isSVHoldingProp = false
+
 func _process(delta):
 	if Engine.is_editor_hint(): return
 	for item in sessionPlayers:
@@ -383,117 +396,8 @@ func _process(delta):
 			$AnimationPlayer.play("idle_nogun")
 		else:
 			$AnimationPlayer.play("idle_withgun")
-	
-	if $Camera3D/RayCast3D.is_colliding():
-		$Camera3D/RayCast3D/Sprite3D.global_position = $Camera3D/RayCast3D.get_collision_point()
-	if host_object != null:
-		host_object.visible = FPSC_LevelManager.propvis
-		if $Camera3D/GrabCast.is_colliding() and $Camera3D/GrabCast.get_collider() != host_object:
-			var host_collider = null
-			for object in host_object.get_children():
-				if object is CollisionShape3D:
-					host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
-				if object is CollisionPolygon3D:
-					host_collider = get_collision_polygon_volume(object)
-			host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
-			host_object.freeze = true
-		else:
-			host_object.freeze = true
-			host_object.global_position = $Camera3D/RayEndpoint.global_position
-	if stored_interact:
-		stored_interact = false
-		if $Camera3D/GrabCast.is_colliding():
-			if $Camera3D/GrabCast.get_collider() is RigidBody3D:
-				if pocket_object != null and host_object != null:
-					host_object.set_physics_process(true)
-					host_object.set_physics_process_internal(true)
-					host_object.set_process(true)
-					host_object.set_process_internal(true)
-					host_object.visible = pocket_object.visible
-					host_object.collision_layer = pocket_object.collision_layer
-					host_object.collision_mask = pocket_object.collision_mask
-					host_object.angular_velocity = pocket_object.angular_velocity
-					host_object.linear_velocity = pocket_object.linear_velocity
-					host_object.freeze = false
-					var host_collider = null
-					for object in host_object.get_children():
-						if object is CollisionShape3D:
-							host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
-						if object is CollisionPolygon3D:
-							host_collider = get_collision_polygon_volume(object)
-					host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
-					#get_parent().add_child(pocket_object)
-					pocket_object = null
-					host_object = null
-				host_object = $Camera3D/GrabCast.get_collider()
-				if not host_object.freeze and not host_object.is_in_group("Non-Pickup"):
-					host_object.set_physics_process(false)
-					host_object.set_physics_process_internal(false)
-					host_object.set_process(false)
-					host_object.set_process_internal(false)
-					pocket_object = host_object.duplicate()
-					host_object.visible = false
-					host_object.collision_layer = 0
-					host_object.collision_mask = 0
-			elif $Camera3D/GrabCast.get_collider() is CSGShape3D and allow_open_on_use and host_object == null and pocket_object == null:
-				# lag the game
-				scanForThisDoor($Camera3D/GrabCast.get_collider(),get_tree().current_scene)
-			else:
-				if pocket_object != null and host_object != null:
-					host_object.set_physics_process(false)
-					host_object.set_physics_process_internal(false)
-					host_object.set_process(false)
-					host_object.set_process_internal(false)
-					host_object.visible = pocket_object.visible
-					host_object.collision_layer = pocket_object.collision_layer
-					host_object.collision_mask = pocket_object.collision_mask
-					var host_collider = null
-					for object in host_object.get_children():
-						if object is CollisionShape3D:
-							host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
-						if object is CollisionPolygon3D:
-							host_collider = get_collision_polygon_volume(object)
-					# This patch was made on CH2PT engine branch, but we're backporting it for my sanity.
-					# The patch? host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
-					#host_object.global_position = $Camera3D/RayEndpoint.global_position
-					host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
-					host_object.freeze = false
-					#get_parent().add_child(pocket_object)
-					pocket_object = null
-					host_object = null
-			if $Camera3D/GrabCast.get_collider() is CSGShape3D:
-				for object in $Camera3D/GrabCast.get_collider().get_children():
-					if object is FPSC_InteractivityMarker:
-						if object.activatable != null:
-							if is_instance_valid(object.activatable):
-								object.activatable.on_enter(self)
-		else:
-			if pocket_object != null and host_object != null:
-				host_object.set_physics_process(false)
-				host_object.set_physics_process_internal(false)
-				host_object.set_process(false)
-				host_object.set_process_internal(false)
-				host_object.visible = pocket_object.visible
-				host_object.collision_layer = pocket_object.collision_layer
-				host_object.collision_mask = pocket_object.collision_mask
-				host_object.angular_velocity = pocket_object.angular_velocity
-				host_object.linear_velocity = pocket_object.linear_velocity
-				host_object.freeze = false
-				var host_collider = null
-				for object in host_object.get_children():
-					print(object.get_class())
-					if object is CollisionShape3D:
-						host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
-						print($Camera3D/GrabCast.get_collision_normal()*host_collider)
-					if object is CollisionPolygon3D:
-						host_collider = get_collision_polygon_volume(object)
-				host_object.global_position = $Camera3D/RayEndpoint.global_position
-				#host_object.position = $Camera3D/GrabCast.get_collision_point() + ($Camera3D/GrabCast.get_collision_normal()*host_collider if host_collider != null else Vector3.ZERO)
-				#get_parent().add_child(pocket_object)
-				pocket_object = null
-				host_object = null
-			else:
-				FPSC_CaptionSystem.FPSC_AddCaptionLine("Player.InteractionFailed")
+	if stored_interact and not $Camera3D/GrabCast.is_colliding() and not isSVHoldingProp:
+		FPSC_CaptionSystem.FPSC_AddCaptionLine("Player.InteractionFailed")
 	if isSimulated:
 		#print("Simulating character " + name)
 		$Camera3D.current = false
@@ -504,6 +408,122 @@ func _process(delta):
 		for child in $Playtest.get_children():
 			if child is VisualInstance3D:
 				child.layers = 1
+		# ATTEMPTED PATCH: Move phys pickup to isSimulated so that we don't die
+		
+		if $Camera3D/RayCast3D.is_colliding():
+			$Camera3D/RayCast3D/Sprite3D.global_position = $Camera3D/RayCast3D.get_collision_point()
+		if host_object != null:
+			host_object.visible = FPSC_LevelManager.propvis
+			if $Camera3D/GrabCast.is_colliding() and $Camera3D/GrabCast.get_collider() != host_object:
+				var host_collider = null
+				for object in host_object.get_children():
+					if object is CollisionShape3D:
+						host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
+					if object is CollisionPolygon3D:
+						host_collider = get_collision_polygon_volume(object)
+				host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
+				host_object.freeze = true
+			else:
+				host_object.freeze = true
+				host_object.global_position = $Camera3D/RayEndpoint.global_position
+		if stored_interact:
+			stored_interact = false
+			if $Camera3D/GrabCast.is_colliding():
+				if $Camera3D/GrabCast.get_collider() is RigidBody3D:
+					if pocket_object != null and host_object != null:
+						host_object.set_physics_process(true)
+						host_object.set_physics_process_internal(true)
+						host_object.set_process(true)
+						host_object.set_process_internal(true)
+						host_object.visible = pocket_object.visible
+						host_object.collision_layer = pocket_object.collision_layer
+						host_object.collision_mask = pocket_object.collision_mask
+						host_object.angular_velocity = pocket_object.angular_velocity
+						host_object.linear_velocity = pocket_object.linear_velocity
+						host_object.freeze = false
+						var host_collider = null
+						for object in host_object.get_children():
+							if object is CollisionShape3D:
+								host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
+							if object is CollisionPolygon3D:
+								host_collider = get_collision_polygon_volume(object)
+						host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
+						#get_parent().add_child(pocket_object)
+						pocket_object = null
+						host_object = null
+						isSVHoldingProp = false
+					host_object = $Camera3D/GrabCast.get_collider()
+					if not host_object.freeze and not host_object.is_in_group("Non-Pickup"):
+						isSVHoldingProp = true
+						host_object.set_physics_process(false)
+						host_object.set_physics_process_internal(false)
+						host_object.set_process(false)
+						host_object.set_process_internal(false)
+						pocket_object = host_object.duplicate()
+						host_object.visible = false
+						host_object.collision_layer = 0
+						host_object.collision_mask = 0
+					else:
+						host_object = null
+				elif $Camera3D/GrabCast.get_collider() is CSGShape3D and allow_open_on_use and host_object == null and pocket_object == null:
+					# lag the game
+					scanForThisDoor($Camera3D/GrabCast.get_collider(),get_tree().current_scene)
+				else:
+					if pocket_object != null and host_object != null:
+						host_object.set_physics_process(false)
+						host_object.set_physics_process_internal(false)
+						host_object.set_process(false)
+						host_object.set_process_internal(false)
+						host_object.visible = pocket_object.visible
+						host_object.collision_layer = pocket_object.collision_layer
+						host_object.collision_mask = pocket_object.collision_mask
+						var host_collider = null
+						for object in host_object.get_children():
+							if object is CollisionShape3D:
+								host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
+							if object is CollisionPolygon3D:
+								host_collider = get_collision_polygon_volume(object)
+						# This patch was made on CH2PT engine branch, but we're backporting it for my sanity.
+						# The patch? host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
+						#host_object.global_position = $Camera3D/RayEndpoint.global_position
+						host_object.global_position = $Camera3D/GrabCast.get_collision_point() + $Camera3D/GrabCast.get_collision_normal()*host_collider
+						host_object.freeze = false
+						#get_parent().add_child(pocket_object)
+						pocket_object = null
+						host_object = null
+						isSVHoldingProp = false
+				if $Camera3D/GrabCast.get_collider() is CSGShape3D:
+					for object in $Camera3D/GrabCast.get_collider().get_children():
+						if object is FPSC_InteractivityMarker:
+							if object.activatable != null:
+								if is_instance_valid(object.activatable):
+									object.activatable.on_enter(self)
+			else:
+				if pocket_object != null and host_object != null:
+					host_object.set_physics_process(false)
+					host_object.set_physics_process_internal(false)
+					host_object.set_process(false)
+					host_object.set_process_internal(false)
+					host_object.visible = pocket_object.visible
+					host_object.collision_layer = pocket_object.collision_layer
+					host_object.collision_mask = pocket_object.collision_mask
+					host_object.angular_velocity = pocket_object.angular_velocity
+					host_object.linear_velocity = pocket_object.linear_velocity
+					host_object.freeze = false
+					var host_collider = null
+					for object in host_object.get_children():
+						print(object.get_class())
+						if object is CollisionShape3D:
+							host_collider = object.shape.get_debug_mesh().get_aabb().get_volume()
+							print($Camera3D/GrabCast.get_collision_normal()*host_collider)
+						if object is CollisionPolygon3D:
+							host_collider = get_collision_polygon_volume(object)
+					host_object.global_position = $Camera3D/RayEndpoint.global_position
+					#host_object.position = $Camera3D/GrabCast.get_collision_point() + ($Camera3D/GrabCast.get_collision_normal()*host_collider if host_collider != null else Vector3.ZERO)
+					#get_parent().add_child(pocket_object)
+					pocket_object = null
+					host_object = null
+		
 		return
 	if not is_inside_tree(): return
 	if not LegacyViewMode:
@@ -524,7 +544,7 @@ func _process(delta):
 			mapSelectorMap -= 1
 		else:
 			mapSelectorMap = len(mapNames) - 1
-	if Input.is_action_just_pressed("pause"):
+	if Input.is_action_just_pressed("pause") and canPause:
 		paused = not paused
 		if BWTK_Coordinator.maxplayers < 2: get_tree().paused = paused
 		match Input.mouse_mode:
@@ -693,7 +713,8 @@ func FPSC_GetMPState():
 		stored_interact,
 		$Camera3D.position,
 		is_inverted,
-		$Camera3D/Label3D2.text]
+		$Camera3D/Label3D2.text,
+		isSVHoldingProp]
 
 var AS_SUPPRESS_ERR = false
 
@@ -721,6 +742,7 @@ func FPSC_ApplyMPState(state):
 	$Camera3D.position = state[9]
 	is_inverted = state[10]
 	$Camera3D/Label3D2.text = state[11]
+	isSVHoldingProp = state[12]
 
 var noclip = false
 

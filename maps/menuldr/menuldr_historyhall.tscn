@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://fvtq5yc5x1tf"]
+
+[sub_resource type="GDScript" id="GDScript_0x0p0"]
+resource_name = "menuldr"
+script/source = "extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	FPSC_BuildFeatures.BuildFeatures.FORCE_MATERIALS = false
+	FPSC_LevelManager.ChangeLevel(\"res://maps/introanim.tscn\")
+"
+
+[node name="MenuldrHistoryhall" type="Node"]
+script = SubResource("GDScript_0x0p0")
